@@ -39,11 +39,11 @@ jobs:
           import math, wave, textwrap, json, urllib.request, urllib.parse, html, re, array, sys
           out=Path('output/videos')
           phrases=[
-            'Ninguém precisa aplaudir o seu esforço.',
-            'A disciplina começa quando a vontade acaba.',
-            'Nos dias difíceis, dê apenas mais um passo.',
-            'Cada pequena vitória fortalece a sua mente.',
-            'Não espere o momento perfeito. Comece hoje.',
+            'O seu compromisso vale mais do que a sua motivação.',
+            'Quando ninguém estiver olhando, escolha continuar.',
+            'Nos dias difíceis, reduza o ritmo, mas respeite o seu propósito.',
+            'O progresso nasce das pequenas decisões que você repete.',
+            'Não espere sentir coragem para agir. Comece com o que você tem.',
             'Domine sua mente. Transforme sua vida.'
           ]
           def run(args, **kw):
