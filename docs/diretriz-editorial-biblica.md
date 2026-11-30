@@ -1,14 +1,15 @@
 # MENTE INABALÁVEL — DIRETRIZ EDITORIAL CRISTÃ (30/11/2026)
 
 ## Regra principal
-Substitui, a partir desta data, o roteiro motivacional secular dos pilotos anteriores. Novos vídeos são reflexões cristãs baseadas nas Escrituras, com narração fiel de versículos bíblicos de João Ferreira de Almeida (JFA), imagens contemplativas e música cristã instrumental discreta.
+Substitui, a partir desta data, o roteiro motivacional secular dos pilotos anteriores. Novos vídeos são leituras diretas e completas das passagens escolhidas da Bíblia de João Ferreira de Almeida, edição de 1911 (domínio público), com paisagens contemplativas, música instrumental discreta e referência exibida na tela. Não adicionar reflexões ou frases motivacionais ao vídeo, salvo nova solicitação explícita.
 
 ## Texto bíblico
-- A tradução escolhida pelo responsável do canal é Almeida Revista e Atualizada (ARA). Antes de narrar/exibir trechos dessa edição protegida, verificar e documentar autorização ou regras aplicáveis à finalidade comercial, ao tamanho da citação e à proporção do conteúdo; até lá, usar textos devocionais originais rotulados como reflexão ou texto histórico em domínio público claramente identificado, sem atribuir-lhes o nome ARA.
-- Não utilizar a ARA integralmente em vídeos sem esclarecer previamente os direitos editoriais; a preferência do canal por essa tradução não constitui permissão de reprodução.
+- Tradução escolhida: João Ferreira de Almeida, edição Revista e Corrigida de 1911 (domínio público), conforme texto histórico disponível em https://church.com/pt/bible/psalms/121?version=ALM . A preferência anterior pela ARA foi CANCELADA pelo responsável do canal.
+- Para Salmos 121:1–2, narrar e legendar ambos os versículos completos. Se modernizar a ortografia (ex.: «soccorro» para «socorro»), identificar claramente que é grafia atualizada do texto histórico, não uma transcrição ortográfica literal de 1911.
+- Não copiar nem apresentar como tradução histórica o texto de versões modernas protegidas, incluindo ARA, ARC contemporânea e NAA.
 - Confirmar palavra por palavra texto, referência, edição e fonte antes da narração; não improvisar paráfrase e apresentá-la como versículo literal.
 - Exibir na tela livro, capítulo e versículo; registrar a edição e URL de referência nos créditos.
-- Uma reflexão original pode ser adicionada, mas deve ser claramente distinta da citação bíblica.
+- Somente os versículos bíblicos completos selecionados devem aparecer na narração e nas legendas. Não inserir reflexões ou comentários.
 
 ## Direção de fotografia
 - Usar paisagens compatíveis com a mensagem: céu, nuvens, amanhecer, floresta, riachos, cachoeiras, montanhas, estrelas, mar e natureza.
@@ -18,7 +19,7 @@ Substitui, a partir desta data, o roteiro motivacional secular dos pilotos anter
 - Cada vídeo/arte deve ter licença comercial documentada e exame de direitos de terceiros; não presumir autorização de imagem apenas por constar em banco gratuito.
 
 ## Áudio
-- Narração em pt-BR natural, acolhedora, clara e reverente, sem exagero dramático. Testar motor de TTS mais expressivo com material devocional original (Chatterbox Multilingual V3); usar versão final apenas após revisão auditiva, sem presumir melhoria antes do teste.
+- Narração em pt-BR com voz masculina forte, bem posicionada e marcante, dicção clara e reverência; sem gritaria. Testar qualidade real e manter o áudio aprovado até haver outro melhor; não usar reflexões de teste como conteúdo dos vídeos.
 - Louvor ou hino instrumental em segundo plano, com volume baixo em relação à voz, de composição E gravação próprias, em domínio público ou licenciadas comercialmente. Instrumentais de músicas conhecidas podem manter direitos protegidos. Nenhum download/uso direto de gravações comerciais sem licença.
 - Evitar Content ID e compartilhar os metadados de direitos autorais no artefato de revisão.
 
