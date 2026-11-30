@@ -55,12 +55,12 @@ jobs:
           credits=[]
           used=set()
           def footage(query, i):
-              for term in (query, 'marathon runners', 'athletics running race'):
+              for term in (query, 'marathon runners', 'athletics running race', 'half marathon', 'cross country running', 'track runners', 'marathon finish', 'road race runners', 'sprint athletics', 'jogging people'):
                   result=search_footage(term,i)
                   if result is not None: return result
               raise RuntimeError('No eligible footage found: '+query)
           def search_footage(query, i):
-              params={'action':'query','generator':'search','gsrsearch':query+' filetype:video','gsrnamespace':6,'gsrlimit':50,'prop':'imageinfo','iiprop':'url|size|mime|extmetadata','format':'json'}
+              params={'action':'query','generator':'search','gsrsearch':query+' filetype:video','gsrnamespace':6,'gsrlimit':100,'prop':'imageinfo','iiprop':'url|size|mime|extmetadata','format':'json'}
               req=urllib.request.Request('https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(params),headers={'User-Agent':'MenteInabalavelStudio/1.0 (https://github.com/Semr3cuo/ai-motivation-studio)'})
               with urllib.request.urlopen(req,timeout=45) as f:
                   pages=json.load(f).get('query',{}).get('pages',{})
