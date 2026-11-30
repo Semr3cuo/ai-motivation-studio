@@ -57,7 +57,7 @@ jobs:
           import soundfile as sf
           pipeline=KPipeline(lang_code='p',repo_id='hexgrad/Kokoro-82M',device='cpu')
           profiles=[
-              ('C-impacto-v46','pm_alex,pm_santa',[1.03,0.94,0.98,1.03,1.09,0.94],23400),
+              ('C-impacto-v47','pm_alex,pm_santa',[1.05,0.98,1.02,1.05,1.10,0.98],23400),
           ]
           import re
           for name,voice,rates,pitch in profiles:
@@ -75,27 +75,27 @@ jobs:
                       audio=np.trim_zeros(audio)
                       if not len(audio): raise RuntimeError('Empty speech')
                       parts.append(audio)
-                      parts.append(np.zeros(int(24000*(0.24 if i in (0,1,4) else 0.18)),dtype=np.float32))
+                      parts.append(np.zeros(int(24000*(0.21 if i in (0,1,4) else 0.16)),dtype=np.float32))
                   raw=folder/f'raw{i}.wav'
                   wav=folder/f'voice{i}.wav'
                   sf.write(str(raw),np.concatenate(parts),24000,subtype='PCM_16')
-                  filters=f'asetrate={pitch},aresample=24000,atempo={24000/pitch:.6f},highpass=f=65,equalizer=f=160:t=q:w=0.8:g=1.5,equalizer=f=3000:t=q:w=1:g=1.5,acompressor=threshold=0.18:ratio=2:attack=20:release=160,loudnorm=I=-16:TP=-1.5:LRA=9'
+                  filters=f'asetrate={pitch},aresample=24000,atempo={24000/pitch:.6f},highpass=f=75,equalizer=f=160:t=q:w=0.8:g=1,equalizer=f=300:t=q:w=1:g=-1.5,equalizer=f=2800:t=q:w=1:g=1.2,acompressor=threshold=0.20:ratio=1.7:attack=25:release=130,loudnorm=I=-16:TP=-2:LRA=9'
                   run(['ffmpeg','-v','error','-y','-i',str(raw),'-af',filters,'-ac','1','-ar','24000','-c:a','pcm_s16le',str(wav)])
               listing=folder/'voice-list.txt'
               listing.write_text(''.join(f"file 'voice{i}.wav'\n" for i in range(len(phrases))))
               mp3=out/f'{name}.mp3'
-              run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(listing),'-c:a','libmp3lame','-b:a','128k',str(mp3)])
+              run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(listing),'-c:a','libmp3lame','-ar','48000','-b:a','192k',str(mp3)])
               run(['ffmpeg','-v','error','-i',str(mp3),'-f','null','-'])
           # Preserve selected Impacto voice for renderer; refinement pending review.
           import shutil
           for i in range(len(phrases)):
-              shutil.copyfile(out/'C-impacto-v46'/f'voice{i}.wav',out/f'voice{i}.wav')
+              shutil.copyfile(out/'C-impacto-v47'/f'voice{i}.wav',out/f'voice{i}.wav')
           PY
       - name: Upload narration sample
         uses: actions/upload-artifact@v4
         with:
           name: narration-sample
-          path: output/videos/C-impacto-v46.mp3
+          path: output/videos/C-impacto-v47.mp3
           if-no-files-found: error
           retention-days: 7
       - name: Render cinematic pilot from reviewed local library
