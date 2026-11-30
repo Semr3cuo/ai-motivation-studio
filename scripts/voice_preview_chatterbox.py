@@ -28,7 +28,14 @@ STYLES = {
 }
 
 torch.set_num_threads(min(4, os.cpu_count() or 2))
-model = ChatterboxMultilingualTTS.from_pretrained(device='cpu', t3_model='v3')
+import inspect
+kwargs={'device':'cpu'}
+model_version='v2'
+if 't3_model' in inspect.signature(ChatterboxMultilingualTTS.from_pretrained).parameters:
+    kwargs['t3_model']='v3'
+    model_version='v3'
+print(f'Chatterbox multilingual voice model: {model_version}',flush=True)
+model = ChatterboxMultilingualTTS.from_pretrained(**kwargs)
 
 results = []
 for name, params in STYLES.items():
@@ -46,7 +53,7 @@ for name, params in STYLES.items():
     subprocess.run(['ffmpeg','-v','error','-y','-i',str(path),'-af',
                     'highpass=f=65,lowpass=f=12000,loudnorm=I=-18:TP=-2:LRA=10',
                     '-c:a','libmp3lame','-b:a','160k',str(mp3)],check=True)
-    results.append({'name':name,'duration_seconds':round(duration,2),'settings':params,
+    results.append({'name':name,'duration_seconds':round(duration,2),'settings':params, 'model':model_version,
                     'file':mp3.name})
 
 (ROOT / 'README.txt').write_text(
