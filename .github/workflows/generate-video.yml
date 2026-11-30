@@ -97,9 +97,9 @@ jobs:
                       parts.append(np.asarray(audio,dtype=np.float32))
               if not parts: raise RuntimeError('Kokoro returned no audio')
               sf.write(str(raw),np.concatenate(parts),24000,subtype='PCM_16')
-              run(['ffmpeg','-v','error','-y','-i',str(raw),'-af','highpass=f=80,acompressor=threshold=0.125:ratio=3:attack=15:release=150,loudnorm=I=-16:TP=-1.5:LRA=7','-ac','1',str(wav)])
-              with wave.open(str(wav)) as w:
-                  duration=w.getnframes()/w.getframerate()
+              run(['ffmpeg','-v','error','-y','-i',str(raw),'-af','highpass=f=80,acompressor=threshold=0.125:ratio=3:attack=15:release=150,loudnorm=I=-16:TP=-1.5:LRA=7','-ac','1','-ar','24000','-c:a','pcm_s16le',str(wav)])
+              audio_info=sf.info(str(wav))
+              duration=audio_info.frames/audio_info.samplerate
               frames=math.ceil((duration+0.42)*30)
               length=frames/30
               captions.append(f'{i+1}\n{stamp(elapsed)} --> {stamp(elapsed+duration)}\n{phrase}\n')
