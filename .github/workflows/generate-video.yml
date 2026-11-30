@@ -40,12 +40,12 @@ jobs:
           import os, math, wave, textwrap, json, urllib.request, urllib.parse, html, re, array, sys
           out=Path('output/videos')
           phrases=[
-            'Você vai desistir agora? Depois de tudo que já enfrentou?',
-            'Quando o despertador tocar, levante. Mesmo quando ninguém estiver olhando.',
-            'Quando suas pernas pesarem, lembre-se do motivo que fez você começar.',
-            'Não precisa vencer todos os dias. Precisa ter coragem para voltar e tentar de novo.',
-            'Cada treino, cada esforço, cada escolha difícil constrói a pessoa que você quer ser.',
-            'Hoje, dê mais um passo. Não espere a motivação chegar. Domine sua mente. Transforme sua vida.'
+            'A vida vai te derrubar. Vai testar os seus limites.',
+            'Mas escute bem. Uma derrota não define quem você é.',
+            'O que define você é a coragem de levantar, quando tudo parece perdido.',
+            'Mesmo cansado, mesmo com medo, você ainda pode dar mais um passo.',
+            'Levante a cabeça. Encare os seus medos. E continue lutando!',
+            'Domine sua mente. Transforme sua vida.'
           ]
           def run(args, **kw):
               sp.run(args, check=True, **kw)
@@ -56,7 +56,7 @@ jobs:
           import numpy as np
           import soundfile as sf
           pipeline=KPipeline(lang_code='p',repo_id='hexgrad/Kokoro-82M',device='cpu')
-          rates=[0.94,1.00,0.95,0.97,1.02,0.98]
+          rates=[0.91,0.88,0.94,0.98,1.05,0.91]
           if sum(map(len,phrases))>2000: raise RuntimeError('Pilot narration character budget exceeded')
           elapsed=0
           captions=[]
@@ -71,7 +71,7 @@ jobs:
                       parts.append(np.asarray(audio,dtype=np.float32))
               if not parts: raise RuntimeError('Kokoro returned no audio')
               sf.write(str(raw),np.concatenate(parts),24000,subtype='PCM_16')
-              run(['ffmpeg','-v','error','-y','-i',str(raw),'-af','highpass=f=80,acompressor=threshold=0.125:ratio=3:attack=15:release=150,loudnorm=I=-16:TP=-1.5:LRA=7','-ac','1','-ar','24000','-c:a','pcm_s16le',str(wav)])
+              run(['ffmpeg','-v','error','-y','-i',str(raw),'-af','asetrate=22600,aresample=24000,atempo=1.06195,highpass=f=65,equalizer=f=160:t=q:w=0.8:g=2,equalizer=f=3000:t=q:w=1:g=1.5,acompressor=threshold=0.125:ratio=2.5:attack=20:release=160,loudnorm=I=-16:TP=-1.5:LRA=7','-ac','1','-ar','24000','-c:a','pcm_s16le',str(wav)])
               audio_info=sf.info(str(wav))
               duration=audio_info.frames/audio_info.samplerate
               frames=math.ceil((duration+0.42)*30)
@@ -121,12 +121,12 @@ jobs:
               ms=round(s*1000)
               return f'{ms//3600000:02}:{ms//60000%60:02}:{ms//1000%60:02},{ms%1000:03}'
           phrases=[
-            'Você vai desistir agora? Depois de tudo que já enfrentou?',
-            'Quando o despertador tocar, levante. Mesmo quando ninguém estiver olhando.',
-            'Quando suas pernas pesarem, lembre-se do motivo que fez você começar.',
-            'Não precisa vencer todos os dias. Precisa ter coragem para voltar e tentar de novo.',
-            'Cada treino, cada esforço, cada escolha difícil constrói a pessoa que você quer ser.',
-            'Hoje, dê mais um passo. Não espere a motivação chegar. Domine sua mente. Transforme sua vida.'
+            'A vida vai te derrubar. Vai testar os seus limites.',
+            'Mas escute bem. Uma derrota não define quem você é.',
+            'O que define você é a coragem de levantar, quando tudo parece perdido.',
+            'Mesmo cansado, mesmo com medo, você ainda pode dar mais um passo.',
+            'Levante a cabeça. Encare os seus medos. E continue lutando!',
+            'Domine sua mente. Transforme sua vida.'
           ]
           elapsed=0
           captions=[]
