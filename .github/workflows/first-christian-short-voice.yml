@@ -1,0 +1,41 @@
+name: Primeiro Short biblico - narracao marcante
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/first_christian_short_voice.py'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: biblical-voices-impacto-v47
+          path: output/reference
+          run-id: 46470917460
+          github-token: ${{ github.token }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Preparar motor de voz expressiva
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          pip install chatterbox-tts==0.1.7
+      - name: Narrar o primeiro Short
+        env:
+          HF_HUB_DISABLE_TELEMETRY: '1'
+        run: python scripts/first_christian_short_voice.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: primeiro-short-biblico-narracao
+          path: output/first-christian-short/
+          retention-days: 7
+          if-no-files-found: warn
