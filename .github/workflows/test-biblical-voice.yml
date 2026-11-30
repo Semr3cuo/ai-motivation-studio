@@ -1,0 +1,36 @@
+name: Testar nova voz biblica em PT-BR
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: voice-preview-chatterbox
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install local open-source TTS and audio tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          pip install 'chatterbox-tts' 'torchaudio' 
+      - name: Generate two expressive voice samples
+        env:
+          HF_HUB_DISABLE_TELEMETRY: '1'
+          PYTORCH_ENABLE_MPS_FALLBACK: '0'
+        run: |
+          python scripts/voice_preview_chatterbox.py
+      - name: Upload samples to review before video replacement
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: novas-vozes-biblicas-teste
+          path: output/voice-preview/
+          if-no-files-found: warn
+          retention-days: 7
