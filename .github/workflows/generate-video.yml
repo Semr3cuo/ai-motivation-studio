@@ -1,9 +1,6 @@
 name: Generate motivation video
 
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/generate-video.yml']
   workflow_dispatch:
 
 permissions:
@@ -24,20 +21,18 @@ jobs:
       - name: Check required credentials
         env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-          GOOGLE_TTS_CREDENTIALS: ${{ secrets.GOOGLE_TTS_CREDENTIALS }}
         run: |
           test -n "$PIXABAY_API_KEY" || { echo 'Missing PIXABAY_API_KEY'; exit 1; }
-          test -n "$GOOGLE_TTS_CREDENTIALS" || { echo 'Missing GOOGLE_TTS_CREDENTIALS'; exit 1; }
       - name: Install free local tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-dejavu-core
-          pip install 'google-cloud-texttospeech>=2.16,<3' pillow
+          sudo apt-get install -y ffmpeg fonts-dejavu-core espeak-ng libsndfile1
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install 'kokoro==0.9.4' 'misaki[pt]' soundfile pillow
           mkdir -p output/videos
       - name: Render cinematic pilot
         env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-          GOOGLE_TTS_CREDENTIALS: ${{ secrets.GOOGLE_TTS_CREDENTIALS }}
         run: |
           python - <<'PY'
           import subprocess as sp
@@ -83,24 +78,26 @@ jobs:
                       return dest
               raise RuntimeError(f'No distinct eligible Pixabay footage for scene {i+1}')
           queries=[['exhausted athlete','athlete gym','fitness training'],['tying shoes','running shoes','runner preparation'],['runner uphill','running mountain','runner outdoors'],['intense workout','athlete training','gym workout'],['running training','athlete running','jogging'],['runner sunrise','running sunset','runner outdoors']]
-          from google.cloud import texttospeech
-          from google.oauth2 import service_account
-          credentials=service_account.Credentials.from_service_account_info(json.loads(os.environ['GOOGLE_TTS_CREDENTIALS']),scopes=['https://www.googleapis.com/auth/cloud-platform'])
-          client=texttospeech.TextToSpeechClient(credentials=credentials)
-          voice=texttospeech.VoiceSelectionParams(language_code='pt-BR',name='pt-BR-Neural2-B')
-          rates=[0.98,1.02,0.96,0.98,1.04,1.02]
-          pitches=[-1.0,-0.5,-1.0,-0.5,0.0,0.0]
+          from kokoro import KPipeline
+          import numpy as np
+          import soundfile as sf
+          pipeline=KPipeline(lang_code='p',repo_id='hexgrad/Kokoro-82M',device='cpu')
+          rates=[0.94,1.00,0.95,0.97,1.02,0.98]
           if sum(map(len,phrases))>2000: raise RuntimeError('Pilot narration character budget exceeded')
           elapsed=0
           captions=[]
           clips=[]
           for i, phrase in enumerate(phrases):
               wav=out/f'voice{i}.wav'
-              mp3=out/f'voice{i}.mp3'
-              ssml='<speak>'+html.escape(phrase).replace('? ', '? <break time="220ms"/> ').replace('. ', '. <break time="170ms"/> ')+'</speak>'
-              response=client.synthesize_speech(input=texttospeech.SynthesisInput(ssml=ssml),voice=voice,audio_config=texttospeech.AudioConfig(audio_encoding=texttospeech.AudioEncoding.MP3,speaking_rate=rates[i],pitch=pitches[i]),retry=None,timeout=45)
-              mp3.write_bytes(response.audio_content)
-              run(['ffmpeg','-v','error','-y','-i',str(mp3),'-af','highpass=f=80,acompressor=threshold=0.125:ratio=3:attack=15:release=150,loudnorm=I=-16:TP=-1.5:LRA=7','-ac','1',str(wav)])
+              raw=out/f'raw{i}.wav'
+              parts=[]
+              for result in pipeline(phrase,voice='pm_alex',speed=rates[i]):
+                  audio=result.audio
+                  if audio is not None:
+                      parts.append(np.asarray(audio,dtype=np.float32))
+              if not parts: raise RuntimeError('Kokoro returned no audio')
+              sf.write(str(raw),np.concatenate(parts),24000,subtype='PCM_16')
+              run(['ffmpeg','-v','error','-y','-i',str(raw),'-af','highpass=f=80,acompressor=threshold=0.125:ratio=3:attack=15:release=150,loudnorm=I=-16:TP=-1.5:LRA=7','-ac','1',str(wav)])
               with wave.open(str(wav)) as w:
                   duration=w.getnframes()/w.getframerate()
               frames=math.ceil((duration+0.42)*30)
@@ -129,7 +126,7 @@ jobs:
               chord=chords[int(t/4)%4]
               env=min(1,t/1.2,max(0,(elapsed-t)/1.2))
               v=sum(math.sin(2*math.pi*f*t)+0.15*math.sin(4*math.pi*f*t) for f in chord)/3
-              samples.append(int(1500*env*v*(0.8+0.2*math.sin(2*math.pi*0.25*t))))
+              samples.append(int(1500*env*(0.45+0.55*t/max(elapsed,1))*v*(0.8+0.2*math.sin(2*math.pi*0.25*t))))
           if sys.byteorder!='little': samples.byteswap()
           with wave.open(str(music),'wb') as w:
               w.setparams((1,2,rate,0,'NONE','not compressed'))
