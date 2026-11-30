@@ -1,0 +1,31 @@
+name: Teste Pixabay API
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Testar pesquisa
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os, urllib.request, urllib.parse, urllib.error, json
+          key = os.environ.get("PIXABAY_API_KEY", "")
+          if not key:
+              raise SystemExit("Secret PIXABAY_API_KEY ausente")
+          url = "https://pixabay.com/api/videos/?" + urllib.parse.urlencode({"key":key,"q":"mountain running","per_page":3,"safesearch":"true"})
+          try:
+              with urllib.request.urlopen(url, timeout=20) as r:
+                  data = json.load(r)
+                  print("HTTP", r.status, "- resultados:", data.get("totalHits",0))
+                  for hit in data.get("hits", []):
+                      print("ID:", hit.get("id"), "duracao:", hit.get("duration"), "pagina:", hit.get("pageURL"))
+          except urllib.error.HTTPError as e:
+              raise SystemExit("HTTP " + str(e.code)) from None
+          except Exception:
+              raise SystemExit("Falha de conexao ou resposta invalida") from None
+          PY
