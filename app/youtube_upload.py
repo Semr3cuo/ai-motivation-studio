@@ -1,12 +1,14 @@
-"""Upload an approved GitHub Actions artifact to the owner's YouTube channel.
+"""Upload an approved, rights-cleared video to the correct YouTube channel.
 
-The upload always starts PRIVATE. Scheduling occurs only after upload verification,
-explicit approval, rights clearance, and a future publication timestamp.
+Fails closed. No upload from an unapproved queue entry. A scheduled upload uses
+status.publishAt in videos.insert, so the existing youtube.upload OAuth scope
+suffices (videos.update would require a broader scope).
 """
 import datetime as dt
 import hashlib
 import json
 import os
+import re
 import sys
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -21,134 +23,157 @@ def call(method, url, *, expected=(200,), **kwargs):
     try:
         response = requests.request(method, url, timeout=(15, 180), **kwargs)
     except requests.RequestException:
-        raise RuntimeError("External request failed. Check YouTube Studio before retrying.") from None
+        raise RuntimeError("API request failed; inspect YouTube Studio before retrying.") from None
     if response.status_code not in expected:
-        raise RuntimeError(f"External API rejected {method} (HTTP {response.status_code}).")
+        raise RuntimeError(f"External API rejected {method}: HTTP {response.status_code}.")
     return response
 
 
-def scheduling_datetime():
-    raw = os.getenv("PUBLISH_AT_BRASILIA", "").strip()
+def scheduling_datetime(value=None):
+    raw = (value if value is not None else os.getenv("PUBLISH_AT_BRASILIA", "")).strip()
     if not raw:
         return None
     try:
-        naive = dt.datetime.strptime(raw, "%Y-%m-%d %H:%M")
-        local = naive.replace(tzinfo=ZoneInfo("America/Sao_Paulo"))
+        local = dt.datetime.strptime(raw, "%Y-%m-%d %H:%M").replace(
+            tzinfo=ZoneInfo("America/Sao_Paulo"))
     except ValueError:
-        raise RuntimeError("Schedule format must be YYYY-MM-DD HH:MM (Brasilia).") from None
-    # A buffer prevents a past-dated publishAt from publishing instantly.
-    if local.astimezone(dt.timezone.utc) <= dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=10):
-        raise RuntimeError("Scheduled time must be at least 10 minutes in the future.")
-    return local.astimezone(dt.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+        raise RuntimeError("Schedule must use YYYY-MM-DD HH:MM in Brasilia time.") from None
+    utc = local.astimezone(dt.timezone.utc)
+    if utc <= dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=15):
+        raise RuntimeError("Schedule must be at least 15 minutes in the future.")
+    return utc
+
+
+def check_credits(credits):
+    if not isinstance(credits, list) or not credits:
+        raise RuntimeError("Footage credits must be a nonempty list.")
+    for item in credits:
+        if not isinstance(item, dict):
+            raise RuntimeError("Malformed footage credit.")
+        if any(not item.get(key) for key in ("author", "license", "license_url", "source")):
+            raise RuntimeError("Footage attribution missing.")
+        if item.get("rights_reviewed") is not True:
+            raise RuntimeError("Video footage rights are not fully cleared.")
 
 
 def main(directory):
-    publish_at = scheduling_datetime()
     video = directory / "mente-inabalavel.mp4"
+    if not video.is_file() or not video.stat().st_size:
+        raise RuntimeError("Approved MP4 is missing.")
+    metadata = json.loads((directory / "metadata.json").read_text(encoding="utf-8"))
     credits = json.loads((directory / "credits.json").read_text(encoding="utf-8"))
-    if not isinstance(credits, list) or not credits:
-        raise RuntimeError("Missing verified credits.")
-    required = ("author", "license", "license_url", "source")
-    for item in credits:
-        if any(not item.get(k) for k in required):
-            raise RuntimeError("Incomplete footage attribution.")
-        if item.get("rights_reviewed") is not True:
-            raise RuntimeError("Every footage item must explicitly pass rights_reviewed=true.")
+    check_credits(credits)
 
-    attribution = "\n".join(
+    if metadata.get("approved") is not True or metadata.get("rights_cleared") is not True:
+        raise RuntimeError("Explicit approval and rights clearance required.")
+    if metadata.get("channel_id") != CHANNEL:
+        raise RuntimeError("Unexpected channel ID.")
+    title = metadata.get("title")
+    base_description = metadata.get("description")
+    translation = metadata.get("translation")
+    if (not isinstance(title, str) or len(title) > 100 or not title.strip()
+            or not isinstance(base_description, str) or not base_description.strip()
+            or translation != "João Ferreira de Almeida 1911"):
+        raise RuntimeError("Bible-specific approved title/description/translation missing.")
+    credit_text = "\n".join(
         f"{item.get('title', 'Filmagem')} — {item['author']} | {item['license']} | "
         f"{item['license_url']} | {item['source']}"
-        for item in credits
-    )
-    description = (
-        "Domine sua mente. Transforme sua vida.\n\n"
-        "Uma derrota nao define quem voce e. Continue lutando!\n\n"
-        "Creditos de imagem\n" + attribution
-    )
-    title = "A vida vai te derrubar. Mas voce vai levantar! | Mente Inabalavel #Shorts"
-    if len(description.encode("utf-8")) > 5000 or not video.is_file() or not video.stat().st_size:
-        raise RuntimeError("Missing video or oversized attribution.")
-    with video.open("rb") as source:
-        digest = hashlib.file_digest(source, "sha256").hexdigest()
+        for item in credits)
+    description = base_description.strip() + "\n\nCréditos das imagens:\n" + credit_text
+    if len(description) > 5000:
+        raise RuntimeError("Description exceeds YouTube limit.")
+
+    scheduled = scheduling_datetime()
+    with video.open("rb") as f:
+        digest = hashlib.file_digest(f, "sha256").hexdigest()
+    if digest != metadata.get("video_sha256"):
+        raise RuntimeError("Video SHA does not match the explicitly approved file.")
 
     repo = os.environ["GITHUB_REPOSITORY"]
-    github = f"https://api.github.com/repos/{repo}/git"
-    gh_headers = {
-        "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
-        "Accept": "application/vnd.github+json",
-    }
-    prefix = f"tags/youtube-upload/{digest}"
-    history = call("GET", f"{github}/matching-refs/{prefix}", headers=gh_headers).json()
-    for entry in history:
-        if entry["ref"].startswith(f"refs/{prefix}/uploaded/"):
-            print("Video already uploaded. Verify its schedule manually in YouTube Studio.")
-            return
+    gh_url = f"https://api.github.com/repos/{repo}/git"
+    gh_headers = {"Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+                  "Accept": "application/vnd.github+json"}
+    tagbase = f"tags/youtube-upload/{digest}"
+    history = call("GET", f"{gh_url}/matching-refs/{tagbase}",
+                   headers=gh_headers).json()
+    if any(item.get("ref", "").startswith(f"refs/{tagbase}/uploaded/")
+           for item in history):
+        print("Previously uploaded; verify status in YouTube Studio.")
+        return
     if history:
-        raise RuntimeError("Upload already reserved. Reconcile with YouTube Studio before retrying.")
+        raise RuntimeError("A prior upload was reserved. Manually reconcile before retry.")
 
-    token = call("POST", "https://oauth2.googleapis.com/token", data={
+    data = call("POST", "https://oauth2.googleapis.com/token", data={
         "client_id": os.environ["YOUTUBE_CLIENT_ID"],
         "client_secret": os.environ["YOUTUBE_CLIENT_SECRET"],
         "refresh_token": os.environ["YOUTUBE_REFRESH_TOKEN"],
         "grant_type": "refresh_token",
-    }).json()["access_token"]
-    headers = {"Authorization": f"Bearer {token}"}
-    channels = call("GET", f"{YOUTUBE}/channels", headers=headers,
-                    params={"part": "id", "mine": "true"}).json()["items"]
-    if [channel["id"] for channel in channels] != [CHANNEL]:
-        raise RuntimeError("OAuth is not bound to the expected YouTube channel.")
+    }).json()
+    token = data.get("access_token")
+    if not token:
+        raise RuntimeError("No OAuth access token returned.")
+    auth = {"Authorization": f"Bearer {token}"}
+    channels = call("GET", f"{YOUTUBE}/channels", headers=auth,
+                    params={"part": "id", "mine": "true"}).json().get("items", [])
+    if [c.get("id") for c in channels] != [CHANNEL]:
+        raise RuntimeError("OAuth credentials belong to another YouTube channel.")
 
-    sha = os.environ["GITHUB_SHA"]
-    def record(state):
-        call("POST", f"{github}/refs", headers=gh_headers, expected=(201,),
-             json={"ref": f"refs/{prefix}/{state}", "sha": sha})
+    def record(name):
+        call("POST", f"{gh_url}/refs", headers=gh_headers, expected=(201,),
+             json={"ref": f"refs/{tagbase}/{name}", "sha": os.environ["GITHUB_SHA"]})
 
+    # Prevent concurrent retries from creating duplicate videos.
     record("pending")
-    size = str(video.stat().st_size)
+    status = {"privacyStatus": "private", "selfDeclaredMadeForKids": False}
+    if scheduled is not None:
+        status["publishAt"] = scheduled.isoformat(timespec="seconds").replace("+00:00", "Z")
     start = call(
         "POST", "https://www.googleapis.com/upload/youtube/v3/videos",
-        headers={**headers, "X-Upload-Content-Type": "video/mp4",
-                 "X-Upload-Content-Length": size},
         params={"uploadType": "resumable", "part": "snippet,status"},
-        json={"snippet": {"title": title, "description": description,
+        headers={**auth, "X-Upload-Content-Type": "video/mp4",
+                 "X-Upload-Content-Length": str(video.stat().st_size)},
+        json={"snippet": {"title": title.strip(), "description": description,
                           "categoryId": "22", "defaultLanguage": "pt-BR",
-                          "tags": [f"ams-sha256:{digest}"]},
-              "status": {"privacyStatus": "private"}},
+                          "tags": ["Mente Inabalável", "versículos bíblicos",
+                                   f"ams-sha256:{digest}"]},
+              "status": status},
+        expected=(200,),
     )
-    session = start.headers["Location"]
-    if not session.startswith("https://www.googleapis.com/"):
-        raise RuntimeError("Unexpected YouTube upload endpoint.")
-    with video.open("rb") as source:
-        result = call("PUT", session,
-                      headers={**headers, "Content-Type": "video/mp4",
-                               "Content-Length": size},
-                      data=source, expected=(200, 201)).json()
-    video_id = result["id"]
+    location = start.headers.get("Location", "")
+    if not location.startswith("https://www.googleapis.com/"):
+        raise RuntimeError("Unexpected resumable upload URL.")
+    with video.open("rb") as f:
+        uploaded = call(
+            "PUT", location, headers={**auth, "Content-Type": "video/mp4",
+                                      "Content-Length": str(video.stat().st_size)},
+            data=f, expected=(200, 201)).json()
+    video_id = uploaded.get("id", "")
+    if not re.fullmatch(r"[\w-]{11}", video_id):
+        raise RuntimeError("Upload returned an invalid video ID.")
     record(f"uploaded/{video_id}")
-    verified = call("GET", f"{YOUTUBE}/videos", headers=headers,
-                    params={"part": "snippet,status", "id": video_id}).json()["items"]
-    if (len(verified) != 1 or verified[0]["snippet"]["channelId"] != CHANNEL
-            or verified[0]["status"]["privacyStatus"] != "private"):
-        raise RuntimeError("Video uploaded but channel/privacy verification failed.")
 
-    if publish_at:
-        # Status-only update, not a second upload; private remains until YouTube publishAt.
-        call("PUT", f"{YOUTUBE}/videos", headers=headers,
-             params={"part": "status"},
-             json={"id": video_id,
-                   "status": {"privacyStatus": "private", "publishAt": publish_at}})
-        state = call("GET", f"{YOUTUBE}/videos", headers=headers,
-                     params={"part": "status", "id": video_id}).json()["items"]
-        if not state or state[0]["status"].get("publishAt") != publish_at:
-            raise RuntimeError("Video uploaded privately, but schedule verification failed.")
-        print(f"Verified scheduled video {video_id} for {publish_at}")
+    verified = call("GET", f"{YOUTUBE}/videos",
+                    headers=auth, params={"part": "snippet,status", "id": video_id}).json().get("items", [])
+    if len(verified) != 1 or verified[0].get("snippet", {}).get("channelId") != CHANNEL:
+        raise RuntimeError("Uploaded video channel could not be verified.")
+    yt_status = verified[0].get("status", {})
+    if yt_status.get("privacyStatus") != "private":
+        raise RuntimeError("Video privacy status is not private.")
+    if scheduled is not None:
+        found = yt_status.get("publishAt")
+        if not found:
+            raise RuntimeError("Uploaded privately, but YouTube did not confirm scheduling.")
+        actual = dt.datetime.fromisoformat(found.replace("Z", "+00:00"))
+        if abs((actual - scheduled).total_seconds()) > 2:
+            raise RuntimeError("YouTube schedule does not match the approved time.")
+        print(f"Confirmed scheduled upload: https://youtu.be/{video_id} at {found}")
     else:
-        print(f"Verified private video {video_id}. No publication scheduled.")
+        print(f"Confirmed PRIVATE upload: https://youtu.be/{video_id}")
 
 
 if __name__ == "__main__":
     try:
         main(Path(sys.argv[1]))
-    except (RuntimeError, OSError, ValueError, KeyError, IndexError) as error:
-        message = str(error) if isinstance(error, RuntimeError) else "Invalid configuration or API response."
-        sys.exit(message)
+    except (RuntimeError, OSError, ValueError, KeyError, IndexError) as exc:
+        sys.exit(str(exc) if isinstance(exc, RuntimeError)
+                 else "Upload failed due to invalid input or API response.")
