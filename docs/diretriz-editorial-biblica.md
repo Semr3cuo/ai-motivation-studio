@@ -4,8 +4,8 @@
 Substitui, a partir desta data, o roteiro motivacional secular dos pilotos anteriores. Novos vídeos são reflexões cristãs baseadas nas Escrituras, com narração fiel de versículos bíblicos de João Ferreira de Almeida (JFA), imagens contemplativas e música cristã instrumental discreta.
 
 ## Texto bíblico
-- Somente versões JFA cuja edição exata seja comprovadamente de domínio público (preferência: edição original de 1819 ou Almeida 1911), ou versões contemporâneas com permissão documentada para o uso pretendido.
-- Não usar automaticamente o texto de versões modernas ARC 1995, ARA, NAA ou ACF, que podem conter revisões protegidas.
+- A tradução escolhida pelo responsável do canal é Almeida Revista e Atualizada (ARA). Antes de narrar/exibir trechos dessa edição protegida, verificar e documentar autorização ou regras aplicáveis à finalidade comercial, ao tamanho da citação e à proporção do conteúdo; até lá, usar textos devocionais originais rotulados como reflexão ou texto histórico em domínio público claramente identificado, sem atribuir-lhes o nome ARA.
+- Não utilizar a ARA integralmente em vídeos sem esclarecer previamente os direitos editoriais; a preferência do canal por essa tradução não constitui permissão de reprodução.
 - Confirmar palavra por palavra texto, referência, edição e fonte antes da narração; não improvisar paráfrase e apresentá-la como versículo literal.
 - Exibir na tela livro, capítulo e versículo; registrar a edição e URL de referência nos créditos.
 - Uma reflexão original pode ser adicionada, mas deve ser claramente distinta da citação bíblica.
@@ -18,7 +18,7 @@ Substitui, a partir desta data, o roteiro motivacional secular dos pilotos anter
 - Cada vídeo/arte deve ter licença comercial documentada e exame de direitos de terceiros; não presumir autorização de imagem apenas por constar em banco gratuito.
 
 ## Áudio
-- Narração em pt-BR natural, acolhedora, clara e reverente, sem exagero dramático.
+- Narração em pt-BR natural, acolhedora, clara e reverente, sem exagero dramático. Testar motor de TTS mais expressivo com material devocional original (Chatterbox Multilingual V3); usar versão final apenas após revisão auditiva, sem presumir melhoria antes do teste.
 - Louvor ou hino instrumental em segundo plano, com volume baixo em relação à voz, de composição E gravação próprias, em domínio público ou licenciadas comercialmente. Instrumentais de músicas conhecidas podem manter direitos protegidos. Nenhum download/uso direto de gravações comerciais sem licença.
 - Evitar Content ID e compartilhar os metadados de direitos autorais no artefato de revisão.
 
