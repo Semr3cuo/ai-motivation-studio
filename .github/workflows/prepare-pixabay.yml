@@ -12,6 +12,11 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+      - name: Instalar ferramentas de video
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          ffprobe -version | head -n 1
       - name: Preparar candidatos e previsualizacoes
         env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
