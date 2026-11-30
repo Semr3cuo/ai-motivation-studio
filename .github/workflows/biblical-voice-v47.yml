@@ -1,0 +1,80 @@
+name: Narracao biblica — Impacto Studio 4.7
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: biblical-voice-impacto-v47
+  cancel-in-progress: false
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install voice engine used in approved v3.1
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg espeak-ng libsndfile1
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install 'kokoro==0.9.4' 'misaki[pt]' soundfile numpy
+      - name: Synthesize biblical verses with Impacto Studio 4.7
+        run: |
+          python - <<'PY'
+          import json, re, subprocess
+          from pathlib import Path
+          import numpy as np
+          import soundfile as sf
+          from kokoro import KPipeline
+          out=Path('output/biblical-voices')
+          out.mkdir(parents=True,exist_ok=True)
+          scripts={
+            '01_Salmo_23_Deus_e_meu_Pastor':[
+              'O Senhor é o meu pastor, nada me faltará.',
+              'Deitar-me faz em verdes pastos,',
+              'guia-me mansamente a águas mui quietas.',
+              'Refrigera a minha alma;',
+              'guia-me pelas veredas da justiça,',
+              'por amor do seu nome.'
+            ],
+            '02_Salmo_121_O_Meu_Socorro':[
+              'Levantarei os meus olhos para os montes,',
+              'de onde vem a minha salvação.',
+              'O meu socorro vem do Senhor,',
+              'que fez o céu e a terra.'
+            ]
+          }
+          pipeline=KPipeline(lang_code='p',repo_id='hexgrad/Kokoro-82M',device='cpu')
+          voice='pm_alex,pm_santa'
+          # Voice timbre, pitch, dynamics, equalization and loudness copied from approved v4.7.
+          speeds=[1.05,0.98,1.02,1.05,1.10,0.98]
+          pitch=23400
+          timing={}
+          for slug,phrases in scripts.items():
+            folder=out/slug
+            folder.mkdir(exist_ok=True)
+            durations=[]
+            for i,phrase in enumerate(phrases):
+              chunks=[np.asarray(g.audio,dtype=np.float32) for g in pipeline(phrase,voice=voice,speed=speeds[i%len(speeds)]) if g.audio is not None]
+              if not chunks: raise RuntimeError('No synthesized speech')
+              raw=folder/f'raw-{i:02}.wav'
+              wav=folder/f'voice-{i:02}.wav'
+              sf.write(raw,np.concatenate(chunks),24000,subtype='PCM_16')
+              filt=f'asetrate={pitch},aresample=24000,atempo={24000/pitch:.6f},highpass=f=75,equalizer=f=160:t=q:w=0.8:g=1,equalizer=f=300:t=q:w=1:g=-1.5,equalizer=f=2800:t=q:w=1:g=1.2,acompressor=threshold=0.20:ratio=1.7:attack=25:release=130,loudnorm=I=-16:TP=-2:LRA=9'
+              subprocess.run(['ffmpeg','-v','error','-y','-i',str(raw),'-af',filt,'-ar','24000','-ac','1','-c:a','pcm_s16le',str(wav)],check=True)
+              info=sf.info(wav)
+              durations.append({'text':phrase,'seconds':round(info.frames/info.samplerate,3),'wav':wav.name})
+              raw.unlink()
+            timing[slug]=durations
+          (out/'timings.json').write_text(json.dumps(timing,indent=2,ensure_ascii=False),encoding='utf-8')
+          print('Completed biblical narrations using approved Impacto Studio v4.7 parameters')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: biblical-voices-impacto-v47
+          path: output/biblical-voices/
+          if-no-files-found: error
+          retention-days: 7
