@@ -24,16 +24,20 @@ jobs:
       - name: Check required credentials
         env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-        run: test -n "$PIXABAY_API_KEY" || { echo 'Missing PIXABAY_API_KEY'; exit 1; }
+          GOOGLE_TTS_CREDENTIALS: ${{ secrets.GOOGLE_TTS_CREDENTIALS }}
+        run: |
+          test -n "$PIXABAY_API_KEY" || { echo 'Missing PIXABAY_API_KEY'; exit 1; }
+          test -n "$GOOGLE_TTS_CREDENTIALS" || { echo 'Missing GOOGLE_TTS_CREDENTIALS'; exit 1; }
       - name: Install free local tools
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-dejavu-core
-          pip install edge-tts==7.2.7 pillow
+          pip install 'google-cloud-texttospeech>=2.16,<3' pillow
           mkdir -p output/videos
       - name: Render cinematic pilot
         env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          GOOGLE_TTS_CREDENTIALS: ${{ secrets.GOOGLE_TTS_CREDENTIALS }}
         run: |
           python - <<'PY'
           import subprocess as sp
@@ -79,13 +83,23 @@ jobs:
                       return dest
               raise RuntimeError(f'No distinct eligible Pixabay footage for scene {i+1}')
           queries=[['exhausted athlete','athlete gym','fitness training'],['tying shoes','running shoes','runner preparation'],['runner uphill','running mountain','runner outdoors'],['intense workout','athlete training','gym workout'],['running training','athlete running','jogging'],['runner sunrise','running sunset','runner outdoors']]
+          from google.cloud import texttospeech
+          from google.oauth2 import service_account
+          credentials=service_account.Credentials.from_service_account_info(json.loads(os.environ['GOOGLE_TTS_CREDENTIALS']),scopes=['https://www.googleapis.com/auth/cloud-platform'])
+          client=texttospeech.TextToSpeechClient(credentials=credentials)
+          voice=texttospeech.VoiceSelectionParams(language_code='pt-BR',name='pt-BR-Neural2-B')
+          rates=[0.98,1.02,0.96,0.98,1.04,1.02]
+          pitches=[-1.0,-0.5,-1.0,-0.5,0.0,0.0]
+          if sum(map(len,phrases))>2000: raise RuntimeError('Pilot narration character budget exceeded')
           elapsed=0
           captions=[]
           clips=[]
           for i, phrase in enumerate(phrases):
               wav=out/f'voice{i}.wav'
               mp3=out/f'voice{i}.mp3'
-              run(['edge-tts','--voice','pt-BR-AntonioNeural','--rate=-5%','--text',phrase,'--write-media',str(mp3)])
+              ssml='<speak>'+html.escape(phrase).replace('? ', '? <break time="220ms"/> ').replace('. ', '. <break time="170ms"/> ')+'</speak>'
+              response=client.synthesize_speech(input=texttospeech.SynthesisInput(ssml=ssml),voice=voice,audio_config=texttospeech.AudioConfig(audio_encoding=texttospeech.AudioEncoding.MP3,speaking_rate=rates[i],pitch=pitches[i]),retry=None,timeout=45)
+              mp3.write_bytes(response.audio_content)
               run(['ffmpeg','-v','error','-y','-i',str(mp3),'-af','highpass=f=80,acompressor=threshold=0.125:ratio=3:attack=15:release=150,loudnorm=I=-16:TP=-1.5:LRA=7','-ac','1',str(wav)])
               with wave.open(str(wav)) as w:
                   duration=w.getnframes()/w.getframerate()
