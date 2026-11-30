@@ -23,8 +23,8 @@ jobs:
           python-version: '3.11'
       - name: Check required credentials
         env:
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-        run: test -n "$PEXELS_API_KEY" || { echo 'Missing PEXELS_API_KEY'; exit 1; }
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: test -n "$PIXABAY_API_KEY" || { echo 'Missing PIXABAY_API_KEY'; exit 1; }
       - name: Install free local tools
         run: |
           sudo apt-get update
@@ -33,12 +33,13 @@ jobs:
           mkdir -p output/videos
       - name: Render cinematic pilot
         env:
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: |
           python - <<'PY'
           import subprocess as sp
           from pathlib import Path
           from PIL import Image, ImageDraw, ImageFont
+          import urllib.error
           import os, math, wave, textwrap, json, urllib.request, urllib.parse, html, re, array, sys
           out=Path('output/videos')
           phrases=[
@@ -54,26 +55,30 @@ jobs:
           def stamp(s):
               ms=round(s*1000)
               return f'{ms//3600000:02}:{ms//60000%60:02}:{ms//1000%60:02},{ms%1000:03}'
-          # Pexels search candidates; visual and rights review remains mandatory.
+          # Pixabay candidates require visual and license review before publication.
           credits=[]
           used=set()
-          def footage(query, i, duration):
-              params={'query':query,'orientation':'portrait','size':'medium','per_page':30}
-              req=urllib.request.Request('https://api.pexels.com/videos/search?'+urllib.parse.urlencode(params),headers={'Authorization':os.environ['PEXELS_API_KEY']})
-              with urllib.request.urlopen(req,timeout=45) as response:
-                  videos=json.load(response).get('videos',[])
-              for v in videos:
-                  if v['id'] in used or v.get('duration',0)<duration: continue
-                  files=[x for x in v.get('video_files',[]) if x.get('file_type')=='video/mp4' and (x.get('width') or 0)>=720 and (x.get('height') or 0)>(x.get('width') or 0)]
-                  if not files: continue
-                  chosen=min(files,key=lambda x:abs(x['width']-1080))
-                  dest=out/f'footage{i}.mp4'
-                  run(['curl','--fail','--location','--retry','2','--max-time','90',chosen['link'],'-o',str(dest)])
-                  used.add(v['id'])
-                  credits.append({'scene':i+1,'title':query,'author':v.get('user',{}).get('name',''),'license':'Pexels License (review required)','license_url':'https://www.pexels.com/license/','source':v['url'],'changes':'vertical crop, color grading, captions'})
-                  return dest
-              raise RuntimeError('No distinct eligible Pexels footage: '+query)
-          queries=['exhausted athlete gym','runner tying shoes','runner uphill','athlete intense training','runner workout','runner sunrise']
+          def footage(terms, i, duration):
+              for query in terms:
+                  params={'key':os.environ['PIXABAY_API_KEY'],'q':query,'video_type':'film','safesearch':'true','per_page':40,'min_height':720}
+                  req=urllib.request.Request('https://pixabay.com/api/videos/?'+urllib.parse.urlencode(params))
+                  try:
+                      with urllib.request.urlopen(req,timeout=45) as response:
+                          videos=json.load(response).get('hits',[])
+                  except urllib.error.HTTPError as e:
+                      raise RuntimeError(f'Pixabay API HTTP {e.code}') from None
+                  for v in videos:
+                      if v['id'] in used or v.get('duration',0)<duration: continue
+                      files=[x for x in v.get('videos',{}).values() if x.get('url') and x.get('height',0)>=720 and x.get('width',0)>=720]
+                      if not files: continue
+                      chosen=max(files,key=lambda x:(x['height']>x['width'],min(x['height'],1920),min(x['width'],1920)))
+                      dest=out/f'footage{i}.mp4'
+                      run(['curl','--fail','--location','--retry','2','--max-time','90',chosen['url'],'-o',str(dest)])
+                      used.add(v['id'])
+                      credits.append({'scene':i+1,'title':query,'tags':v.get('tags'),'author':v.get('user',''),'license':'Pixabay Content License (review required)','license_url':'https://pixabay.com/service/license-summary/','source':v['pageURL'],'changes':'vertical crop, color grading, captions'})
+                      return dest
+              raise RuntimeError(f'No distinct eligible Pixabay footage for scene {i+1}')
+          queries=[['exhausted athlete','athlete gym','fitness training'],['tying shoes','running shoes','runner preparation'],['runner uphill','running mountain','runner outdoors'],['intense workout','athlete training','gym workout'],['running training','athlete running','jogging'],['runner sunrise','running sunset','runner outdoors']]
           elapsed=0
           captions=[]
           clips=[]
