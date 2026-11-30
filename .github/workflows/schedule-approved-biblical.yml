@@ -1,0 +1,144 @@
+name: Programar videos biblicos aprovados no YouTube
+on:
+  schedule:
+    # GitHub cron is UTC. Run ~1h43 before publication in Brasilia (UTC-3).
+    - cron: '17 20 * * 1' # Segunda 17h17 -> estreia 19h
+    - cron: '17 13 * * 2' # Terca 10h17 -> estreia 12h
+    - cron: '17 20 * * 4' # Quinta 17h17 -> estreia 19h
+    - cron: '17 10 * * 6' # Sabado 07h17 -> estreia 09h
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: Escolha o slot aprovado para a proxima postagem
+        required: true
+        type: choice
+        options:
+          - monday
+          - tuesday
+          - thursday
+          - saturday
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: upload-youtube-approved-biblical
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      eligible: ${{ steps.gate.outputs.eligible }}
+      slot: ${{ steps.gate.outputs.slot }}
+      release_tag: ${{ steps.gate.outputs.release_tag }}
+      asset_name: ${{ steps.gate.outputs.asset_name }}
+      publish_at: ${{ steps.gate.outputs.publish_at }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: gate
+        name: Verificar fila, direitos e agendamento
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          CRON: ${{ github.event.schedule }}
+          INPUT_SLOT: ${{ inputs.slot }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt
+          import json, os, re
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          schedules = {
+              'monday': (0, '19:00'),
+              'tuesday': (1, '12:00'),
+              'thursday': (3, '19:00'),
+              'saturday': (5, '09:00')
+          }
+          crons = {
+              '17 20 * * 1': 'monday',
+              '17 13 * * 2': 'tuesday',
+              '17 20 * * 4': 'thursday',
+              '17 10 * * 6': 'saturday'
+          }
+          event = os.environ['EVENT_NAME']
+          slot = crons.get(os.getenv('CRON', '')) if event == 'schedule' else os.getenv('INPUT_SLOT', '')
+          if slot not in schedules:
+              raise SystemExit('Invalid event/slot')
+          data = json.loads((Path('queue') / (slot+'.json')).read_text(encoding='utf-8'))
+          valid = all(data.get(k) is True for k in ('enabled','approved','rights_cleared'))
+          valid &= data.get('translation') == 'João Ferreira de Almeida 1911'
+          valid &= data.get('channel_id') == 'UCxOFjW_MRwbakr9364KreTQ'
+          valid &= bool(re.fullmatch(r'[A-Za-z0-9._-]+',data.get('release_tag','')))
+          valid &= bool(re.fullmatch(r'[A-Za-z0-9._-]+\.mp4',data.get('asset_name','')))
+          valid &= bool(re.fullmatch(r'[a-f0-9]{64}',data.get('video_sha256','')))
+          valid &= isinstance(data.get('credits'),list) and bool(data.get('credits'))
+          valid &= all(c.get('rights_reviewed') is True for c in data.get('credits',[]) if isinstance(c,dict))
+          valid &= all(isinstance(c,dict) for c in data.get('credits',[]))
+          now = dt.datetime.now(ZoneInfo('America/Sao_Paulo'))
+          weekday, hour = schedules[slot]
+          target_time = dt.time.fromisoformat(hour)
+          offset = (weekday - now.weekday()) % 7
+          target = dt.datetime.combine(now.date()+dt.timedelta(days=offset),
+                                       target_time,tzinfo=now.tzinfo)
+          if event == 'schedule':
+              # Delayed jobs never carry over into the next week.
+              valid &= offset == 0
+          elif target < now + dt.timedelta(minutes=15):
+              target += dt.timedelta(days=7)
+          valid &= target >= now+dt.timedelta(minutes=15)
+          with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as output:
+              print(f'eligible={str(bool(valid)).lower()}',file=output)
+              print(f'slot={slot}',file=output)
+              if valid:
+                  print(f'release_tag={data["release_tag"]}',file=output)
+                  print(f'asset_name={data["asset_name"]}',file=output)
+                  print(f'publish_at={target.strftime("%Y-%m-%d %H:%M")}',file=output)
+          print(f'Slot {slot}: '+('approved and queued' if valid else
+                                 'not approved, no verified media or outside schedule; skipping'))
+          PY
+
+  upload:
+    needs: gate
+    if: needs.gate.outputs.eligible == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar MP4 previamente aprovado dos Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.gate.outputs.release_tag }}
+          ASSET_NAME: ${{ needs.gate.outputs.asset_name }}
+        run: |
+          mkdir -p released
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern "$ASSET_NAME" --dir released
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Conferir hash SHA-256, autorizacoes e creditos
+        env:
+          SLOT: ${{ needs.gate.outputs.slot }}
+        run: python scripts/stage_approved_video.py "$SLOT" released
+      - name: Instalar cliente HTTP para YouTube
+        run: pip install requests==2.32.5
+      - name: Enviar PRIVADO com data de estreia no YouTube
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISH_AT_BRASILIA: ${{ needs.gate.outputs.publish_at }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python -m app.youtube_upload upload-input
+      - name: Registro de execucao
+        if: always()
+        env:
+          SLOT: ${{ needs.gate.outputs.slot }}
+          PUBLISH_AT: ${{ needs.gate.outputs.publish_at }}
+        run: |
+          {
+            echo '## Postagem de video biblico aprovado'
+            echo "Slot: $SLOT"
+            echo "Programacao solicitada (Brasilia): $PUBLISH_AT"
+            echo 'Confira acima se o YouTube confirmou o horario. Falhas NAO significam publicacao.'
+          } >> "$GITHUB_STEP_SUMMARY"
