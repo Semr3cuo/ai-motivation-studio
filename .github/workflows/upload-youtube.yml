@@ -1,4 +1,4 @@
-name: Upload private YouTube video
+name: LEGADO DESATIVADO - usar Programar videos biblicos aprovados
 
 on:
   workflow_dispatch:
@@ -36,7 +36,8 @@ concurrency:
 
 jobs:
   upload:
-    if: github.ref == 'refs/heads/main' && inputs.approved == true && inputs.rights_cleared == true
+    # Fluxo legado aposentado: gera metadados motivacionais, não recebe a fila bíblica aprovada.
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
