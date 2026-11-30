@@ -34,3 +34,12 @@ Substitui, a partir desta data, o roteiro motivacional secular dos pilotos anter
 - Gerar e validar prévia antes de publicação. O aval do vídeo piloto motivacional 3.2 NÃO significa aval de um novo vídeo cristão.
 - Não enviar ao YouTube nem agendar versão não aprovada; exigir verificação legal/licenças, revisão da edição bíblica e confirmação final da qualidade.
 - O calendário semanal previamente combinado pode ser retomado após a aprovação do novo formato.
+
+
+## Formatos e pauta (atualização de 30/11/2026)
+- **Vídeos longos (segunda-feira às 19h, Brasília):** narrativas de acontecimentos e personagens descritos na Bíblia. Exemplos: José e seus irmãos (Gênesis 37–50), Davi e Golias (1 Samuel 17), Daniel na cova dos leões (Daniel 6), Ester diante do rei (Ester 4–7), Jesus acalmando a tempestade (Marcos 4:35–41). São relatos bíblicos; não declarar que todos os detalhes possuem comprovação histórica independente.
+- **Shorts (terça-feira 12h, quinta-feira 19h, sábado 9h):** somente leitura dos versículos completos escolhidos; não inserir frases motivacionais, reflexões ou cenas contraditórias com o texto.
+- Nos vídeos longos, apresentar uma **narração original fiel à sequência do texto bíblico**, com referências dos capítulos e versículos na tela e na descrição. Separar expressamente a narração explicativa do texto bíblico citado literalmente. Não criar falas, motivações ou detalhes que não constem da passagem, a menos que sejam claramente apresentados como recurso dramático e não como fatos.
+- Consultar e conferir a edição histórica João Ferreira de Almeida 1911 para cada citação direta, evitando inadvertidamente texto de traduções modernas protegidas.
+- Para narrativas longas, usar cenas cinematográficas respeitosas e coerentes (paisagens e ilustrações/encenações autorizadas); não usar rostos identificáveis, personagens reais reconhecíveis, marcas nem gravações protegidas sem direitos adequados.
+- Todos os vídeos necessitam de pacote de direitos e aprovação do exemplar final antes de sua programação automática no YouTube. A aprovação do piloto anterior não aprova materiais futuros.
