@@ -67,3 +67,5 @@ for i, seg in enumerate(SEGMENTS):
     'https://www.sbb.org.br/biblia/ARA/PSA.121\n'
     'Produção NÃO aprovada e NÃO agendada.\n',encoding='utf-8')
 print('Created',len(meta),'segments, duration',round(sum(m['duration_seconds'] for m in meta),2))
+
+# Trigger workflow run for first biblical launch preview.
