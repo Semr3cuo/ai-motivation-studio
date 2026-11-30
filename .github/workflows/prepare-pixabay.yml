@@ -1,0 +1,39 @@
+name: Preparar filmagens Pixabay
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pixabay-candidates
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar candidatos e previsualizacoes
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: python3 scripts/pixabay_candidates.py
+      - name: Publicar candidatos para revisao de direitos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pixabay-candidates-review
+          path: |
+            output/pixabay/*.mp4
+            output/pixabay/*.jpg
+            output/pixabay/candidates.json
+          if-no-files-found: warn
+          retention-days: 3
+      - name: Orientacoes de uso
+        if: always()
+        run: |
+          {
+            echo "## Candidatos Pixabay — revisão obrigatória"
+            echo "Vídeos baixados automaticamente **não estão aprovados** para uso comercial."
+            echo "Verifique rostos, marcas, propriedade privada e todos os direitos de terceiros."
+            echo "Confira licença e página de cada vídeo no candidates.json."
+            echo "A geração/publicação do piloto permanece bloqueada até a revisão de direitos."
+          } >> "$GITHUB_STEP_SUMMARY"
