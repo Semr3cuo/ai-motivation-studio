@@ -39,12 +39,12 @@ jobs:
           import math, wave, textwrap, json, urllib.request, urllib.parse, html, re, array, sys
           out=Path('output/videos')
           phrases=[
-            'O seu compromisso vale mais do que a sua motivação.',
-            'Quando ninguém estiver olhando, escolha continuar.',
-            'Nos dias difíceis, reduza o ritmo, mas respeite o seu propósito.',
-            'O progresso nasce das pequenas decisões que você repete.',
-            'Não espere sentir coragem para agir. Comece com o que você tem.',
-            'Domine sua mente. Transforme sua vida.'
+            'Você vai desistir agora? Depois de tudo que já enfrentou?',
+            'Quando o despertador tocar, levante. Mesmo quando ninguém estiver olhando.',
+            'Quando suas pernas pesarem, lembre-se do motivo que fez você começar.',
+            'Não precisa vencer todos os dias. Precisa ter coragem para voltar e tentar de novo.',
+            'Cada treino, cada esforço, cada escolha difícil constrói a pessoa que você quer ser.',
+            'Hoje, dê mais um passo. Não espere a motivação chegar. Domine sua mente. Transforme sua vida.'
           ]
           def run(args, **kw):
               sp.run(args, check=True, **kw)
@@ -55,7 +55,7 @@ jobs:
           credits=[]
           used=set()
           def footage(query, i):
-              for term in (query, 'running athlete', 'running', 'jogging', 'hiking'):
+              for term in (query, 'marathon runners', 'athletics running race'):
                   result=search_footage(term,i)
                   if result is not None: return result
               raise RuntimeError('No eligible footage found: '+query)
@@ -77,8 +77,12 @@ jobs:
                   license=val('LicenseShortName')
                   if license not in ('CC0','Public domain','CC BY 4.0','CC BY 3.0','CC BY 2.0') or val('Restrictions').strip().lower() not in ('','none') or not info.get('mime','').startswith('video/') or not 100000<info.get('size',0)<100000000 or min(info.get('width',0)*16/9,info.get('height',0))<720 or p['title'] in used:
                       continue
-                  description=(p['title']+' '+val('ImageDescription')).lower()
-                  if not any(word in description for word in ('running','runner','jogging','athlete','athletics','marathon','hiking','hiker','training','sprint','trail')) or any(word in description for word in ('animation','animated','simulation','diagram','treadmill test','video game','cartoon')):
+                  title=p['title'].lower()
+                  description=(title+' '+val('ImageDescription')).lower()
+                  # Require human running context in the filename itself; fail closed.
+                  if not re.search(r'\b(runners?|marathon|jogging|athletics|sprinters?|running race|trail running)\b',title):
+                      continue
+                  if re.search(r'\b(ambulance|cheetah|animal|tap|faucet|river|water|engine|machine|animation|animated|simulation|diagram|cartoon|game|horse|dog|cat|train)\b',description):
                       continue
                   dest=out/f'footage{i}.video'
                   try:
@@ -94,22 +98,22 @@ jobs:
                   credits.append({'scene':i+1,'title':p['title'],'author':val('Artist'),'license':license,'license_url':val('LicenseUrl'),'source':info.get('descriptionurl'),'changes':'vertical crop, color grading, fades, captions'})
                   return dest
               return None
-          queries=['runner training outdoors','running athlete road','trail running uphill','runner endurance training','jogging sunrise','trail runner mountain']
+          queries=['marathon runners start','runners training outdoors','trail running uphill','marathon runners endurance','athletics running race','marathon runners finish']
           elapsed=0
           captions=[]
           clips=[]
           for i, phrase in enumerate(phrases):
               wav=out/f'voice{i}.wav'
-              run(['piper','--model','voice/model.onnx','--output_file',str(wav),'--length_scale','1.08'],input=phrase+'\n',text=True)
+              run(['piper','--model','voice/model.onnx','--output_file',str(wav),'--length_scale','1.02','--noise_scale','0.667','--noise_w','0.8'],input=phrase+'\n',text=True)
               with wave.open(str(wav)) as w:
                   duration=w.getnframes()/w.getframerate()
-              frames=math.ceil((duration+0.18)*30)
+              frames=math.ceil((duration+0.42)*30)
               length=frames/30
               captions.append(f'{i+1}\n{stamp(elapsed)} --> {stamp(elapsed+duration)}\n{phrase}\n')
               elapsed+=length
               bg=footage(queries[i],i)
               sub=out/f'scene{i}.srt'
-              sub.write_text(f'1\n00:00:00,000 --> {stamp(duration)}\n'+ '\n'.join(textwrap.wrap(phrase,25))+'\n',encoding='utf-8')
+              sub.write_text(f'1\n00:00:00,000 --> {stamp(duration)}\n'+ '\n'.join(textwrap.wrap(phrase,30))+'\n',encoding='utf-8')
               clip=out/f'clip{i}.mp4'
               vf=f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,eq=contrast=1.08:saturation=0.88:brightness=-0.025,fade=t=in:d=0.12,fade=t=out:st={max(0,length-0.12)}:d=0.12,subtitles={sub}:force_style='FontName=DejaVu Sans,FontSize=15,Bold=1,Outline=1.5,Shadow=1,Alignment=2,MarginV=105'"
               run(['ffmpeg','-v','error','-y','-stream_loop','-1','-i',str(bg),'-i',str(wav),'-map','0:v:0','-map','1:a:0','-vf',vf,'-af','apad','-t',str(length),'-c:v','libx264','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-c:a','aac','-ar','48000','-ac','1',str(clip)])
@@ -135,6 +139,8 @@ jobs:
               w.setparams((1,2,rate,0,'NONE','not compressed'))
               w.writeframes(samples.tobytes())
           run(['ffmpeg','-v','error','-y','-i',str(joined),'-i',str(music),'-filter_complex','[0:a]volume=1[v];[1:a]volume=0.55[m];[v][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]','-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-movflags','+faststart',str(final)])
+          if not 30 <= elapsed <= 45:
+              raise RuntimeError(f'Pilot duration outside 30–45 seconds: {elapsed:.2f}')
           (out/'credits.json').write_text(json.dumps(credits,ensure_ascii=False,indent=2),encoding='utf-8')
           (out/'mente-inabalavel.srt').write_text('\n'.join(captions),encoding='utf-8')
           run(['ffprobe','-v','error','-show_streams','-show_format',str(final)])
