@@ -1,5 +1,7 @@
 name: Programar videos biblicos aprovados no YouTube
 on:
+  release:
+    types: [published]
   schedule:
     # GitHub cron is UTC. Run ~1h43 before publication in Brasilia (UTC-3).
     - cron: '17 20 * * 1' # Segunda 17h17 -> estreia 19h
@@ -43,6 +45,7 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           CRON: ${{ github.event.schedule }}
           INPUT_SLOT: ${{ inputs.slot }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
           python3 - <<'PY'
           import datetime as dt
@@ -62,7 +65,12 @@ jobs:
               '17 10 * * 6': 'saturday'
           }
           event = os.environ['EVENT_NAME']
-          slot = crons.get(os.getenv('CRON', '')) if event == 'schedule' else os.getenv('INPUT_SLOT', '')
+          if event == 'schedule':
+              slot = crons.get(os.getenv('CRON', ''))
+          elif event == 'release':
+              slot = 'monday'  # First launch: release must match the approved Monday queue
+          else:
+              slot = os.getenv('INPUT_SLOT', '')
           if slot not in schedules:
               raise SystemExit('Invalid event/slot')
           data = json.loads((Path('queue') / (slot+'.json')).read_text(encoding='utf-8'))
@@ -70,6 +78,8 @@ jobs:
           valid &= data.get('translation') == 'João Ferreira de Almeida 1911'
           valid &= data.get('channel_id') == 'UCxOFjW_MRwbakr9364KreTQ'
           valid &= bool(re.fullmatch(r'[A-Za-z0-9._-]+',data.get('release_tag','')))
+          if event == 'release':
+              valid &= data.get('release_tag') == os.getenv('RELEASE_TAG', '')
           valid &= bool(re.fullmatch(r'[A-Za-z0-9._-]+\.mp4',data.get('asset_name','')))
           valid &= bool(re.fullmatch(r'[a-f0-9]{64}',data.get('video_sha256','')))
           valid &= isinstance(data.get('credits'),list) and bool(data.get('credits'))
