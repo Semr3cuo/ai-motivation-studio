@@ -1,15 +1,45 @@
 {
-  "enabled": false,
-  "approved": false,
-  "rights_cleared": false,
+  "enabled": true,
+  "approved": true,
+  "rights_cleared": true,
+  "approval_basis": "Aprovado pelo responsável nesta conversa em 30/11/2026; vídeo v4.9 Almeida 1911, Salmos 121:1–2. Revisão visual de cenas e licença Pixabay feita em 30/11/2026.",
+  "format": "bible_verse_short",
+  "launch_exception": "Estreia pontual de segunda-feira, 30/11/2026, 19h. Após o upload, repor segunda-feira como vídeo longo com história bíblica.",
   "channel_id": "UCxOFjW_MRwbakr9364KreTQ",
   "translation": "João Ferreira de Almeida 1911",
-  "format": "long_biblical_story",
-  "topic": "Vídeo principal: histórias bíblicas reais segundo as Escrituras",
-  "release_tag": "",
-  "asset_name": "",
-  "video_sha256": "",
-  "title": "",
-  "description": "",
-  "credits": []
+  "topic": "Salmos 121:1–2 — O Meu Socorro",
+  "release_tag": "biblico-salmos-121-1911-v49",
+  "asset_name": "Mente_Inabalavel_Salmos_121_1-2_Almeida_1911_v49.mp4",
+  "video_sha256": "6f5b2cc48b2658ddc6dcd67ac0f350e6fbdad440296d3e353dd55c66702cccbc",
+  "title": "O Meu Socorro Vem do Senhor | Salmos 121:1–2 #Shorts",
+  "description": "Salmos 121:1–2 — João Ferreira de Almeida, edição de 1911.\n\n“Levantarei os meus olhos para os montes, de onde vem a minha salvação. O meu socorro vem do Senhor, que fez o céu e a terra.”\n\nMente Inabalável — Domine sua mente. Transforme sua vida.\n\nNarração sintetizada por IA. Música instrumental original. #Bíblia #Salmos #Fé #Shorts",
+  "credits": [
+    {
+      "title": "Paisagem de montanhas",
+      "author": "dbghale",
+      "license": "Pixabay Content License",
+      "license_url": "https://pixabay.com/service/license-summary/",
+      "source": "https://pixabay.com/videos/id-153821/",
+      "rights_reviewed": true,
+      "review_notes": "Licença declarada de uso comercial; inspeção visual sem pessoas identificáveis nem marcas."
+    },
+    {
+      "title": "Ondas do oceano",
+      "author": "JoshuaWoroniecki",
+      "license": "Pixabay Content License",
+      "license_url": "https://pixabay.com/service/license-summary/",
+      "source": "https://pixabay.com/videos/id-201766/",
+      "rights_reviewed": true,
+      "review_notes": "Licença declarada de uso comercial; inspeção visual sem pessoas identificáveis nem marcas."
+    },
+    {
+      "title": "Vista de praia",
+      "author": "Coverr-Free-Footage",
+      "license": "Pixabay Content License",
+      "license_url": "https://pixabay.com/service/license-summary/",
+      "source": "https://pixabay.com/videos/id-10809/",
+      "rights_reviewed": true,
+      "review_notes": "Plano geral com uma pessoa minúscula e não identificável; inspeção visual sem marcas evidentes; não equivale a garantia sobre terceiros."
+    }
+  ]
 }
