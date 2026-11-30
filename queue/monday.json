@@ -41,5 +41,8 @@
       "rights_reviewed": true,
       "review_notes": "Plano geral com uma pessoa minúscula e não identificável; inspeção visual sem marcas evidentes; não equivale a garantia sobre terceiros."
     }
-  ]
+  ],
+  "release_asset_verified_at": "2026-11-30T19:18:14Z",
+  "release_asset_size_bytes": 2720537,
+  "release_asset_verification": "GitHub release lists the exact named MP4; local approved SHA-256 matched queue hash; remote SHA will be checked by staging job before upload."
 }
