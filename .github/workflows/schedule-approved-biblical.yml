@@ -1,7 +1,7 @@
 name: Programar videos biblicos aprovados no YouTube
 on:
   release:
-    types: [published]
+    types: [published, edited]
   schedule:
     # GitHub cron is UTC. Run ~1h43 before publication in Brasilia (UTC-3).
     - cron: '17 20 * * 1' # Segunda 17h17 -> estreia 19h
