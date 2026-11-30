@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       render_video:
-        description: 'Render video only when reviewed footage library is ready; Impacto voice selected; refinement pending review'
+        description: 'Render video only when reviewed footage library is ready; Impacto Studio v4.7 approved by channel owner'
         type: boolean
         default: false
 
@@ -86,7 +86,7 @@ jobs:
               mp3=out/f'{name}.mp3'
               run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(listing),'-c:a','libmp3lame','-ar','48000','-b:a','192k',str(mp3)])
               run(['ffmpeg','-v','error','-i',str(mp3),'-f','null','-'])
-          # Preserve selected Impacto voice for renderer; refinement pending review.
+          # Preserve approved Impacto Studio v4.7 voice for renderer.
           import shutil
           for i in range(len(phrases)):
               shutil.copyfile(out/'C-impacto-v47'/f'voice{i}.wav',out/f'voice{i}.wav')
