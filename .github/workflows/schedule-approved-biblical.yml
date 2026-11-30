@@ -1,5 +1,9 @@
 name: Programar videos biblicos aprovados no YouTube
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'queue/monday.json'
   release:
     types: [published, edited]
   schedule:
@@ -67,8 +71,8 @@ jobs:
           event = os.environ['EVENT_NAME']
           if event == 'schedule':
               slot = crons.get(os.getenv('CRON', ''))
-          elif event == 'release':
-              slot = 'monday'  # First launch: release must match the approved Monday queue
+          elif event in ('release', 'push'):
+              slot = 'monday'  # Approved one-time Monday launch; the SHA pin guards the exact MP4
           else:
               slot = os.getenv('INPUT_SLOT', '')
           if slot not in schedules:
