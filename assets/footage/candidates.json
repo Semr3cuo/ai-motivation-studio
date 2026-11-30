@@ -1,0 +1,62 @@
+[
+  {
+    "category": "esforco",
+    "id": 6454278,
+    "author": "Julia Larson",
+    "source": "https://www.pexels.com/video/a-tired-woman-6454278/",
+    "file": "esforco.mp4",
+    "reviewed": false,
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/"
+  },
+  {
+    "category": "disciplina",
+    "id": 6296282,
+    "author": "Pavel Danilyuk",
+    "source": "https://www.pexels.com/video/a-man-putting-hand-wraps-on-his-hand-6296282/",
+    "file": "disciplina.mp4",
+    "reviewed": false,
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/"
+  },
+  {
+    "category": "superacao",
+    "id": 9777606,
+    "author": "Kakhraman Nazarov",
+    "source": "https://www.pexels.com/video/young-man-coming-to-punching-bag-at-gym-9777606/",
+    "file": "superacao.mp4",
+    "reviewed": false,
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/"
+  },
+  {
+    "category": "persistencia",
+    "id": 30157095,
+    "author": "JULLIAN PRODUCTION",
+    "source": "https://www.pexels.com/video/moody-indoor-exercise-session-with-punching-bag-30157095/",
+    "file": "persistencia.mp4",
+    "reviewed": false,
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/"
+  },
+  {
+    "category": "treino",
+    "id": 7989816,
+    "author": "Annushka Ahuja",
+    "source": "https://www.pexels.com/video/a-man-punching-bag-7989816/",
+    "file": "treino.mp4",
+    "reviewed": false,
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/"
+  },
+  {
+    "category": "conquista",
+    "id": null,
+    "author": null,
+    "source": null,
+    "file": "conquista.mp4",
+    "reviewed": false,
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/"
+  }
+]
