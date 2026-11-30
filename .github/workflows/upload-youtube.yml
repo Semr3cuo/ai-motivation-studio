@@ -12,10 +12,19 @@ on:
         required: true
         type: string
       approved:
-        description: Revisei este vídeo e autorizo o envio privado ao canal
+        description: Revisei o MP4 e autorizo o envio privado ao canal
         required: true
         type: boolean
         default: false
+      rights_cleared:
+        description: Confirmei licencas, pessoas e marcas de todas as filmagens
+        required: true
+        type: boolean
+        default: false
+      publish_at_brasilia:
+        description: 'Agendamento em Brasilia YYYY-MM-DD HH:MM; deixe vazio para manter privado'
+        required: false
+        type: string
 
 permissions:
   actions: read
@@ -27,7 +36,7 @@ concurrency:
 
 jobs:
   upload:
-    if: github.ref == 'refs/heads/main' && inputs.approved == true
+    if: github.ref == 'refs/heads/main' && inputs.approved == true && inputs.rights_cleared == true
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -65,6 +74,7 @@ jobs:
       - name: Upload and verify private video
         env:
           GH_TOKEN: ${{ github.token }}
+          PUBLISH_AT_BRASILIA: ${{ inputs.publish_at_brasilia }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
