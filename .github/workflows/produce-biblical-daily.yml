@@ -1,0 +1,96 @@
+name: Criar videos biblicos diariamente - rascunhos
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/generate_biblical_daily.py'
+  schedule:
+    # 07h00 Brasilia (10h UTC): a daily creative draft, including non-publication days.
+    - cron: '0 10 * * *'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Dia do video em Brasilia (YYYY-MM-DD); vazio = hoje'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: biblical-daily-production
+  cancel-in-progress: false
+
+jobs:
+  create:
+    runs-on: ubuntu-latest
+    timeout-minutes: 48
+    steps:
+      - uses: actions/checkout@v4
+      - name: Identify the local Brazilian publication day
+        id: day
+        env:
+          REQUESTED_DATE: ${{ inputs.date }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt,os
+          from zoneinfo import ZoneInfo
+          date=dt.date.fromisoformat(os.environ["REQUESTED_DATE"]) if os.environ.get("REQUESTED_DATE") else dt.datetime.now(ZoneInfo("America/Sao_Paulo")).date()
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              print('slot='+date.strftime('%A').lower(),file=f)
+              print('date='+date.isoformat(),file=f)
+          print('Producing Bible video for',date.isoformat(),date.strftime('%A'))
+          PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install free CPU narration and video tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-dejavu-core espeak-ng libsndfile1
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install 'kokoro==0.9.4' 'misaki[pt]' soundfile pillow numpy
+      - name: Download already-approved Mente Inabalavel logo outro
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p branding
+          gh release download 'biblico-salmos-121-1911-v49' \
+            --repo "$GITHUB_REPOSITORY" \
+            --pattern 'Mente_Inabalavel_Salmos_121_1-2_Almeida_1911_v49.mp4' \
+            --dir branding
+          mv branding/Mente_Inabalavel_Salmos_121_1-2_Almeida_1911_v49.mp4 branding/approved.mp4
+      - name: Generate and validate fresh Bible video
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          TARGET_SLOT: ${{ steps.day.outputs.slot }}
+          TARGET_DATE: ${{ steps.day.outputs.date }}
+        run: |
+          python -m py_compile scripts/generate_biblical_daily.py
+          python scripts/generate_biblical_daily.py \
+            --slot "$TARGET_SLOT" --date "$TARGET_DATE" \
+            --approved-outro branding/approved.mp4
+      - name: Archive draft to review (never auto-publish)
+        uses: actions/upload-artifact@v4
+        with:
+          name: 'biblico-${{ steps.day.outputs.date }}-revisao'
+          path: |
+            output/biblical-current/mente-inabalavel.mp4
+            output/biblical-current/mente-inabalavel.srt
+            output/biblical-current/credits.json
+            output/biblical-current/metadata.json
+            output/biblical-current/timeline.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Show approval and publishing instructions
+        env:
+          TARGET_SLOT: ${{ steps.day.outputs.slot }}
+          TARGET_DATE: ${{ steps.day.outputs.date }}
+        run: |
+          {
+            echo '## Video gerado para revisao'
+            echo "Data: $TARGET_DATE | Dia: $TARGET_SLOT"
+            echo 'O vídeo foi renderizado automaticamente, mas NÃO foi enviado ao YouTube.'
+            echo 'Confira a fidelidade ao texto bíblico, narração, sincronização e direitos das cenas.'
+            echo 'Depois de aprovar o MP4 exato, é preciso liberá-lo na fila de publicação com SHA-256.'
+          } >> "$GITHUB_STEP_SUMMARY"
