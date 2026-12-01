@@ -1,0 +1,99 @@
+name: Publicar Short biblico aprovado pelo chat
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'queue/approval_request.json'
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: youtube-approved-bible
+  cancel-in-progress: false
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validar aprovacao explicita e hash do video
+        id: approval
+        run: |
+          python3 - <<'PY'
+          import json,os,re
+          o=json.load(open('queue/approval_request.json',encoding='utf-8'))
+          if o.get('approved') is not True or o.get('rights_cleared') is not True:
+              raise SystemExit('This request does not carry explicit user + rights approval')
+          if not re.fullmatch(r'[0-9]+',str(o.get('generation_run_id',''))):
+              raise SystemExit('Invalid generation run ID')
+          if not re.fullmatch(r'[a-f0-9]{64}',str(o.get('approved_sha256',''))):
+              raise SystemExit('Invalid approved video SHA')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              print('run_id='+str(o['generation_run_id']),file=f)
+              print('sha256='+o['approved_sha256'],file=f)
+          PY
+      - name: Conferir procedencia do video no GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ steps.approval.outputs.run_id }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" |
+            jq -e --arg repo "$GITHUB_REPOSITORY" '
+              .path == ".github/workflows/produce-biblical-daily.yml" and
+              .conclusion == "success" and
+              .head_branch == "main" and .head_repository.full_name == $repo'
+      - name: Baixar artefato exato gerado automaticamente
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ steps.approval.outputs.run_id }}
+          pattern: biblico-*-revisao
+          merge-multiple: true
+          github-token: ${{ github.token }}
+          path: upload-input
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Conferir MP4, traducao, direitos, data e horario
+        env:
+          APPROVED_SHA: ${{ steps.approval.outputs.sha256 }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt,hashlib,json,os
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          root=Path('upload-input')
+          with (root/'mente-inabalavel.mp4').open('rb') as f:
+              sha=hashlib.file_digest(f,'sha256').hexdigest()
+          data=json.loads((root/'metadata.json').read_text(encoding='utf-8'))
+          credits=json.loads((root/'credits.json').read_text(encoding='utf-8'))
+          if sha!=os.environ['APPROVED_SHA'] or sha!=data.get('video_sha256'):
+              raise SystemExit('This is NOT the exact video approved by the channel owner')
+          if data.get('channel_id')!='UCxOFjW_MRwbakr9364KreTQ' or data.get('translation')!='João Ferreira de Almeida 1911':
+              raise SystemExit('Wrong channel or Bible version')
+          if not isinstance(credits,list) or not credits or any(c.get('rights_reviewed') is not True for c in credits):
+              raise SystemExit('Footage license verification missing')
+          date=dt.date.fromisoformat(data['service_date'])
+          schedule={0:('monday','19:00'),1:('tuesday','12:00'),3:('thursday','19:00'),5:('saturday','09:00')}
+          if date.weekday() not in schedule or data['slot']!=schedule[date.weekday()][0]:
+              raise SystemExit('Video day is not scheduled for publication')
+          local=dt.datetime.now(ZoneInfo('America/Sao_Paulo'))
+          publication=dt.datetime.combine(date,dt.time.fromisoformat(schedule[date.weekday()][1]),tzinfo=local.tzinfo)
+          if publication<=local+dt.timedelta(minutes=15):
+              raise SystemExit('Scheduled time has passed / is too close to publish safely')
+          data['approved']=True
+          data['rights_cleared']=True
+          data['approval_status']='Approved explicitly in ChatGPT by the channel owner'
+          (root/'metadata.json').write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8')
+          with open(os.environ['GITHUB_ENV'],'a') as out:
+              print('PUBLISH_AT_BRASILIA='+publication.strftime('%Y-%m-%d %H:%M'),file=out)
+          print('Approved date and exact file:',publication.isoformat(),sha)
+          PY
+      - name: Instalar cliente YouTube
+        run: pip install requests==2.32.5
+      - name: Enviar e verificar agendamento privado
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python -m app.youtube_upload upload-input
