@@ -74,7 +74,18 @@ def load_content(slot,date):
             if chunk:
                 segments.append(chunk)
     else:
-        segments=list(choice["verses"])
+        segments=[]
+        for verse in choice["verses"]:
+            clauses=re.split(r"(?<=[,;:.!?])\\s+",verse.strip())
+            phrase=""
+            for clause in clauses:
+                proposed=(phrase+" "+clause).strip()
+                if phrase and len(proposed)>67:
+                    segments.append(phrase)
+                    phrase=clause
+                else:
+                    phrase=proposed
+            if phrase:segments.append(phrase)
     if not segments or any(not s.strip() for s in segments):
         raise RuntimeError("Incomplete curated Bible content")
     return choice,segments
@@ -153,27 +164,29 @@ def wrap(draw,text,f,max_width):
     return lines
 
 def overlay(text,reference,slot,index):
+    """Render approved-style minimal overlays: gold reference, brief white subtitle."""
     im=Image.new("RGBA",(720,1280),(0,0,0,0))
     d=ImageDraw.Draw(im)
-    small=font(23,True)
-    top=f"{reference.upper()}"
-    edition="JOÃO FERREIRA DE ALMEIDA · 1911"
-    d.rounded_rectangle((62,75,658,175),radius=18,fill=(7,11,20,155))
-    d.text((360,101),top,font=small,fill="white",anchor="mm")
-    d.text((360,142),edition,font=font(14),fill=(225,225,225),anchor="mm")
-    size=33 if slot=="monday" else 41
-    f=font(size,True)
-    lines=wrap(d,text,f,610)
-    if len(lines)>7:
-        f=font(29 if slot=="monday" else 34,True)
-        lines=wrap(d,text,f,610)
-    stride=f.size+11
-    box_height=len(lines)*stride+35
-    y=min(1050-box_height,1050)
-    d.rounded_rectangle((35,y,685,y+box_height),radius=20,fill=(5,8,15,165))
+    d.rounded_rectangle((150,130,570,207),radius=17,fill=(8,12,22,154))
+    d.text((360,156),reference.upper(),font=font(31,True),
+           fill=(244,202,98),anchor="mm")
+    d.text((360,186),"JOÃO FERREIRA DE ALMEIDA · 1911",
+           font=font(13),fill=(238,238,238),anchor="mm")
+    f=font(32)
+    lines=wrap(d,text,f,595)
+    if len(lines)>3:
+        f=font(27)
+        lines=wrap(d,text,f,600)
+    if len(lines)>4:
+        raise RuntimeError("Subtitle passage too long to display legibly")
+    stride=f.size+9
+    box_height=len(lines)*stride+18
+    y=925-(len(lines)-1)*stride//2
+    d.rounded_rectangle((48,y-10,672,y+box_height),radius=16,
+                        fill=(6,10,17,162))
     for j,line in enumerate(lines):
-        d.text((360,y+18+j*stride),line,font=f,fill="white",anchor="mt",
-               stroke_width=0)
+        d.text((360,y+7+j*stride),line,font=f,
+               fill=(255,255,255),anchor="mt")
     p=TMP/f'overlay-{index:03d}.png'
     im.save(p)
     return p
