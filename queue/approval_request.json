@@ -1,0 +1,8 @@
+{
+  "approved": false,
+  "rights_cleared": false,
+  "generation_run_id": "",
+  "approved_sha256": "",
+  "requested_by": "",
+  "notes": "Set true and submit exact approved MP4 ID/hash after user's explicit review. A push to this file starts the hash-verified upload."
+}
