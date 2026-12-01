@@ -30,3 +30,7 @@ Depois confirme a publicação em **YouTube Studio > Conteúdo > Programado**, e
 ## Sobre o Short de 01/12/2026
 
 A primeira seleção de terça da biblioteca é Isaías 41:10. A geração foi iniciada com a mudança do script; o sucesso só estará comprovado depois de MP4 e hash presentes no artifact e o YouTube não estará agendado até a aprovação.
+
+## Aprovação diretamente no ChatGPT
+
+Depois de assistir ao MP4 gerado, o responsável pode enviar na conversa sua aprovação explícita do vídeo e dos direitos de uso das imagens. O assistente registra o ID da execução e o hash SHA-256 do exemplar aprovado em `queue/approval_request.json` (sem copiar o vídeo para o GitHub), e a alteração da fila dispara `Publicar Short biblico aprovado pelo chat`. Esse workflow baixa o artefato gerado no run verificado, valida a integridade, a tradução e o horário de Brasília, e envia em modo privado com agendamento futuro. Nenhum vídeo é publicado apenas pela existência de um rascunho. Nunca aprovar direitos de forma fictícia.
