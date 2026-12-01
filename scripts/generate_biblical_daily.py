@@ -76,7 +76,7 @@ def load_content(slot,date):
     else:
         segments=[]
         for verse in choice["verses"]:
-            clauses=re.split(r"(?<=[,;:.!?])\\s+",verse.strip())
+            clauses=re.split(r"(?<=[,;:.!?])\s+",verse.strip())
             phrase=""
             for clause in clauses:
                 proposed=(phrase+" "+clause).strip()
