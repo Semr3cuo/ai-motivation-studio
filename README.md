@@ -1,3 +1,19 @@
+# Mente Inabalável — produção bíblica automática
+
+**Sistema atual (dezembro de 2026):** geração diária de vídeos bíblicos com passagens de João Ferreira de Almeida 1911, paisagens naturais, voz Impacto Studio, legendas sincronizadas, trilha original e encerramento dourado. Os vídeos gerados seguem para revisão, antes de serem enviados ou agendados no canal.
+
+- [Gerar vídeos diariamente](.github/workflows/produce-biblical-daily.yml) — execução diária às 7h de Brasília, com rascunhos e pacote de revisão
+- [Aprovar e agendar um vídeo gerado](.github/workflows/approve-generated-biblical.yml) — valida hash SHA-256 e confirma direitos antes do upload
+- [Diretriz editorial bíblica](docs/diretriz-editorial-biblica.md)
+- [Manual completo da produção diária](docs/producao-automatica-diaria.md)
+- [Calendário de postagens](docs/como-programar-postagens.md)
+
+**Dias de publicação combinados:** segunda-feira 19h (história bíblica longa); terça-feira 12h, quinta-feira 19h e sábado 9h (Shorts), horário de Brasília. A geração de rascunhos ocorre todos os dias, inclusive nos dias sem postagem. Publicação não é feita sem aprovação do vídeo exato. A validação de um upload de Salmos 121:1–2 em 30/11 não implica aprovação de outros vídeos.
+
+---
+
+## Legado técnico
+
 # AI Motivation Studio
 
 Automated AI motivation video creation and publishing studio.
