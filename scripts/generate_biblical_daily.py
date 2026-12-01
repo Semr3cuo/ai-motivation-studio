@@ -57,8 +57,10 @@ def load_content(slot,date):
     if bank.get("translation","").startswith(PUBLIC_DOMAIN_EDITION) is False:
         raise RuntimeError("Unexpected Bible edition")
     # Deterministic selection rotates without a random or AI-generated Scripture.
-    week=(date-dt.date(2026,12,1)).days//7
-    index=(week+(0 if slot=="monday" else {"tuesday":0,"wednesday":1,"thursday":2,"friday":3,"saturday":4,"sunday":5}[slot]))%len(items)
+    elapsed=(date-dt.date(2026,12,1)).days
+    # Each new calendar day advances to the next curated passage, without
+    # repeating a Tuesday passage on Wednesday the following week.
+    index=((elapsed//7) if slot=="monday" else elapsed)%len(items)
     choice=items[index]
     if slot=="monday":
         paragraphs=choice["sections"]
