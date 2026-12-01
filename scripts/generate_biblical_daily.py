@@ -99,8 +99,8 @@ def download_approved():
             raise RuntimeError(f"Approved Pixabay video ID {item['id']} is unavailable")
         hit=hits[0]
         variants=hit.get("videos") or {}
-        variant=next((variants[v] for v in ("small","medium","tiny") if
-                      variants.get(v,{}).get("url") and
+        variant=next((variants[v] for v in ("medium","small","tiny") if
+                      variants.get(v,{}).get("url") and\n                      int(variants[v].get("width") or 0)>=640 and
                       10000<int(variants[v].get("size") or 0)<=18000000),None)
         if variant is None:
             raise RuntimeError("No reasonable approved footage rendition")
