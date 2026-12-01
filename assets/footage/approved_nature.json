@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "license": "Pixabay Content License",
+  "license_url": "https://pixabay.com/service/license-summary/",
+  "reviewed_on": "2026-11-30",
+  "review_notes": "Three nature clips already visually examined for approved Psalm 121 upload. No recognizable faces, prominent trademarks or inappropriate elements were found in that reviewed cut. Fetch each item only by its immutable Pixabay ID; do not use search discovery in automated publishing.",
+  "videos": [
+    {
+      "id": 153821,
+      "label": "Montanhas ao amanhecer",
+      "author": "dbghale",
+      "source": "https://pixabay.com/videos/id-153821/",
+      "category": "mountains",
+      "rights_reviewed": true
+    },
+    {
+      "id": 201766,
+      "label": "Ondas do oceano",
+      "author": "JoshuaWoroniecki",
+      "source": "https://pixabay.com/videos/id-201766/",
+      "category": "waves",
+      "rights_reviewed": true
+    },
+    {
+      "id": 10809,
+      "label": "Vista de praia",
+      "author": "Coverr-Free-Footage",
+      "source": "https://pixabay.com/videos/id-10809/",
+      "category": "beach",
+      "rights_reviewed": true
+    }
+  ]
+}
