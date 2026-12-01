@@ -65,14 +65,28 @@ def load_content(slot,date):
         segments=[]
         for para in paragraphs:
             sentences=re.split(r"(?<=[.!?])\s+",para)
-            chunk=""
             for sent in sentences:
-                if len(chunk)+len(sent)>185 and chunk:
-                    segments.append(chunk)
-                    chunk=""
-                chunk=(chunk+" "+sent).strip()
-            if chunk:
-                segments.append(chunk)
+                clauses=re.split(r"(?<=[,;:.!?])\s+",sent.strip())
+                chunk=""
+                for clause in clauses:
+                    proposed=(chunk+" "+clause).strip()
+                    if chunk and len(proposed)>92:
+                        segments.append(chunk)
+                        chunk=clause
+                    else:
+                        chunk=proposed
+                if chunk:
+                    # A long unpunctuated phrase can still exceed the display budget.
+                    words=chunk.split()
+                    part=""
+                    for word in words:
+                        proposed=(part+" "+word).strip()
+                        if part and len(proposed)>92:
+                            segments.append(part)
+                            part=word
+                        else:
+                            part=proposed
+                    if part:segments.append(part)
     else:
         segments=[]
         for verse in choice["verses"]:
