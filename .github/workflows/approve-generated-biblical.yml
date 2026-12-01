@@ -1,0 +1,110 @@
+name: Aprovar e agendar video biblico gerado
+on:
+  workflow_dispatch:
+    inputs:
+      generation_run_id:
+        description: ID da execucao de producao com video para revisar
+        required: true
+        type: string
+      approved_sha256:
+        description: SHA-256 do MP4 exato revisado (64 caracteres)
+        required: true
+        type: string
+      video_approved:
+        description: Assisti ao MP4, revi texto, voz, legendas e autorizo o upload
+        required: true
+        type: boolean
+        default: false
+      rights_confirmed:
+        description: Confirmei direitos de todos os materiais, musica e cenas deste video
+        required: true
+        type: boolean
+        default: false
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: youtube-approved-bible
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && inputs.video_approved == true && inputs.rights_confirmed == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Conferir execucao oficial da geracao
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.generation_run_id }}
+        run: |
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" |
+            jq -e --arg repo "$GITHUB_REPOSITORY" '
+              .path == ".github/workflows/produce-biblical-daily.yml" and
+              .conclusion == "success" and .head_branch == "main" and
+              .head_repository.full_name == $repo'
+      - name: Baixar video e metadados produzidos
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.generation_run_id }}
+          pattern: biblico-*-revisao
+          merge-multiple: true
+          path: upload-input
+          github-token: ${{ github.token }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verificar integridade e registrar aprovacao
+        env:
+          EXPECTED_SHA: ${{ inputs.approved_sha256 }}
+        run: |
+          python - <<'PY'
+          import datetime as dt,hashlib,json,os,re
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          root=Path('upload-input')
+          video=root/'mente-inabalavel.mp4'
+          approved=os.environ['EXPECTED_SHA'].lower()
+          if not re.fullmatch('[a-f0-9]{64}',approved):raise SystemExit('SHA-256 invalid')
+          with video.open('rb') as f: digest=hashlib.file_digest(f,'sha256').hexdigest()
+          if digest!=approved:raise SystemExit('MP4 differs from reviewed file')
+          info=json.loads((root/'metadata.json').read_text(encoding='utf-8'))
+          credits=json.loads((root/'credits.json').read_text(encoding='utf-8'))
+          if not isinstance(credits,list) or len(credits)<3 or any(c.get('rights_reviewed') is not True for c in credits):
+              raise SystemExit('Footage clearance incomplete')
+          if info.get('video_sha256')!=approved or info.get('channel_id')!='UCxOFjW_MRwbakr9364KreTQ':
+              raise SystemExit('Metadata mismatch')
+          if info.get('translation')!='João Ferreira de Almeida 1911':
+              raise SystemExit('Bible version mismatch')
+          date=dt.date.fromisoformat(info['service_date'])
+          slot=info['slot']
+          expected={0:('monday','19:00'),1:('tuesday','12:00'),3:('thursday','19:00'),5:('saturday','09:00')}
+          if date.weekday() not in expected or slot!=expected[date.weekday()][0]:
+              raise SystemExit('No publication slot for generated day; draft only')
+          local_now=dt.datetime.now(ZoneInfo('America/Sao_Paulo'))
+          pub=dt.datetime.combine(date,dt.time.fromisoformat(expected[date.weekday()][1]),tzinfo=local_now.tzinfo)
+          if pub<=local_now+dt.timedelta(minutes=15):
+              raise SystemExit('Publication time passed / too close; generate or approve a future slot')
+          info['approved']=True
+          info['rights_cleared']=True
+          info['approval_status']='approved through explicit GitHub Actions checklist'
+          (root/'metadata.json').write_text(json.dumps(info,ensure_ascii=False,indent=2),encoding='utf-8')
+          with open(os.environ['GITHUB_ENV'],'a') as f:
+              print('PUBLISH_AT_BRASILIA='+pub.strftime('%Y-%m-%d %H:%M'),file=f)
+          print('Approved exact MP4, rights and publication time:',pub.isoformat())
+          PY
+      - name: Instalar cliente YouTube
+        run: pip install requests==2.32.5
+      - name: Enviar privado com horario automatico
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python -m app.youtube_upload upload-input
+      - name: Registrar link e diagnostico
+        if: always()
+        run: |
+          echo "## Resultado" >> "$GITHUB_STEP_SUMMARY"
+          echo "Confira logs de upload e o YouTube Studio. Nunca presuma sucesso se houve falha." >> "$GITHUB_STEP_SUMMARY"
