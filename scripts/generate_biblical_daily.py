@@ -58,7 +58,7 @@ def load_content(slot,date):
         raise RuntimeError("Unexpected Bible edition")
     # Deterministic selection rotates without a random or AI-generated Scripture.
     week=(date-dt.date(2026,12,1)).days//7
-    index=(week+(0 if slot=="monday" else {"tuesday":0,"thursday":1,"saturday":2}[slot]))%len(items)
+    index=(week+(0 if slot=="monday" else {"tuesday":0,"wednesday":1,"thursday":2,"friday":3,"saturday":4,"sunday":5}[slot]))%len(items)
     choice=items[index]
     if slot=="monday":
         paragraphs=choice["sections"]
@@ -258,13 +258,13 @@ def ending(reference_movie):
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument("--slot",required=True,choices=("monday","tuesday","thursday","saturday"))
+    parser.add_argument("--slot",required=True,choices=("monday","tuesday","wednesday","thursday","friday","saturday","sunday"))
     parser.add_argument("--date",help="YYYY-MM-DD in Brasília; defaults to local today")
     parser.add_argument("--approved-outro",default="branding/approved.mp4")
     args=parser.parse_args()
     local=dt.datetime.now(ZoneInfo("America/Sao_Paulo"))
     date=dt.date.fromisoformat(args.date) if args.date else local.date()
-    target_day={"monday":0,"tuesday":1,"thursday":3,"saturday":5}[args.slot]
+    target_day={"monday":0,"tuesday":1,"wednesday":2,"thursday":3,"friday":4,"saturday":5,"sunday":6}[args.slot]
     if date.weekday()!=target_day:
         raise RuntimeError("Selected slot differs from target date")
     choice,segments=load_content(args.slot,date)
