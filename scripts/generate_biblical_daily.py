@@ -91,17 +91,32 @@ def load_content(slot,date):
                     if part:segments.append(part)
     else:
         segments=[]
-        for verse in choice["verses"]:
-            clauses=re.split(r"(?<=[,;:.!?])\s+",verse.strip())
-            phrase=""
-            for clause in clauses:
-                proposed=(phrase+" "+clause).strip()
-                if phrase and len(proposed)>67:
-                    segments.append(phrase)
-                    phrase=clause
-                else:
-                    phrase=proposed
-            if phrase:segments.append(phrase)
+        # Carefully authored rhetorical breaths for the opening Bible Short:
+        # preserve every original word; improve expressive shape, not wording.
+        if choice["id"]=="isaias-41-10":
+            segments=[
+                "Não temas,",
+                "porque eu estou contigo;",
+                "não te assombres,",
+                "porque eu sou teu Deus:",
+                "eu te esforço, e te ajudo,",
+                "e te sustento com a destra da minha justiça."
+            ]
+            normalized=lambda x:re.sub(r"\\s+"," ",x).strip()
+            if normalized(" ".join(segments))!=normalized(" ".join(choice["verses"])):
+                raise RuntimeError("Rhetorical phrasing changed the literal Bible quotation")
+        else:
+            for verse in choice["verses"]:
+                clauses=re.split(r"(?<=[,;:.!?])\\s+",verse.strip())
+                phrase=""
+                for clause in clauses:
+                    proposed=(phrase+" "+clause).strip()
+                    if phrase and len(proposed)>56:
+                        segments.append(phrase)
+                        phrase=clause
+                    else:
+                        phrase=proposed
+                if phrase:segments.append(phrase)
     if not segments or any(not s.strip() for s in segments):
         raise RuntimeError("Incomplete curated Bible content")
     return choice,segments
@@ -207,33 +222,74 @@ def overlay(text,reference,slot,index):
     im.save(p)
     return p
 
-def speech(segments):
+def expressive_profile(text, index, total, slot):
+    """Art-directed narration: a clear assertion, a quiet assurance, then uplift.
+
+    Numbers vary the inference pacing, *not* the biblical words. Avoid shouting
+    or uniformly slow speech. Natural TTS dynamics should remain intact.
+    """
+    if slot=="monday":
+        speeds=(0.96,0.99,0.95,1.01,0.97)
+        return {"speed":speeds[index%len(speeds)],"intent":"narrativa"}
+    if text.strip().startswith("Não temas"):
+        return {"speed":0.89,"intent":"convicção"}
+    if text.strip().startswith("porque eu estou"):
+        return {"speed":0.91,"intent":"acolhimento"}
+    if text.strip().startswith("não te assombres"):
+        return {"speed":0.94,"intent":"firmeza"}
+    if text.strip().startswith("porque eu sou"):
+        return {"speed":0.88,"intent":"afirmação"}
+    if "eu te esforço" in text:
+        return {"speed":0.96,"intent":"crescimento"}
+    if "destra da minha justiça" in text:
+        return {"speed":0.87,"intent":"encerramento"}
+    return {"speed":(0.94,0.98,0.91,0.96)[index%4],"intent":"meditação"}
+
+
+def breath_after(text, index, total, slot):
+    # Deliberate silence after complete thoughts; no evenly spaced robot rhythm.
+    if index==total-1:
+        return 0.64 if slot!="monday" else 0.42
+    if text.rstrip().endswith((".",":")):
+        return 0.48
+    if text.rstrip().endswith(";"):
+        return 0.43
+    return 0.25 if index%3==1 else 0.34
+
+
+def speech(segments,slot):
     pipeline=KPipeline(lang_code="p",repo_id="hexgrad/Kokoro-82M",device="cpu")
     sounds=[]
     for i,text in enumerate(segments):
+        profile=expressive_profile(text,i,len(segments),slot)
         chunks=[]
-        # Reuse approved Impacto Studio 4.7 timbre, energy and processing chain.
-        for part in pipeline(text,voice="pm_alex,pm_santa",speed=1.00):
+        for part in pipeline(text,voice="pm_alex,pm_santa",speed=profile["speed"]):
             if part.audio is not None:
                 chunks.append(np.asarray(part.audio,dtype=np.float32))
-        if not chunks: raise RuntimeError("TTS did not generate narration")
+        if not chunks:
+            raise RuntimeError("TTS did not generate narration")
         raw=TMP/f'raw-{i:03}.wav'
         fixed=TMP/f'voice-{i:03}.wav'
         sf.write(raw,np.concatenate(chunks),24000,subtype="PCM_16")
+        # Retain the approved speaker; preserve variations in intensity and
+        # avoid aggressive constant-volume compression.
         filters=("asetrate=23400,aresample=24000,atempo=1.025641,"
-                 "highpass=f=75,equalizer=f=160:t=q:w=0.8:g=1,"
-                 "equalizer=f=300:t=q:w=1:g=-1.5,"
-                 "equalizer=f=2800:t=q:w=1:g=1.2,"
-                 "acompressor=threshold=0.20:ratio=1.7:attack=25:release=130,"
-                 "loudnorm=I=-16:TP=-2:LRA=9")
+                 "highpass=f=72,equalizer=f=155:t=q:w=0.9:g=1.0,"
+                 "equalizer=f=300:t=q:w=1:g=-1.1,"
+                 "equalizer=f=2750:t=q:w=1:g=1.35,"
+                 "acompressor=threshold=0.23:ratio=1.40:attack=28:release=175,"
+                 "loudnorm=I=-17:TP=-2:LRA=11,"
+                 "afade=t=in:st=0:d=0.025")
         run(["ffmpeg","-y","-v","error","-i",str(raw),"-af",filters,
              "-ar","24000","-ac","1",str(fixed)])
         inf=sf.info(fixed)
         duration=inf.frames/inf.samplerate
-        if not 0.5<duration<50:
-            raise RuntimeError("Narration segment length invalid")
-        sounds.append((fixed,duration))
+        if not 0.3<duration<50:
+            raise RuntimeError(f"Invalid expressive narration duration: {duration}")
+        pause=breath_after(text,i,len(segments),slot)
+        sounds.append((fixed,duration,pause,profile))
     return sounds
+
 
 def original_music(seconds):
     rate=16000
@@ -255,10 +311,10 @@ def original_music(seconds):
             file.writeframes(samples.tobytes())
     return music
 
-def clip_scene(video_file,caption,voice,duration,idx,reference,slot):
+def clip_scene(video_file,caption,voice,duration,pause,idx,reference,slot):
     layer=overlay(caption,reference,slot,idx)
     dest=TMP/f'scene-{idx:03d}.mp4'
-    length=math.ceil((duration+.45)*24)/24
+    length=math.ceil((duration+pause)*24)/24
     x=idx%3
     # Motion footage remains nature-only; all scenes are sourced by approved ID.
     filters=("[0:v]scale=720:1280:force_original_aspect_ratio=increase,"
@@ -299,16 +355,19 @@ def main():
         raise RuntimeError("Selected slot differs from target date")
     choice,segments=load_content(args.slot,date)
     clips,credits=download_approved()
-    sounds=speech(segments)
+    sounds=speech(segments,args.slot)
     parts=[]
     elapsed=0.0
     captions=[]
     timeline=[]
-    for i,(sentence,(voice,duration)) in enumerate(zip(segments,sounds)):
-        clip,length=clip_scene(clips[i%len(clips)],sentence,voice,duration,i,choice["reference"],args.slot)
+    for i,(sentence,(voice,duration,pause,profile)) in enumerate(zip(segments,sounds)):
+        # Hold the same landscape across adjacent breath groups in Short mode:
+        # scenery should not flicker at every rhetorical pause.
+        visual_index=(i//2) if args.slot!="monday" else i
+        clip,length=clip_scene(clips[visual_index%len(clips)],sentence,voice,duration,pause,i,choice["reference"],args.slot)
         captions.append(f"{i+1}\n{stamp(elapsed)} --> {stamp(elapsed+duration)}\n{sentence}\n")
         timeline.append({"text":sentence,"start":round(elapsed,3),"end":round(elapsed+duration,3),
-                         "clip_id":credits[i%len(clips)]["pixabay_id"]})
+                         "clip_id":credits[visual_index%len(clips)]["pixabay_id"],"pause_after_s":pause,"speaking_rate":profile["speed"],"oratory_intent":profile["intent"]})
         parts.append(clip)
         elapsed+=length
     outro,outro_length=ending(Path(args.approved_outro))
@@ -353,7 +412,8 @@ def main():
               "title":title[:100],"description":description,
               "video_sha256":sha,"script_id":choice["id"],"reference":choice["reference"],
               "source_url":choice["source_url"],"duration_seconds":round(seconds,2),
-              "approval_status":"PENDING HUMAN REVIEW: exact MP4, captions, rights and voice"}
+              "approval_status":"PENDING HUMAN REVIEW: exact MP4, captions, rights and voice",
+              "voice_profile":"Impacto Studio 5.0 — oratória expressiva com pausas semânticas e dinâmica natural"}
     (OUT/"metadata.json").write_text(json.dumps(metadata,ensure_ascii=False,indent=2),encoding="utf-8")
     (OUT/"timeline.json").write_text(json.dumps(timeline,ensure_ascii=False,indent=2),encoding="utf-8")
     print(json.dumps({"status":"READY_FOR_REVIEW","title":title,"slot":args.slot,
