@@ -1,5 +1,5 @@
 {
-  "enabled": true,
+  "enabled": false,
   "approved": true,
   "rights_cleared": true,
   "approval_basis": "Aprovado pelo responsável nesta conversa em 30/11/2026; vídeo v4.9 Almeida 1911, Salmos 121:1–2. Revisão visual de cenas e licença Pixabay feita em 30/11/2026.",
@@ -44,5 +44,6 @@
   ],
   "release_asset_verified_at": "2026-11-30T19:18:14Z",
   "release_asset_size_bytes": 2720537,
-  "release_asset_verification": "GitHub release lists the exact named MP4; local approved SHA-256 matched queue hash; remote SHA will be checked by staging job before upload."
+  "release_asset_verification": "GitHub release lists the exact named MP4; local approved SHA-256 matched queue hash; remote SHA will be checked by staging job before upload.",
+  "archived_after_successful_upload": "Original approved short was uploaded and scheduled on 2026-11-30. Future Monday queue reserved for newly approved long biblical stories."
 }
