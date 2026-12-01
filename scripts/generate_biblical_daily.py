@@ -1,0 +1,343 @@
+"""Autogenerate (but do not auto-publish) Scripture-grounded YouTube videos.
+
+Only vetted nature video IDs, a curated public-domain Almeida 1911 catalog,
+the approved channel outro, a reproducible local Kokoro narrator, and original
+instrumental music. Output is a reviewable YouTube artifact with SHA-256 and
+rights provenance; the publication gate separately needs explicit approval.
+"""
+import argparse
+import array
+import datetime as dt
+import hashlib
+import json
+import math
+import os
+import re
+import subprocess as sp
+import sys
+import textwrap
+import urllib.parse
+import urllib.request
+import wave
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import numpy as np
+import soundfile as sf
+from PIL import Image, ImageDraw, ImageFont
+from kokoro import KPipeline
+
+OUT=Path("output/biblical-current")
+MEDIA=OUT/"footage"
+TMP=OUT/"work"
+APPROVED_CHANNEL="UCxOFjW_MRwbakr9364KreTQ"
+PUBLIC_DOMAIN_EDITION="João Ferreira de Almeida 1911"
+OUT.mkdir(parents=True,exist_ok=True)
+MEDIA.mkdir(parents=True,exist_ok=True)
+TMP.mkdir(parents=True,exist_ok=True)
+
+def run(args):
+    sp.run(args,check=True,stdout=sp.DEVNULL,timeout=480)
+
+def probe(path):
+    return json.loads(sp.check_output(["ffprobe","-v","error","-show_format",
+        "-show_streams","-of","json",str(path)],text=True,timeout=30))
+
+def stamp(seconds):
+    m=round(seconds*1000)
+    return f"{m//3600000:02}:{m//60000%60:02}:{m//1000%60:02},{m%1000:03}"
+
+def load_content(slot,date):
+    if slot=="monday":
+        bank=json.loads(Path("content/approved_biblical_stories.json").read_text(encoding="utf-8"))
+        items=bank["stories"]
+    else:
+        bank=json.loads(Path("content/approved_short_passages.json").read_text(encoding="utf-8"))
+        items=bank["shorts"]
+    if bank.get("translation","").startswith(PUBLIC_DOMAIN_EDITION) is False:
+        raise RuntimeError("Unexpected Bible edition")
+    # Deterministic selection rotates without a random or AI-generated Scripture.
+    week=(date-dt.date(2026,12,1)).days//7
+    index=(week+(0 if slot=="monday" else {"tuesday":0,"thursday":1,"saturday":2}[slot]))%len(items)
+    choice=items[index]
+    if slot=="monday":
+        paragraphs=choice["sections"]
+        segments=[]
+        for para in paragraphs:
+            sentences=re.split(r"(?<=[.!?])\s+",para)
+            chunk=""
+            for sent in sentences:
+                if len(chunk)+len(sent)>185 and chunk:
+                    segments.append(chunk)
+                    chunk=""
+                chunk=(chunk+" "+sent).strip()
+            if chunk:
+                segments.append(chunk)
+    else:
+        segments=list(choice["verses"])
+    if not segments or any(not s.strip() for s in segments):
+        raise RuntimeError("Incomplete curated Bible content")
+    return choice,segments
+
+def download_approved():
+    key=os.environ.get("PIXABAY_API_KEY","").strip()
+    if not key:
+        raise RuntimeError("Pixabay API key missing")
+    manifest=json.loads(Path("assets/footage/approved_nature.json").read_text(encoding="utf-8"))
+    clips=[]
+    credits=[]
+    for item in manifest["videos"]:
+        if item.get("rights_reviewed") is not True:
+            raise RuntimeError("Unreviewed footage is forbidden")
+        params=urllib.parse.urlencode({"key":key,"id":str(item["id"]),"safesearch":"true"})
+        req=urllib.request.Request("https://pixabay.com/api/videos/?"+params,
+            headers={"User-Agent":"MenteInabalavelProduction/2.0","Accept":"application/json"})
+        with urllib.request.urlopen(req,timeout=45) as resp:
+            payload=json.load(resp)
+        hits=[hit for hit in payload.get("hits",[]) if hit.get("id")==item["id"]]
+        if len(hits)!=1:
+            raise RuntimeError(f"Approved Pixabay video ID {item['id']} is unavailable")
+        hit=hits[0]
+        variants=hit.get("videos") or {}
+        variant=next((variants[v] for v in ("small","medium","tiny") if
+                      variants.get(v,{}).get("url") and
+                      10000<int(variants[v].get("size") or 0)<=18000000),None)
+        if variant is None:
+            raise RuntimeError("No reasonable approved footage rendition")
+        url=variant["url"]
+        parsed=urllib.parse.urlparse(url)
+        if parsed.scheme!="https" or parsed.hostname not in ("cdn.pixabay.com",):
+            raise RuntimeError("Unexpected Pixabay video download host")
+        dest=MEDIA/f'{item["id"]}.mp4'
+        req2=urllib.request.Request(url,headers={"User-Agent":"MenteInabalavelProduction/2.0"})
+        with urllib.request.urlopen(req2,timeout=80) as resp,open(dest,"wb") as fh:
+            final=urllib.parse.urlparse(resp.url)
+            if final.hostname!="cdn.pixabay.com":
+                raise RuntimeError("Pixabay redirected outside approved download host")
+            n=0
+            while True:
+                chunk=resp.read(65536)
+                if not chunk: break
+                n+=len(chunk)
+                if n>18000000:
+                    raise RuntimeError("Footage exceeds 18 MB safety cap")
+                fh.write(chunk)
+        video_streams=[s for s in probe(dest)["streams"] if s["codec_type"]=="video"]
+        if not video_streams or int(video_streams[0].get("width",0))<640:
+            raise RuntimeError("Corrupt/low-quality approved footage")
+        clips.append(dest)
+        credits.append({"title":item["label"],"source":item["source"],
+            "author":item["author"],"pixabay_id":item["id"],"license":manifest["license"],
+            "license_url":manifest["license_url"],"rights_reviewed":True,
+            "review_note":"Previously approved nature-only Pixabay ID; visually reviewed on 2026-11-30."})
+    if len(clips)<3: raise RuntimeError("Insufficient vetted nature scenes")
+    return clips,credits
+
+def font(size,bold=False):
+    name="/usr/share/fonts/truetype/dejavu/DejaVuSans"+("-Bold" if bold else "")+".ttf"
+    return ImageFont.truetype(name,size)
+
+def wrap(draw,text,f,max_width):
+    tokens=text.split()
+    lines=[]
+    row=""
+    for word in tokens:
+        test=(row+" "+word).strip()
+        if draw.textbbox((0,0),test,font=f)[2]>max_width and row:
+            lines.append(row)
+            row=word
+        else:
+            row=test
+    if row:lines.append(row)
+    return lines
+
+def overlay(text,reference,slot,index):
+    im=Image.new("RGBA",(720,1280),(0,0,0,0))
+    d=ImageDraw.Draw(im)
+    small=font(23,True)
+    top=f"{reference.upper()}"
+    edition="JOÃO FERREIRA DE ALMEIDA · 1911"
+    d.rounded_rectangle((62,75,658,175),radius=18,fill=(7,11,20,155))
+    d.text((360,101),top,font=small,fill="white",anchor="mm")
+    d.text((360,142),edition,font=font(14),fill=(225,225,225),anchor="mm")
+    size=33 if slot=="monday" else 41
+    f=font(size,True)
+    lines=wrap(d,text,f,610)
+    if len(lines)>7:
+        f=font(29 if slot=="monday" else 34,True)
+        lines=wrap(d,text,f,610)
+    stride=f.size+11
+    box_height=len(lines)*stride+35
+    y=min(1050-box_height,1050)
+    d.rounded_rectangle((35,y,685,y+box_height),radius=20,fill=(5,8,15,165))
+    for j,line in enumerate(lines):
+        d.text((360,y+18+j*stride),line,font=f,fill="white",anchor="mt",
+               stroke_width=0)
+    p=TMP/f'overlay-{index:03d}.png'
+    im.save(p)
+    return p
+
+def speech(segments):
+    pipeline=KPipeline(lang_code="p",repo_id="hexgrad/Kokoro-82M",device="cpu")
+    sounds=[]
+    for i,text in enumerate(segments):
+        chunks=[]
+        # Reuse approved Impacto Studio 4.7 timbre, energy and processing chain.
+        for part in pipeline(text,voice="pm_alex,pm_santa",speed=1.00):
+            if part.audio is not None:
+                chunks.append(np.asarray(part.audio,dtype=np.float32))
+        if not chunks: raise RuntimeError("TTS did not generate narration")
+        raw=TMP/f'raw-{i:03}.wav'
+        fixed=TMP/f'voice-{i:03}.wav'
+        sf.write(raw,np.concatenate(chunks),24000,subtype="PCM_16")
+        filters=("asetrate=23400,aresample=24000,atempo=1.025641,"
+                 "highpass=f=75,equalizer=f=160:t=q:w=0.8:g=1,"
+                 "equalizer=f=300:t=q:w=1:g=-1.5,"
+                 "equalizer=f=2800:t=q:w=1:g=1.2,"
+                 "acompressor=threshold=0.20:ratio=1.7:attack=25:release=130,"
+                 "loudnorm=I=-16:TP=-2:LRA=9")
+        run(["ffmpeg","-y","-v","error","-i",str(raw),"-af",filters,
+             "-ar","24000","-ac","1",str(fixed)])
+        inf=sf.info(fixed)
+        duration=inf.frames/inf.samplerate
+        if not 0.5<duration<50:
+            raise RuntimeError("Narration segment length invalid")
+        sounds.append((fixed,duration))
+    return sounds
+
+def original_music(seconds):
+    rate=16000
+    music=TMP/"original-instrumental.wav"
+    chord_bases=[[110.00,130.81,164.81],[98.00,123.47,146.83],
+                 [87.31,110.00,130.81],[82.41,103.83,130.81]]
+    # Original slow chord drone: no commercially recorded sound or melody reused.
+    with wave.open(str(music),"wb") as file:
+        file.setnchannels(1);file.setsampwidth(2);file.setframerate(rate)
+        for chunk_start in range(0,int(seconds*rate),rate):
+            samples=array.array("h")
+            for i in range(chunk_start,min(chunk_start+rate,int(seconds*rate))):
+                t=i/rate
+                chord=chord_bases[int(t/8)%4]
+                env=min(1,t/1.5,max(0,(seconds-t)/2))
+                val=sum(math.sin(2*math.pi*f*t)+.12*math.sin(4*math.pi*f*t) for f in chord)/3
+                samples.append(int(max(-32760,min(32760,500*env*val))))
+            if sys.byteorder!="little":samples.byteswap()
+            file.writeframes(samples.tobytes())
+    return music
+
+def clip_scene(video_file,caption,voice,duration,idx,reference,slot):
+    layer=overlay(caption,reference,slot,idx)
+    dest=TMP/f'scene-{idx:03d}.mp4'
+    length=math.ceil((duration+.45)*24)/24
+    x=idx%3
+    # Motion footage remains nature-only; all scenes are sourced by approved ID.
+    filters=("[0:v]scale=720:1280:force_original_aspect_ratio=increase,"
+             "crop=720:1280,setsar=1,fps=24,"
+             "eq=contrast=1.08:saturation=0.89[bg];"
+             "[bg][1:v]overlay=0:0:shortest=0:format=auto,format=yuv420p[v]")
+    run(["ffmpeg","-y","-v","error",
+         "-stream_loop","-1","-i",str(video_file),"-loop","1","-i",str(layer),
+         "-i",str(voice),"-filter_complex",filters,
+         "-map","[v]","-map","2:a:0","-af","apad", "-t",str(length),
+         "-r","24","-c:v","libx264","-preset","veryfast","-crf","23",
+         "-pix_fmt","yuv420p","-c:a","aac","-b:a","128k","-ar","48000",
+         "-ac","1",str(dest)])
+    return dest,length
+
+def ending(reference_movie):
+    if not reference_movie.is_file(): raise RuntimeError("Approved outro reference missing")
+    total=float(probe(reference_movie)["format"]["duration"])
+    if total<5:raise RuntimeError("Approved outro source too short")
+    dest=TMP/"closing-logo.mp4"
+    run(["ffmpeg","-y","-v","error","-ss",str(total-2.3),"-i",str(reference_movie),
+         "-f","lavfi","-i","anullsrc=r=48000:cl=mono",
+         "-vf","scale=720:1280,fps=24,format=yuv420p","-t","2.3",
+         "-map","0:v","-map","1:a","-c:v","libx264","-preset","veryfast",
+         "-crf","23","-c:a","aac","-b:a","128k","-ar","48000","-ac","1",str(dest)])
+    return dest,2.3
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--slot",required=True,choices=("monday","tuesday","thursday","saturday"))
+    parser.add_argument("--date",help="YYYY-MM-DD in Brasília; defaults to local today")
+    parser.add_argument("--approved-outro",default="branding/approved.mp4")
+    args=parser.parse_args()
+    local=dt.datetime.now(ZoneInfo("America/Sao_Paulo"))
+    date=dt.date.fromisoformat(args.date) if args.date else local.date()
+    target_day={"monday":0,"tuesday":1,"thursday":3,"saturday":5}[args.slot]
+    if date.weekday()!=target_day:
+        raise RuntimeError("Selected slot differs from target date")
+    choice,segments=load_content(args.slot,date)
+    clips,credits=download_approved()
+    sounds=speech(segments)
+    parts=[]
+    elapsed=0.0
+    captions=[]
+    timeline=[]
+    for i,(sentence,(voice,duration)) in enumerate(zip(segments,sounds)):
+        clip,length=clip_scene(clips[i%len(clips)],sentence,voice,duration,i,choice["reference"],args.slot)
+        captions.append(f"{i+1}\n{stamp(elapsed)} --> {stamp(elapsed+duration)}\n{sentence}\n")
+        timeline.append({"text":sentence,"start":round(elapsed,3),"end":round(elapsed+duration,3),
+                         "clip_id":credits[i%len(clips)]["pixabay_id"]})
+        parts.append(clip)
+        elapsed+=length
+    outro,outro_length=ending(Path(args.approved_outro))
+    parts.append(outro)
+    listing=TMP/"segments.txt"
+    listing.write_text("".join("file '"+p.name+"'\n" for p in parts),encoding="utf-8")
+    intermediate=TMP/"joined.mp4"
+    run(["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i",str(listing),
+         "-c","copy",str(intermediate)])
+    bed=original_music(elapsed+outro_length)
+    final=OUT/"mente-inabalavel.mp4"
+    run(["ffmpeg","-y","-v","error","-i",str(intermediate),"-i",str(bed),
+         "-filter_complex","[0:a]volume=1.0[voice];[1:a]volume=0.36[music];"
+                           "[voice][music]amix=inputs=2:duration=first:normalize=0,"
+                           "alimiter=limit=0.94[mix]",
+         "-map","0:v","-map","[mix]","-c:v","copy","-c:a","aac",
+         "-b:a","160k","-movflags","+faststart",str(final)])
+    run(["ffmpeg","-v","error","-i",str(final),"-f","null","-"])
+    info=probe(final)
+    seconds=float(info["format"]["duration"])
+    if args.slot!="monday" and not 7<=seconds<=120:
+        raise RuntimeError(f"Unexpected Short duration {seconds:.2f}")
+    if args.slot=="monday" and not 130<=seconds<=540:
+        raise RuntimeError(f"Unexpected long-form duration {seconds:.2f}")
+
+    with final.open("rb") as fd: sha=hashlib.file_digest(fd,"sha256").hexdigest()
+    title=(choice["title"]+" | "+choice["reference"]+" #Shorts"
+           if args.slot!="monday" else choice["title"]+" | Histórias da Bíblia")
+    description=(f"{choice['reference']} — {PUBLIC_DOMAIN_EDITION}, com grafia atualizada.\n"
+                 f"Fonte do texto bíblico: {choice['source_url']}\n"
+                 "Mente Inabalável — Domine sua mente. Transforme sua vida.\n"
+                 "Narração por IA; música instrumental original.\n")
+    if args.slot=="monday":
+        description+="Narrativa original baseada na passagem bíblica indicada; não é transcrição literal da tradução.\n"
+    else:
+        description+="#Bíblia #Versículos #Fé #Shorts\n"
+    (OUT/"mente-inabalavel.srt").write_text("\n".join(captions),encoding="utf-8")
+    (OUT/"credits.json").write_text(json.dumps(credits,ensure_ascii=False,indent=2),encoding="utf-8")
+    metadata={"approved":False,"rights_cleared":False,
+              "channel_id":APPROVED_CHANNEL,"format":"long_biblical_story" if args.slot=="monday" else "bible_verse_short",
+              "slot":args.slot,"service_date":str(date),"translation":PUBLIC_DOMAIN_EDITION,
+              "title":title[:100],"description":description,
+              "video_sha256":sha,"script_id":choice["id"],"reference":choice["reference"],
+              "source_url":choice["source_url"],"duration_seconds":round(seconds,2),
+              "approval_status":"PENDING HUMAN REVIEW: exact MP4, captions, rights and voice"}
+    (OUT/"metadata.json").write_text(json.dumps(metadata,ensure_ascii=False,indent=2),encoding="utf-8")
+    (OUT/"timeline.json").write_text(json.dumps(timeline,ensure_ascii=False,indent=2),encoding="utf-8")
+    print(json.dumps({"status":"READY_FOR_REVIEW","title":title,"slot":args.slot,
+                      "sha256":sha,"duration":round(seconds,2)},ensure_ascii=False))
+    summary=os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary,"a",encoding="utf-8") as f:
+            f.write(f"## Vídeo bíblico — Aguardando revisão\n\n**{title}**\n\n"
+                    f"Data: {date} | Duração: {seconds:.1f}s\n\n"
+                    f"SHA-256: \`{sha}\`\n\n"
+                    "A arte, o texto, a voz e os direitos devem ser revisados antes da publicação. "
+                    "O arquivo NÃO foi enviado ao YouTube.\n")
+
+if __name__=="__main__":
+    try: main()
+    except Exception as exc:
+        sys.exit(f"Bible production failed safely: {type(exc).__name__}: {exc}")
