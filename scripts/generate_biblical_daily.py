@@ -341,3 +341,5 @@ if __name__=="__main__":
     try: main()
     except Exception as exc:
         sys.exit(f"Bible production failed safely: {type(exc).__name__}: {exc}")
+
+# Auto-production smoke-test trigger: 2026-12-01, preserves closed approvals.
