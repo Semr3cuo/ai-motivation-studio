@@ -100,7 +100,8 @@ def download_approved():
         hit=hits[0]
         variants=hit.get("videos") or {}
         variant=next((variants[v] for v in ("medium","small","tiny") if
-                      variants.get(v,{}).get("url") and\n                      int(variants[v].get("width") or 0)>=640 and
+                      variants.get(v,{}).get("url") and
+                      int(variants[v].get("width") or 0)>=640 and
                       10000<int(variants[v].get("size") or 0)<=18000000),None)
         if variant is None:
             raise RuntimeError("No reasonable approved footage rendition")
