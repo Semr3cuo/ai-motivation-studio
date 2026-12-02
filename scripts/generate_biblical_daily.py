@@ -296,6 +296,52 @@ def speech(segments,slot):
     return sounds
 
 
+def select_soundtrack(seconds, style, date):
+    """Use a fully cleared hymn recording if present, otherwise original music.
+
+    The manifest requires independent checks for the musical composition and
+    the recorded performance. A recording with a recognizable hymn arrangement
+    must not be reused without the required permissions.
+    """
+    manifest=json.loads(Path("assets/music/approved_hymns.json").read_text(encoding="utf-8"))
+    approved=manifest.get("approved_tracks",[])
+    candidates=[]
+    for entry in approved:
+        if entry.get("rights_reviewed") is not True:
+            continue
+        required=("title","composer","composition_license",
+                  "composition_evidence_url","recording_owner","recording_license",
+                  "recording_evidence_url","release_tag","asset_name","sha256")
+        if not all(entry.get(k) for k in required):
+            continue
+        path=Path("branding/licensed_hymns")/entry["asset_name"]
+        if not path.is_file():
+            raise RuntimeError("Licensed hymn listed but audio asset is absent")
+        with path.open("rb") as fd:
+            if hashlib.file_digest(fd,"sha256").hexdigest()!=entry["sha256"]:
+                raise RuntimeError("Licensed hymn audio checksum mismatch")
+        # Avoid music stopping abruptly: loop a verified instrumental file.
+        candidates.append((path,entry))
+    if candidates:
+        path,record=candidates[(date-dt.date(2026,12,1)).days%len(candidates)]
+        out=TMP/"approved-hymn-soundtrack.wav"
+        run(["ffmpeg","-y","-v","error","-stream_loop","-1","-i",str(path),
+             "-t",str(seconds),"-af","afade=t=in:st=0:d=1,"
+                                  f"afade=t=out:st={max(0,seconds-2):.3f}:d=2",
+             "-ar","16000","-ac","1",str(out)])
+        info={"kind":"licensed_hymn_instrumental","title":record["title"],
+              "composer":record["composer"],"composition_license":record["composition_license"],
+              "recording_license":record["recording_license"],
+              "composition_evidence_url":record["composition_evidence_url"],
+              "recording_evidence_url":record["recording_evidence_url"]}
+        return out,info
+    output=devotional_instrumental(seconds,style,date)
+    return output,{"kind":"original_devotional_instrumental",
+                   "title":"Instrumental devocional original (não é hino específico da Harpa Cristã)",
+                   "composer":"Mente Inabalável (síntese programática)",
+                   "rights":"Composição e gravação sintetizadas pelo projeto"}
+
+
 def devotional_instrumental(seconds, style, date):
     """Original soft hymn-like accompaniment. Not an existing Harpa Cristã hymn.
 
@@ -413,7 +459,7 @@ def main():
     intermediate=TMP/"joined.mp4"
     run(["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i",str(listing),
          "-c","copy",str(intermediate)])
-    bed=devotional_instrumental(elapsed+outro_length,visual_style,date)
+    bed,soundtrack=select_soundtrack(elapsed+outro_length,visual_style,date)
     final=OUT/"mente-inabalavel.mp4"
     run(["ffmpeg","-y","-v","error","-i",str(intermediate),"-i",str(bed),
          "-filter_complex","[0:a]volume=1.0[voice];[1:a]volume=0.36[music];"
@@ -441,6 +487,7 @@ def main():
     else:
         description+="#Bíblia #Versículos #Fé #Shorts\n"
     (OUT/"mente-inabalavel.srt").write_text("\n".join(captions),encoding="utf-8")
+    (OUT/"soundtrack.json").write_text(json.dumps(soundtrack,ensure_ascii=False,indent=2),encoding="utf-8")
     (OUT/"credits.json").write_text(json.dumps(credits,ensure_ascii=False,indent=2),encoding="utf-8")
     metadata={"approved":False,"rights_cleared":False,
               "channel_id":APPROVED_CHANNEL,"format":"long_biblical_story" if args.slot=="monday" else "bible_verse_short",
@@ -452,7 +499,7 @@ def main():
               "voice_profile":"Impacto Studio 5.0 — oratória expressiva com pausas semânticas e dinâmica natural",
               "visual_style":visual_style,
               "visual_source_count":len(set(x["source_id"] for x in directions)),
-              "music_style":"Instrumental devocional original de órgão e sinos suaves; não é gravação ou melodia da Harpa Cristã"}
+              "music_style":soundtrack["kind"],"music_provenance":soundtrack}
     (OUT/"metadata.json").write_text(json.dumps(metadata,ensure_ascii=False,indent=2),encoding="utf-8")
     (OUT/"timeline.json").write_text(json.dumps(timeline,ensure_ascii=False,indent=2),encoding="utf-8")
     print(json.dumps({"status":"READY_FOR_REVIEW","title":title,"slot":args.slot,
