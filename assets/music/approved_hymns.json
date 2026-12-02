@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "policy": "Somente música instrumental cristã cujo direito da COMPOSIÇÃO e da GRAVAÇÃO (fonograma) foi verificado e documentado para publicação comercial em YouTube. Hinos da Harpa Cristã apenas com as duas autorizações aplicáveis, ou edição musical e fonograma em domínio público comprovado. Instrumental não significa automaticamente livre de direitos. Na ausência de licença, a geração utiliza música devocional 100% sintetizada no projeto, sem reproduzir melodia específica.",
+  "approved_tracks": [],
+  "required_fields": [
+    "title",
+    "composer",
+    "composition_license",
+    "composition_evidence_url",
+    "recording_owner",
+    "recording_license",
+    "recording_evidence_url",
+    "rights_reviewed",
+    "release_tag",
+    "asset_name",
+    "sha256"
+  ]
+}
