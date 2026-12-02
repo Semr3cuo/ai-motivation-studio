@@ -122,6 +122,8 @@ def load_content(slot,date):
         raise RuntimeError("Incomplete curated Bible content")
     if slot!="monday":
         segments=split_to_at_least_three(segments)
+    if slot!="monday":
+        segments=split_to_at_least_three(segments)
     return choice,segments
 
 def download_approved():
@@ -379,18 +381,29 @@ def main():
     choice,segments=load_content(args.slot,date)
     clips,credits=download_approved()
     sounds=speech(segments,args.slot)
+    visual_config=json.loads(Path("content/visual_direction.json").read_text(encoding="utf-8"))
+    sources=[c["pixabay_id"] for c in credits]
+    directions=direction_plan(date,choice["id"],args.slot,
+                              [x[1] for x in sounds],segments,sources,visual_config)
+    visual_style=directions[0]["style"]
+    clip_lookup=dict(zip(sources,clips))
     parts=[]
     elapsed=0.0
     captions=[]
     timeline=[]
     for i,(sentence,(voice,duration,pause,profile)) in enumerate(zip(segments,sounds)):
-        # Hold the same landscape across adjacent breath groups in Short mode:
-        # scenery should not flicker at every rhetorical pause.
-        visual_index=(i//2) if args.slot!="monday" else i
-        clip,length=clip_scene(clips[visual_index%len(clips)],sentence,voice,duration,pause,i,choice["reference"],args.slot)
-        captions.append(f"{i+1}\n{stamp(elapsed)} --> {stamp(elapsed+duration)}\n{sentence}\n")
+        direction=directions[i]
+        footage=clip_lookup[direction["source_id"]]
+        src_duration=float(probe(footage)["format"]["duration"])
+        offset=scene_offset(src_duration,direction["offset_seed"],i*0.8)
+        clip,length=clip_scene(footage,sentence,voice,duration,pause,i,
+                               choice["reference"],args.slot,direction,offset)
+        captions.append(f"{i+1}\\n{stamp(elapsed)} --> {stamp(elapsed+duration)}\\n{sentence}\\n")
         timeline.append({"text":sentence,"start":round(elapsed,3),"end":round(elapsed+duration,3),
-                         "clip_id":credits[visual_index%len(clips)]["pixabay_id"],"pause_after_s":pause,"speaking_rate":profile["speed"],"oratory_intent":profile["intent"]})
+                         "clip_id":direction["source_id"],"visual_style":visual_style,
+                         "shot_group":direction["group"],"crop_anchor":direction["crop_anchor"],
+                         "source_offset_s":offset,"pause_after_s":pause,
+                         "speaking_rate":profile["speed"],"oratory_intent":profile["intent"]})
         parts.append(clip)
         elapsed+=length
     outro,outro_length=ending(Path(args.approved_outro))
@@ -400,7 +413,7 @@ def main():
     intermediate=TMP/"joined.mp4"
     run(["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i",str(listing),
          "-c","copy",str(intermediate)])
-    bed=original_music(elapsed+outro_length)
+    bed=devotional_instrumental(elapsed+outro_length,visual_style,date)
     final=OUT/"mente-inabalavel.mp4"
     run(["ffmpeg","-y","-v","error","-i",str(intermediate),"-i",str(bed),
          "-filter_complex","[0:a]volume=1.0[voice];[1:a]volume=0.36[music];"
@@ -422,7 +435,7 @@ def main():
     description=(f"{choice['reference']} — {PUBLIC_DOMAIN_EDITION}, com grafia atualizada.\n"
                  f"Fonte do texto bíblico: {choice['source_url']}\n"
                  "Mente Inabalável — Domine sua mente. Transforme sua vida.\n"
-                 "Narração por IA; música instrumental original.\n")
+                 "Narração por IA; instrumental devocional original, sem reproduzir hino protegido.\n")
     if args.slot=="monday":
         description+="Narrativa original baseada na passagem bíblica indicada; não é transcrição literal da tradução.\n"
     else:
@@ -436,7 +449,10 @@ def main():
               "video_sha256":sha,"script_id":choice["id"],"reference":choice["reference"],
               "source_url":choice["source_url"],"duration_seconds":round(seconds,2),
               "approval_status":"PENDING HUMAN REVIEW: exact MP4, captions, rights and voice",
-              "voice_profile":"Impacto Studio 5.0 — oratória expressiva com pausas semânticas e dinâmica natural"}
+              "voice_profile":"Impacto Studio 5.0 — oratória expressiva com pausas semânticas e dinâmica natural",
+              "visual_style":visual_style,
+              "visual_source_count":len(set(x["source_id"] for x in directions)),
+              "music_style":"Instrumental devocional original de órgão e sinos suaves; não é gravação ou melodia da Harpa Cristã"}
     (OUT/"metadata.json").write_text(json.dumps(metadata,ensure_ascii=False,indent=2),encoding="utf-8")
     (OUT/"timeline.json").write_text(json.dumps(timeline,ensure_ascii=False,indent=2),encoding="utf-8")
     print(json.dumps({"status":"READY_FOR_REVIEW","title":title,"slot":args.slot,
