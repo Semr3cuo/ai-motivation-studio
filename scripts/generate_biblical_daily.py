@@ -398,7 +398,7 @@ def main():
         offset=scene_offset(src_duration,direction["offset_seed"],i*0.8)
         clip,length=clip_scene(footage,sentence,voice,duration,pause,i,
                                choice["reference"],args.slot,direction,offset)
-        captions.append(f"{i+1}\\n{stamp(elapsed)} --> {stamp(elapsed+duration)}\\n{sentence}\\n")
+        captions.append(f"{i+1}\n{stamp(elapsed)} --> {stamp(elapsed+duration)}\n{sentence}\n")
         timeline.append({"text":sentence,"start":round(elapsed,3),"end":round(elapsed+duration,3),
                          "clip_id":direction["source_id"],"visual_style":visual_style,
                          "shot_group":direction["group"],"crop_anchor":direction["crop_anchor"],
