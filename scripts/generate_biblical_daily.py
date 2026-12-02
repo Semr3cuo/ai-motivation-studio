@@ -26,6 +26,7 @@ import numpy as np
 import soundfile as sf
 from PIL import Image, ImageDraw, ImageFont
 from kokoro import KPipeline
+from visual_variations import direction_plan, split_to_at_least_three, scene_offset
 
 OUT=Path("output/biblical-current")
 MEDIA=OUT/"footage"
@@ -119,6 +120,8 @@ def load_content(slot,date):
                 if phrase:segments.append(phrase)
     if not segments or any(not s.strip() for s in segments):
         raise RuntimeError("Incomplete curated Bible content")
+    if slot!="monday":
+        segments=split_to_at_least_three(segments)
     return choice,segments
 
 def download_approved():
@@ -291,44 +294,64 @@ def speech(segments,slot):
     return sounds
 
 
-def original_music(seconds):
-    rate=16000
-    music=TMP/"original-instrumental.wav"
-    chord_bases=[[110.00,130.81,164.81],[98.00,123.47,146.83],
-                 [87.31,110.00,130.81],[82.41,103.83,130.81]]
-    # Original slow chord drone: no commercially recorded sound or melody reused.
-    with wave.open(str(music),"wb") as file:
-        file.setnchannels(1);file.setsampwidth(2);file.setframerate(rate)
-        for chunk_start in range(0,int(seconds*rate),rate):
-            samples=array.array("h")
-            for i in range(chunk_start,min(chunk_start+rate,int(seconds*rate))):
-                t=i/rate
-                chord=chord_bases[int(t/8)%4]
-                env=min(1,t/1.5,max(0,(seconds-t)/2))
-                val=sum(math.sin(2*math.pi*f*t)+.12*math.sin(4*math.pi*f*t) for f in chord)/3
-                samples.append(int(max(-32760,min(32760,500*env*val))))
-            if sys.byteorder!="little":samples.byteswap()
-            file.writeframes(samples.tobytes())
-    return music
+def devotional_instrumental(seconds, style, date):
+    """Original soft hymn-like accompaniment. Not an existing Harpa Cristã hymn.
 
-def clip_scene(video_file,caption,voice,duration,pause,idx,reference,slot):
+    No copyrighted MIDI, melody, recording or reference arrangement is used.
+    Warm organ harmonics and restrained bell over a newly synthesized progression.
+    """
+    rate=16000
+    output=TMP/"instrumental-original.wav"
+    chords={
+      "contemplativo":((110.,130.81,164.81),(98.,123.47,146.83),(87.31,110.,130.81),(82.41,103.83,130.81)),
+      "impacto":((98.,123.47,146.83),(82.41,103.83,123.47),(110.,130.81,164.81),(87.31,110.,146.83)),
+      "esperanca":((130.81,164.81,196.),(110.,146.83,174.61),(98.,130.81,164.81),(110.,146.83,196.)),
+      "reflexao":((82.41,98.,123.47),(73.42,92.50,110.),(65.41,82.41,98.),(73.42,92.50,123.47)),
+    }[style]
+    seed=(date-dt.date(2026,12,1)).days
+    with wave.open(str(output),"wb") as wav:
+        wav.setnchannels(1);wav.setsampwidth(2);wav.setframerate(rate)
+        for start in range(0,int(seconds*rate),rate):
+            samples=array.array("h")
+            for i in range(start,min(start+rate,int(seconds*rate))):
+                t=i/rate
+                chord=chords[int(t/7.5+seed%4)%4]
+                env=min(1.,t/1.4,max(0.,(seconds-t)/2.0))
+                core=sum(.58*math.sin(2*math.pi*f*t)+
+                         .21*math.sin(4*math.pi*f*t)+
+                         .06*math.sin(6*math.pi*f*t) for f in chord)/3.
+                bell=.08*math.sin(2*math.pi*chord[(int(t/3)+seed)%3]*4*t)*max(0.,1.-(t%3)/3.)
+                value=(core+bell)*env
+                samples.append(int(max(-32760,min(32760,950*value))))
+            if sys.byteorder!="little":samples.byteswap()
+            wav.writeframes(samples.tobytes())
+    return output
+
+
+def clip_scene(video_file,caption,voice,duration,pause,idx,reference,slot,direction,offset):
     layer=overlay(caption,reference,slot,idx)
     dest=TMP/f'scene-{idx:03d}.mp4'
     length=math.ceil((duration+pause)*24)/24
-    x=idx%3
-    # Motion footage remains nature-only; all scenes are sourced by approved ID.
-    filters=("[0:v]scale=720:1280:force_original_aspect_ratio=increase,"
-             "crop=720:1280,setsar=1,fps=24,"
-             "eq=contrast=1.08:saturation=0.89[bg];"
+    grade=direction["grade"]
+    contrast=float(grade["contrast"])
+    saturation=float(grade["saturation"])
+    brightness=float(grade["brightness"])
+    crop_x=f"(in_w-out_w)*{float(direction['crop_anchor']):.3f}"
+    # A restrained different color grade/camera position for each mood.
+    filters=("[0:v]scale=820:1460:force_original_aspect_ratio=increase,"
+             f"crop=720:1280:x={crop_x}:y=(in_h-out_h)/2,"
+             "setsar=1,fps=24,"
+             f"eq=contrast={contrast:.3f}:saturation={saturation:.3f}:brightness={brightness:.3f}[bg];"
              "[bg][1:v]overlay=0:0:shortest=0:format=auto,format=yuv420p[v]")
-    run(["ffmpeg","-y","-v","error",
+    run(["ffmpeg","-y","-v","error","-ss",str(offset),
          "-stream_loop","-1","-i",str(video_file),"-loop","1","-i",str(layer),
          "-i",str(voice),"-filter_complex",filters,
-         "-map","[v]","-map","2:a:0","-af","apad", "-t",str(length),
+         "-map","[v]","-map","2:a:0","-af","apad","-t",str(length),
          "-r","24","-c:v","libx264","-preset","veryfast","-crf","23",
          "-pix_fmt","yuv420p","-c:a","aac","-b:a","128k","-ar","48000",
          "-ac","1",str(dest)])
     return dest,length
+
 
 def ending(reference_movie):
     if not reference_movie.is_file(): raise RuntimeError("Approved outro reference missing")
