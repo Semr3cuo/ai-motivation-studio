@@ -76,6 +76,7 @@ jobs:
             output/biblical-current/credits.json
             output/biblical-current/metadata.json
             output/biblical-current/timeline.json
+            output/biblical-current/soundtrack.json
           if-no-files-found: error
           retention-days: 7
       - name: Show approval and publishing instructions
