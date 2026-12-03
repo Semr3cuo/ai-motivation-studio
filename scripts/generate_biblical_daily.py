@@ -126,7 +126,7 @@ def load_content(slot,date):
         segments=split_to_at_least_three(segments)
     return choice,segments
 
-def download_approved():
+def download_approved(date):
     """Use the curated Pexels photo library for cinematic 9:16 video backgrounds.
 
     The image list is fixed and curated in the repository, not scraped from
@@ -139,7 +139,7 @@ def download_approved():
     if len(records)<3:
         raise RuntimeError("At least three vetted Pexels photographs are required")
     # Rotate a subset every day to avoid repeated openings or visual sequences.
-    day=(dt.datetime.now(ZoneInfo("America/Sao_Paulo")).date()-dt.date(2026,12,1)).days
+    day=(date-dt.date(2026,12,1)).days
     start=day%len(records)
     selected=[records[(start+i)%len(records)] for i in range(min(4,len(records)))]
     clips=[]
@@ -444,7 +444,7 @@ def main():
     if date.weekday()!=target_day:
         raise RuntimeError("Selected slot differs from target date")
     choice,segments=load_content(args.slot,date)
-    clips,credits=download_approved()
+    clips,credits=download_approved(date)
     sounds=speech(segments,args.slot)
     visual_config=json.loads(Path("content/visual_direction.json").read_text(encoding="utf-8"))
     sources=[c["pexels_id"] for c in credits]
@@ -524,6 +524,7 @@ def main():
               "voice_profile":"Oratória Impacto 6.0 — dicção clara, altura natural, pausas de sentido e dinâmica preservada",
               "visual_style":visual_style,
               "visual_source_count":len(set(x["source_id"] for x in directions)),
+              "visual_provider":"Pexels",
               "music_style":soundtrack["kind"],"music_provenance":soundtrack}
     (OUT/"metadata.json").write_text(json.dumps(metadata,ensure_ascii=False,indent=2),encoding="utf-8")
     (OUT/"timeline.json").write_text(json.dumps(timeline,ensure_ascii=False,indent=2),encoding="utf-8")
