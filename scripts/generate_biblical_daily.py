@@ -200,32 +200,30 @@ def wrap(draw,text,f,max_width):
     return lines
 
 def overlay(text,reference,slot,index):
-    """Render approved-style minimal overlays: gold reference, brief white subtitle."""
-    im=Image.new("RGBA",(720,1280),(0,0,0,0))
+    """Native Full HD portrait graphics with readable, restrained typography."""
+    im=Image.new("RGBA",(1080,1920),(0,0,0,0))
     d=ImageDraw.Draw(im)
-    d.rounded_rectangle((150,130,570,207),radius=17,fill=(8,12,22,154))
-    d.text((360,156),reference.upper(),font=font(31,True),
+    d.rounded_rectangle((210,195,870,312),radius=25,fill=(8,12,22,151))
+    d.text((540,232),reference.upper(),font=font(47,True),
            fill=(244,202,98),anchor="mm")
-    d.text((360,186),"JOÃO FERREIRA DE ALMEIDA · 1911",
-           font=font(13),fill=(238,238,238),anchor="mm")
-    f=font(32)
-    lines=wrap(d,text,f,595)
+    d.text((540,279),"JOÃO FERREIRA DE ALMEIDA · 1911",
+           font=font(20),fill=(238,238,238),anchor="mm")
+    f=font(50)
+    lines=wrap(d,text,f,900)
     if len(lines)>3:
-        f=font(27)
-        lines=wrap(d,text,f,600)
+        f=font(43)
+        lines=wrap(d,text,f,910)
     if len(lines)>4:
         raise RuntimeError("Subtitle passage too long to display legibly")
-    stride=f.size+9
-    box_height=len(lines)*stride+18
-    y=925-(len(lines)-1)*stride//2
-    d.rounded_rectangle((48,y-10,672,y+box_height),radius=16,
-                        fill=(6,10,17,162))
+    stride=f.size+15
+    box_height=len(lines)*stride+32
+    y=1385-(len(lines)-1)*stride//2
+    d.rounded_rectangle((72,y-14,1008,y+box_height),radius=24,fill=(6,10,17,162))
     for j,line in enumerate(lines):
-        d.text((360,y+7+j*stride),line,font=f,
-               fill=(255,255,255),anchor="mt")
-    p=TMP/f'overlay-{index:03d}.png'
-    im.save(p)
-    return p
+        d.text((540,y+10+j*stride),line,font=f,fill=(255,255,255),anchor="mt")
+    out=TMP/f'overlay-{index:03d}.png'
+    im.save(out)
+    return out
 
 def expressive_profile(text, index, total, slot):
     """Clear, credible Brazilian biblical reading with varied rhetorical intention.
@@ -403,8 +401,8 @@ def clip_scene(video_file,caption,voice,duration,pause,idx,reference,slot,direct
     brightness=float(grade["brightness"])
     crop_x=f"(in_w-out_w)*{float(direction['crop_anchor']):.3f}"
     # A restrained different color grade/camera position for each mood.
-    filters=("[0:v]scale=820:1460:force_original_aspect_ratio=increase,"
-             f"crop=720:1280:x={crop_x}:y=(in_h-out_h)/2,"
+    filters=("[0:v]scale=1230:2190:force_original_aspect_ratio=increase,"
+             f"crop=1080:1920:x={crop_x}:y=(in_h-out_h)/2,"
              "setsar=1,fps=24,"
              f"eq=contrast={contrast:.3f}:saturation={saturation:.3f}:brightness={brightness:.3f}[bg];"
              "[bg][1:v]overlay=0:0:shortest=0:format=auto,format=yuv420p[v]")
@@ -412,8 +410,8 @@ def clip_scene(video_file,caption,voice,duration,pause,idx,reference,slot,direct
          "-stream_loop","-1","-i",str(video_file),"-loop","1","-i",str(layer),
          "-i",str(voice),"-filter_complex",filters,
          "-map","[v]","-map","2:a:0","-af","apad","-t",str(length),
-         "-r","24","-c:v","libx264","-preset","veryfast","-crf","23",
-         "-pix_fmt","yuv420p","-c:a","aac","-b:a","128k","-ar","48000",
+         "-r","24","-c:v","libx264","-preset","veryfast","-crf","21",
+         "-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-ar","48000",
          "-ac","1",str(dest)])
     return dest,length
 
@@ -425,9 +423,9 @@ def ending(reference_movie):
     dest=TMP/"closing-logo.mp4"
     run(["ffmpeg","-y","-v","error","-ss",str(total-2.3),"-i",str(reference_movie),
          "-f","lavfi","-i","anullsrc=r=48000:cl=mono",
-         "-vf","scale=720:1280,fps=24,format=yuv420p","-t","2.3",
+         "-vf","scale=1080:1920,fps=24,format=yuv420p","-t","2.3",
          "-map","0:v","-map","1:a","-c:v","libx264","-preset","veryfast",
-         "-crf","23","-c:a","aac","-b:a","128k","-ar","48000","-ac","1",str(dest)])
+         "-crf","21","-c:a","aac","-b:a","192k","-ar","48000","-ac","1",str(dest)])
     return dest,2.3
 
 def main():
@@ -479,14 +477,21 @@ def main():
     bed,soundtrack=select_soundtrack(elapsed+outro_length,visual_style,date)
     final=OUT/"mente-inabalavel.mp4"
     run(["ffmpeg","-y","-v","error","-i",str(intermediate),"-i",str(bed),
-         "-filter_complex","[0:a]volume=1.0[voice];[1:a]volume=0.36[music];"
+         "-filter_complex","[0:a]highpass=f=62,volume=1.0[voice];"
+                           "[1:a]volume=0.20[music];"
                            "[voice][music]amix=inputs=2:duration=first:normalize=0,"
-                           "alimiter=limit=0.94[mix]",
+                           "loudnorm=I=-16:TP=-1.5:LRA=10[mix]",
          "-map","0:v","-map","[mix]","-c:v","copy","-c:a","aac",
-         "-b:a","160k","-movflags","+faststart",str(final)])
+         "-b:a","192k","-ar","48000","-movflags","+faststart",str(final)])
     run(["ffmpeg","-v","error","-i",str(final),"-f","null","-"])
     info=probe(final)
     seconds=float(info["format"]["duration"])
+    streams=[x for x in info["streams"] if x.get("codec_type")=="video"]
+    if len(streams)!=1 or (streams[0].get("width"),streams[0].get("height"))!=(1080,1920):
+        raise RuntimeError("Final video is not 1080x1920 Full HD portrait")
+    audios=[x for x in info["streams"] if x.get("codec_type")=="audio"]
+    if not audios or int(audios[0].get("sample_rate",0))!=48000:
+        raise RuntimeError("Final audio must have 48 kHz sampling")
     if args.slot!="monday" and not 7<=seconds<=120:
         raise RuntimeError(f"Unexpected Short duration {seconds:.2f}")
     if args.slot=="monday" and not 130<=seconds<=540:
