@@ -24,7 +24,7 @@ for track in manifest.get("approved_tracks",[]):
     filename=track["asset_name"]
     if not re.fullmatch(r"[a-zA-Z0-9._-]{1,100}",tag):
         raise SystemExit("Invalid release tag")
-    if not re.fullmatch(r"[a-zA-Z0-9._-]{1,100}\\.(?:wav|mp3|ogg|flac|m4a)",filename):
+    if not re.fullmatch(r"[a-zA-Z0-9._-]{1,100}\.(?:wav|mp3|ogg|flac|m4a)",filename):
         raise SystemExit("Invalid hymn filename")
     subprocess.run(["gh","release","download",tag,"--repo",
                     os.environ["GITHUB_REPOSITORY"],"--pattern",filename,
