@@ -519,3 +519,5 @@ if __name__=="__main__":
         sys.exit(f"Bible production failed safely: {type(exc).__name__}: {exc}")
 
 # Expressive oratory smoke-test trigger: 2026-12-01, draft approval remains closed.
+
+# Visual diversity and instrumental-license safe rendering smoke-test (2026-12-03).
