@@ -1,6 +1,6 @@
 """Autogenerate (but do not auto-publish) Scripture-grounded YouTube videos.
 
-Only vetted nature video IDs, a curated public-domain Almeida 1911 catalog,
+Only vetted Pexels nature photographs, a curated Almeida 1911 catalog,
 the approved channel outro, a reproducible local Kokoro narrator, and original
 instrumental music. Output is a reviewable YouTube artifact with SHA-256 and
 rights provenance; the publication gate separately needs explicit approval.
@@ -26,7 +26,7 @@ import numpy as np
 import soundfile as sf
 from PIL import Image, ImageDraw, ImageFont
 from kokoro import KPipeline
-from visual_variations import direction_plan, split_to_at_least_three, scene_offset
+from visual_variations import direction_plan, split_to_at_least_three
 
 OUT=Path("output/biblical-current")
 MEDIA=OUT/"footage"
@@ -127,58 +127,58 @@ def load_content(slot,date):
     return choice,segments
 
 def download_approved():
-    key=os.environ.get("PIXABAY_API_KEY","").strip()
-    if not key:
-        raise RuntimeError("Pixabay API key missing")
-    manifest=json.loads(Path("assets/footage/approved_nature.json").read_text(encoding="utf-8"))
+    """Use the curated Pexels photo library for cinematic 9:16 video backgrounds.
+
+    The image list is fixed and curated in the repository, not scraped from
+    arbitrary search results. Each final assembled video still needs review.
+    """
+    manifest=json.loads(Path("assets/footage/approved_pexels.json").read_text(encoding="utf-8"))
+    if manifest.get("provider")!="Pexels":
+        raise RuntimeError("Unexpected stock photo provider")
+    records=manifest.get("photos",[])
+    if len(records)<3:
+        raise RuntimeError("At least three vetted Pexels photographs are required")
+    # Rotate a subset every day to avoid repeated openings or visual sequences.
+    day=(dt.datetime.now(ZoneInfo("America/Sao_Paulo")).date()-dt.date(2026,12,1)).days
+    start=day%len(records)
+    selected=[records[(start+i)%len(records)] for i in range(min(4,len(records)))]
     clips=[]
     credits=[]
-    for item in manifest["videos"]:
+    for item in selected:
         if item.get("rights_reviewed") is not True:
-            raise RuntimeError("Unreviewed footage is forbidden")
-        params=urllib.parse.urlencode({"key":key,"id":str(item["id"]),"safesearch":"true"})
-        req=urllib.request.Request("https://pixabay.com/api/videos/?"+params,
-            headers={"User-Agent":"MenteInabalavelProduction/2.0","Accept":"application/json"})
-        with urllib.request.urlopen(req,timeout=45) as resp:
-            payload=json.load(resp)
-        hits=[hit for hit in payload.get("hits",[]) if hit.get("id")==item["id"]]
-        if len(hits)!=1:
-            raise RuntimeError(f"Approved Pixabay video ID {item['id']} is unavailable")
-        hit=hits[0]
-        variants=hit.get("videos") or {}
-        variant=next((variants[v] for v in ("medium","small","tiny") if
-                      variants.get(v,{}).get("url") and
-                      int(variants[v].get("width") or 0)>=640 and
-                      10000<int(variants[v].get("size") or 0)<=18000000),None)
-        if variant is None:
-            raise RuntimeError("No reasonable approved footage rendition")
-        url=variant["url"]
+            raise RuntimeError("Pexels photo has not been reviewed")
+        url=item["image_url"]
         parsed=urllib.parse.urlparse(url)
-        if parsed.scheme!="https" or parsed.hostname not in ("cdn.pixabay.com",):
-            raise RuntimeError("Unexpected Pixabay video download host")
-        dest=MEDIA/f'{item["id"]}.mp4'
-        req2=urllib.request.Request(url,headers={"User-Agent":"MenteInabalavelProduction/2.0"})
-        with urllib.request.urlopen(req2,timeout=80) as resp,open(dest,"wb") as fh:
-            final=urllib.parse.urlparse(resp.url)
-            if final.hostname!="cdn.pixabay.com":
-                raise RuntimeError("Pixabay redirected outside approved download host")
-            n=0
-            while True:
-                chunk=resp.read(65536)
-                if not chunk: break
-                n+=len(chunk)
-                if n>18000000:
-                    raise RuntimeError("Footage exceeds 18 MB safety cap")
-                fh.write(chunk)
-        video_streams=[s for s in probe(dest)["streams"] if s["codec_type"]=="video"]
-        if not video_streams or int(video_streams[0].get("width",0))<640:
-            raise RuntimeError("Corrupt/low-quality approved footage")
+        if parsed.scheme!="https" or parsed.hostname!="images.pexels.com":
+            raise RuntimeError("Unexpected Pexels image host")
+        dest=MEDIA/f'pexels-{int(item["id"])}.jpg'
+        req=urllib.request.Request(url,headers={"User-Agent":"MenteInabalavelProduction/3.0"})
+        try:
+            with urllib.request.urlopen(req,timeout=70) as resp,open(dest,"wb") as fh:
+                final_url=urllib.parse.urlparse(resp.url)
+                if final_url.hostname!="images.pexels.com":
+                    raise RuntimeError("Pexels image redirected to an unknown host")
+                count=0
+                while True:
+                    piece=resp.read(65536)
+                    if not piece: break
+                    count+=len(piece)
+                    if count>24000000:
+                        raise RuntimeError("Pexels photo exceeds 24 MB download cap")
+                    fh.write(piece)
+        except Exception as exc:
+            raise RuntimeError(f'Unable to download vetted Pexels image {item["id"]}: {type(exc).__name__}: {exc}') from exc
+        with Image.open(dest) as photo:
+            photo.verify()
+        with Image.open(dest) as photo:
+            width,height=photo.size
+        if width<1080 or height<1080:
+            raise RuntimeError(f'Pexels photo {item["id"]} is too small: {width}x{height}')
         clips.append(dest)
         credits.append({"title":item["label"],"source":item["source"],
-            "author":item["author"],"pixabay_id":item["id"],"license":manifest["license"],
-            "license_url":manifest["license_url"],"rights_reviewed":True,
-            "review_note":"Previously approved nature-only Pixabay ID; visually reviewed on 2026-11-30."})
-    if len(clips)<3: raise RuntimeError("Insufficient vetted nature scenes")
+            "author":item["author"],"pexels_id":item["id"],
+            "license":manifest["license"],"license_url":manifest["license_url"],
+            "rights_reviewed":True,"review_note":item.get("review_note","Curated Pexels photo")})
     return clips,credits
 
 def font(size,bold=False):
@@ -392,6 +392,7 @@ def devotional_instrumental(seconds, style, date):
 
 
 def clip_scene(video_file,caption,voice,duration,pause,idx,reference,slot,direction,offset):
+    """Render a Pexels photograph with subtle Ken Burns movement in native Full HD."""
     layer=overlay(caption,reference,slot,idx)
     dest=TMP/f'scene-{idx:03d}.mp4'
     length=math.ceil((duration+pause)*24)/24
@@ -399,16 +400,19 @@ def clip_scene(video_file,caption,voice,duration,pause,idx,reference,slot,direct
     contrast=float(grade["contrast"])
     saturation=float(grade["saturation"])
     brightness=float(grade["brightness"])
+    if Path(video_file).suffix.lower() not in (".jpg",".jpeg",".png"):
+        raise RuntimeError("Expected a Pexels photograph for the cinematic scene")
     crop_x=f"(in_w-out_w)*{float(direction['crop_anchor']):.3f}"
-    # A restrained different color grade/camera position for each mood.
+    # Vertical crop, then a restrained 1.0x to 1.08x camera push.
+    # The imagery is not stretched, and the original still is credited.
     filters=("[0:v]scale=1230:2190:force_original_aspect_ratio=increase,"
              f"crop=1080:1920:x={crop_x}:y=(in_h-out_h)/2,"
-             "setsar=1,fps=24,"
+             "zoompan=z='min(zoom+0.0005,1.08)':"
+             "x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=24,"
              f"eq=contrast={contrast:.3f}:saturation={saturation:.3f}:brightness={brightness:.3f}[bg];"
              "[bg][1:v]overlay=0:0:shortest=0:format=auto,format=yuv420p[v]")
-    run(["ffmpeg","-y","-v","error","-ss",str(offset),
-         "-stream_loop","-1","-i",str(video_file),"-loop","1","-i",str(layer),
-         "-i",str(voice),"-filter_complex",filters,
+    run(["ffmpeg","-y","-v","error","-loop","1","-framerate","24","-i",str(video_file),
+         "-loop","1","-i",str(layer),"-i",str(voice),"-filter_complex",filters,
          "-map","[v]","-map","2:a:0","-af","apad","-t",str(length),
          "-r","24","-c:v","libx264","-preset","veryfast","-crf","21",
          "-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-ar","48000",
@@ -443,7 +447,7 @@ def main():
     clips,credits=download_approved()
     sounds=speech(segments,args.slot)
     visual_config=json.loads(Path("content/visual_direction.json").read_text(encoding="utf-8"))
-    sources=[c["pixabay_id"] for c in credits]
+    sources=[c["pexels_id"] for c in credits]
     directions=direction_plan(date,choice["id"],args.slot,
                               [x[1] for x in sounds],segments,sources,visual_config)
     visual_style=directions[0]["style"]
@@ -455,8 +459,7 @@ def main():
     for i,(sentence,(voice,duration,pause,profile)) in enumerate(zip(segments,sounds)):
         direction=directions[i]
         footage=clip_lookup[direction["source_id"]]
-        src_duration=float(probe(footage)["format"]["duration"])
-        offset=scene_offset(src_duration,direction["offset_seed"],i*0.8)
+        offset=0.0  # Pexels photographs have no playback timeline
         clip,length=clip_scene(footage,sentence,voice,duration,pause,i,
                                choice["reference"],args.slot,direction,offset)
         captions.append(f"{i+1}\n{stamp(elapsed)} --> {stamp(elapsed+duration)}\n{sentence}\n")
