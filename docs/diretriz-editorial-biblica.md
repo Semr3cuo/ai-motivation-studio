@@ -20,7 +20,7 @@ Substitui, a partir desta data, o roteiro motivacional secular dos pilotos anter
 
 ## Áudio
 - Narração em pt-BR com voz masculina forte, bem posicionada e marcante, dicção clara e reverência; sem gritaria. Testar qualidade real e manter o áudio aprovado até haver outro melhor; não usar reflexões de teste como conteúdo dos vídeos.
-- Louvor ou hino instrumental em segundo plano, com volume baixo em relação à voz, de composição E gravação próprias, em domínio público ou licenciadas comercialmente. Instrumentais de músicas conhecidas podem manter direitos protegidos. Nenhum download/uso direto de gravações comerciais sem licença.
+- Priorizar louvor instrumental ou hino da Harpa Cristã somente com comprovação independente dos direitos da composição e da gravação/arranjo para uso comercial no YouTube. A biblioteca `assets/music/approved_hymns.json` é a lista obrigatória; não usar qualquer hino apenas por ser instrumental. Enquanto nenhum hino estiver liberado, usar música devocional instrumental 100% original, sintetizada pelo próprio projeto, em volume baixo sob a voz (sem reproduzir melodias protegidas). Nenhuma gravação comercial não autorizada será baixada.
 - Evitar Content ID e compartilhar os metadados de direitos autorais no artefato de revisão.
 
 ## Legendas e marca
