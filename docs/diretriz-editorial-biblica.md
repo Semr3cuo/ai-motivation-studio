@@ -43,3 +43,11 @@ Substitui, a partir desta data, o roteiro motivacional secular dos pilotos anter
 - Consultar e conferir a edição histórica João Ferreira de Almeida 1911 para cada citação direta, evitando inadvertidamente texto de traduções modernas protegidas.
 - Para narrativas longas, usar cenas cinematográficas respeitosas e coerentes (paisagens e ilustrações/encenações autorizadas); não usar rostos identificáveis, personagens reais reconhecíveis, marcas nem gravações protegidas sem direitos adequados.
 - Todos os vídeos necessitam de pacote de direitos e aprovação do exemplar final antes de sua programação automática no YouTube. A aprovação do piloto anterior não aprova materiais futuros.
+
+## Padrão técnico atualizado: Oratória Impacto 6.0 (03/12/2026)
+- Manter a voz masculina natural do modelo atual, sem artificialmente diminuir a frequência fundamental por alteração da taxa de amostragem.
+- Preferir clareza de consoantes, dicção e pausas segundo o significado da passagem em vez de lentidão uniforme. Velocidades próximas de 1.0, com pequenas variações deliberadas e moderação na compressão.
+- Fazer masterização global da mixagem para meta aproximada de -16 LUFS e pico real de -1,5 dBTP; voz mais presente e fundo musical discretamente inferior. Evitar normalização independente de cada frase.
+- Áudio de saída AAC 192 kbps e 48 kHz; master de fala intermediário em PCM 24-bit.
+- Shorts verticais Full HD 1080 x 1920, com texto da passagem e selo da marca renderizados em resolução nativa; a resolução de saída não substitui a avaliação da nitidez original das filmagens.
+- Aprová-la somente depois de ouvir o arquivo produzido e validar legendas, licenças, mixagem e MP4. A configuração do código não comprova superioridade perceptiva, que depende da audição humana.
