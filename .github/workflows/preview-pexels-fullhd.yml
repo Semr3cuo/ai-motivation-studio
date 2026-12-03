@@ -1,0 +1,65 @@
+name: Prévia Pexels Full HD para revisão
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/preview-pexels-fullhd.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pexels-fullhd-preview
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 48
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Instalar renderizador e narração local
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-dejavu-core espeak-ng libsndfile1
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install 'kokoro==0.9.4' 'misaki[pt]' soundfile pillow numpy
+      - name: Baixar encerramento de marca já aprovado
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p branding
+          gh release download 'biblico-salmos-121-1911-v49' --repo "$GITHUB_REPOSITORY" \
+            --pattern 'Mente_Inabalavel_Salmos_121_1-2_Almeida_1911_v49.mp4' \
+            --dir branding
+          mv branding/Mente_Inabalavel_Salmos_121_1-2_Almeida_1911_v49.mp4 branding/approved.mp4
+      - name: Carregar música instrumental somente com licença
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/fetch_approved_hymns.py
+      - name: Renderizar Provérbios 3:5-6 com fundos Pexels Full HD
+        run: |
+          python -m py_compile scripts/generate_biblical_daily.py scripts/visual_variations.py
+          python scripts/generate_biblical_daily.py --slot thursday --date 2026-12-03 \
+            --approved-outro branding/approved.mp4
+      - name: Arquivar MP4 para aprovação, sem upload ao YouTube
+        uses: actions/upload-artifact@v4
+        with:
+          name: 'pexels-proverbios-2026-12-03-revisao'
+          path: |
+            output/biblical-current/mente-inabalavel.mp4
+            output/biblical-current/mente-inabalavel.srt
+            output/biblical-current/credits.json
+            output/biblical-current/metadata.json
+            output/biblical-current/timeline.json
+            output/biblical-current/soundtrack.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Registrar status
+        if: always()
+        run: |
+          echo 'Prévia somente para revisão: nenhum vídeo é enviado ao YouTube por este workflow.' >> "$GITHUB_STEP_SUMMARY"
