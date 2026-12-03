@@ -80,3 +80,5 @@ jobs:
               raise SystemExit("OAuth is not bound to the expected YouTube channel.")
           print("OAuth refresh, scopes and channel verified: " + expected)
           PY
+
+# Automatic scheduling readiness verification: 2026-12-03.
