@@ -543,3 +543,5 @@ if __name__=="__main__":
 # Expressive oratory smoke-test trigger: 2026-12-01, draft approval remains closed.
 
 # Visual diversity and instrumental-license safe rendering smoke-test (2026-12-03).
+
+# Oratoria Impacto 6.0 and Full HD portrait regression test.
