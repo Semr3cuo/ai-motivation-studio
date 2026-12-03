@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "policy": "Variar identidade visual sem modificar a leitura bíblica. Apenas 3 filmagens Pixabay estão verificadas; novos IDs exigem revisão manual de licenças e terceiros. Novos cortes e enquadramentos deverão ser conferidos antes da publicação.",
+  "policy": "Usar imagens cinematograficas do catalogo curado de fotografias Pexels. Rotacionar fotos, cortes verticais e zoom suave; novas fotografias precisam revisao de origem, licenca e possiveis direitos de terceiros. Videos finais devem ser revisados antes de publicar.",
   "styles": {
     "contemplativo": {
       "label": "Contemplativo",

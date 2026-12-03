@@ -1,7 +1,7 @@
 """Deterministic, rights-aware visual variety for biblical videos.
 
 This module does not discover new footage or claim that arbitrary clips are
-licensed. Only sources supplied by the reviewed nature whitelist are used.
+licensed. Only sources supplied by the curated, reviewed Pexels whitelist are used.
 """
 import datetime as dt
 import math
@@ -43,9 +43,9 @@ def split_to_at_least_three(phrases):
 def direction_plan(date, script_id, slot, voice_seconds, segments, source_ids, config):
     """Assign a shot to each spoken phrase, rotating openings by calendar day.
 
-    Current verified sources are just three videos. Different camera offsets,
+    Use a rotating subset of the reviewed Pexels photos. Camera positions,
     grades and ordering add variation but do not magically create more source
-    footage; candidates for additional sources require manual rights review.
+    photos; candidates for additional sources require manual rights review.
     """
     if not isinstance(date,dt.date) or len(source_ids)<3:
         raise ValueError("Invalid date or insufficient licensed nature sources")
@@ -92,7 +92,7 @@ def direction_plan(date, script_id, slot, voice_seconds, segments, source_ids, c
 
 
 def scene_offset(duration, offset_seed, duration_already_shown):
-    """Pick a modest time offset within an approved source clip."""
+    """Legacy helper for video-based footage, not used with Pexels still images."""
     if duration<=0:
         raise ValueError("Invalid source video length")
     room=max(0.0,duration-1.0)

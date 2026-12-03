@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "provider": "Pexels",
+  "license": "Pexels License",
+  "license_url": "https://www.pexels.com/license/",
+  "curated_on": "2026-12-03",
+  "policy": "Lista fixa de fotos cujas paginas, previas e licencas foram verificadas. Nao realiza pesquisas aleatorias, nao baixa pessoas identificaveis ou marcas. A edicao final continua exigindo revisao humana antes de qualquer postagem.",
+  "photos": [
+    {
+      "id": 30359243,
+      "label": "Picos nevados ao pôr do sol",
+      "author": "Marek Piwnicki",
+      "source": "https://www.pexels.com/photo/stunning-snow-covered-mountains-at-sunset-30359243/",
+      "image_url": "https://images.pexels.com/photos/30359243/pexels-photo-30359243.jpeg?auto=compress&cs=tinysrgb&w=2400",
+      "category": "mountains",
+      "rights_reviewed": true,
+      "review_note": "Pagina oficial e licenca Pexels verificadas em 2026-12-03. O corte final requer revisao humana."
+    },
+    {
+      "id": 11266861,
+      "label": "Cachoeira e penhascos",
+      "author": "Jonathan Borba",
+      "source": "https://www.pexels.com/photo/waterfall-on-cliff-in-wild-nature-11266861/",
+      "image_url": "https://images.pexels.com/photos/11266861/pexels-photo-11266861.jpeg?auto=compress&cs=tinysrgb&w=2400",
+      "category": "waterfall",
+      "rights_reviewed": true,
+      "review_note": "Pagina oficial e licenca Pexels verificadas em 2026-12-03. O corte final requer revisao humana."
+    },
+    {
+      "id": 35771810,
+      "label": "Luz filtrada pela floresta",
+      "author": "Ankit Rainloure",
+      "source": "https://www.pexels.com/photo/serene-forest-scene-with-sunlight-through-trees-35771810/",
+      "image_url": "https://images.pexels.com/photos/35771810/pexels-photo-35771810.jpeg?auto=compress&cs=tinysrgb&w=2400",
+      "category": "forest",
+      "rights_reviewed": true,
+      "review_note": "Pagina oficial e licenca Pexels verificadas em 2026-12-03. O corte final requer revisao humana."
+    },
+    {
+      "id": 7164073,
+      "label": "Ondas ao pôr do sol",
+      "author": "Suman Sutradhar",
+      "source": "https://www.pexels.com/photo/ocean-waves-during-sunset-7164073/",
+      "image_url": "https://images.pexels.com/photos/7164073/pexels-photo-7164073.jpeg?auto=compress&cs=tinysrgb&w=2400",
+      "category": "ocean",
+      "rights_reviewed": true,
+      "review_note": "Pagina oficial e licenca Pexels verificadas em 2026-12-03. O corte final requer revisao humana."
+    },
+    {
+      "id": 19937543,
+      "label": "Cordilheira nevada ao pôr do sol",
+      "author": "Mark Stebnicki",
+      "source": "https://www.pexels.com/photo/snow-in-mountains-at-sunset-19937543/",
+      "image_url": "https://images.pexels.com/photos/19937543/pexels-photo-19937543.jpeg?auto=compress&cs=tinysrgb&w=2400",
+      "category": "mountains",
+      "rights_reviewed": true,
+      "review_note": "Pagina oficial e licenca Pexels verificadas em 2026-12-03. O corte final requer revisao humana."
+    },
+    {
+      "id": 17705841,
+      "label": "Cachoeira na floresta brasileira",
+      "author": "Bruno Storchi Bergmann",
+      "source": "https://www.pexels.com/photo/waterfall-in-forest-17705841/",
+      "image_url": "https://images.pexels.com/photos/17705841/pexels-photo-17705841.jpeg?auto=compress&cs=tinysrgb&w=2400",
+      "category": "waterfall",
+      "rights_reviewed": true,
+      "review_note": "Pagina oficial e licenca Pexels verificadas em 2026-12-03. O corte final requer revisao humana."
+    }
+  ]
+}
