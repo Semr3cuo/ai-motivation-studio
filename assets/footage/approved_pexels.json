@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "provider": "Pexels",
+  "license": "Pexels License",
+  "license_url": "https://www.pexels.com/license/",
+  "curated_on": "2026-12-03",
+  "policy": "Lista fixa de fotos cujas paginas, previas e licencas foram verificadas. Nao realiza pesquisas aleatorias, nao baixa pessoas identificaveis ou marcas. A edicao final continua exigindo revisao humana antes de qualquer postagem.",
+  "photos": [
+    {
+      "id": 34819227,
+      "label": "Montanhas douradas ao amanhecer",
+      "author": "MG Gallery",
+      "source": "https://www.pexels.com/photo/dramatic-snow-capped-mountain-peaks-at-sunset-34819227/",
+      "image_url": "https://images.pexels.com/photos/34819227/pexels-photo-34819227.jpeg?cs=srgb&dl=pexels-mggallery-34819227.jpg&fm=jpg",
+      "category": "mountains",
+      "rights_reviewed": true,
+      "review_note": "Pagina oficial e previa visual verificadas em 2026-12-03. Necessaria revisao do video final antes da publicacao."
+    },
+    {
+      "id": 11266861,
+      "label": "Cachoeira e penhascos",
+      "author": "Jonathan Borba",
+      "source": "https://www.pexels.com/photo/waterfall-on-cliff-in-wild-nature-11266861/",
+      "image_url": "https://images.pexels.com/photos/11266861/pexels-photo-11266861.jpeg?cs=srgb&dl=pexels-jonathanborba-11266861.jpg&fm=jpg",
+      "category": "waterfall",
+      "rights_reviewed": true,
+      "review_note": "Pagina oficial e previa visual verificadas em 2026-12-03. Necessaria revisao do video final antes da publicacao."
+    },
+    {
+      "id": 18779097,
+      "label": "Raios de sol na floresta",
+      "author": "Alexander Mass",
+      "source": "https://www.pexels.com/photo/sunlight-between-coniferous-trees-18779097/",
+      "image_url": "https://images.pexels.com/photos/18779097/pexels-photo-18779097.jpeg?cs=srgb&dl=pexels-rebornfilmes-18779097.jpg&fm=jpg",
+      "category": "forest",
+      "rights_reviewed": true,
+      "review_note": "Pagina oficial e previa visual verificadas em 2026-12-03. Necessaria revisao do video final antes da publicacao."
+    },
+    {
+      "id": 7164073,
+      "label": "Ondas com pôr do sol",
+      "author": "Suman Sutradhar",
+      "source": "https://www.pexels.com/photo/ocean-waves-during-sunset-7164073/",
+      "image_url": "https://images.pexels.com/photos/7164073/pexels-photo-7164073.jpeg?cs=srgb&dl=pexels-studderio-7164073.jpg&fm=jpg",
+      "category": "ocean",
+      "rights_reviewed": true,
+      "review_note": "Pagina oficial e previa visual verificadas em 2026-12-03. Necessaria revisao do video final antes da publicacao."
+    },
+    {
+      "id": 17613109,
+      "label": "Picos sob céu dramático",
+      "author": "Ema Reynares",
+      "source": "https://www.pexels.com/photo/mountains-in-dark-17613109/",
+      "image_url": "https://images.pexels.com/photos/17613109/pexels-photo-17613109.jpeg?cs=srgb&dl=pexels-emareynares-17613109.jpg&fm=jpg",
+      "category": "mountains",
+      "rights_reviewed": true,
+      "review_note": "Pagina oficial e previa visual verificadas em 2026-12-03. Necessaria revisao do video final antes da publicacao."
+    },
+    {
+      "id": 30359243,
+      "label": "Montanhas nevadas e luz dourada",
+      "author": "Marek Piwnicki",
+      "source": "https://www.pexels.com/photo/stunning-snow-covered-mountains-at-sunset-30359243/",
+      "image_url": "https://images.pexels.com/photos/30359243/pexels-photo-30359243.jpeg?cs=srgb&dl=pexels-marek-piwnicki-3907296-30359243.jpg&fm=jpg",
+      "category": "mountains",
+      "rights_reviewed": true,
+      "review_note": "Pagina oficial e previa visual verificadas em 2026-12-03. Necessaria revisao do video final antes da publicacao."
+    }
+  ]
+}
