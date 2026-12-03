@@ -228,41 +228,54 @@ def overlay(text,reference,slot,index):
     return p
 
 def expressive_profile(text, index, total, slot):
-    """Art-directed narration: a clear assertion, a quiet assurance, then uplift.
+    """Clear, credible Brazilian biblical reading with varied rhetorical intention.
 
-    Numbers vary the inference pacing, *not* the biblical words. Avoid shouting
-    or uniformly slow speech. Natural TTS dynamics should remain intact.
+    A good orator avoids stretching every syllable. Keep the voice's natural
+    pitch and speech rate, reserving small changes for meaningful transitions.
     """
+    clean=text.strip().lower()
     if slot=="monday":
-        speeds=(0.96,0.99,0.95,1.01,0.97)
-        return {"speed":speeds[index%len(speeds)],"intent":"narrativa"}
-    if text.strip().startswith("Não temas"):
-        return {"speed":0.89,"intent":"convicção"}
-    if text.strip().startswith("porque eu estou"):
-        return {"speed":0.91,"intent":"acolhimento"}
-    if text.strip().startswith("não te assombres"):
-        return {"speed":0.94,"intent":"firmeza"}
-    if text.strip().startswith("porque eu sou"):
-        return {"speed":0.88,"intent":"afirmação"}
-    if "eu te esforço" in text:
-        return {"speed":0.96,"intent":"crescimento"}
-    if "destra da minha justiça" in text:
-        return {"speed":0.87,"intent":"encerramento"}
-    return {"speed":(0.94,0.98,0.91,0.96)[index%4],"intent":"meditação"}
+        speeds=(0.99,1.00,0.98,1.02,0.99,1.00)
+        return {"speed":speeds[index%len(speeds)],"intent":"narrativa natural"}
+    if clean.startswith(("não temas", "esforça-te", "espera no senhor")):
+        return {"speed":0.98,"intent":"convicção, sem gritar"}
+    if clean.startswith(("porque eu estou", "o senhor é meu", "o senhor é o meu")):
+        return {"speed":1.00,"intent":"acolhimento"}
+    if clean.startswith(("não te assombres", "aquietai-vos")):
+        return {"speed":0.97,"intent":"firmeza respeitosa"}
+    if clean.startswith(("porque eu sou", "deus é o nosso")):
+        return {"speed":0.97,"intent":"afirmação"}
+    if "eu te esforço" in clean or "te sustento" in clean:
+        return {"speed":1.01,"intent":"crescimento e esperança"}
+    if index==total-1:
+        return {"speed":0.98,"intent":"fecho solene"}
+    return {"speed":(0.99,1.01,0.98,1.00)[index%4],"intent":"fluência natural"}
 
 
 def breath_after(text, index, total, slot):
-    # Deliberate silence after complete thoughts; no evenly spaced robot rhythm.
+    """Punctuation-informed pauses, never a mechanical delay after each phrase."""
     if index==total-1:
-        return 0.64 if slot!="monday" else 0.42
-    if text.rstrip().endswith((".",":")):
-        return 0.48
-    if text.rstrip().endswith(";"):
-        return 0.43
-    return 0.25 if index%3==1 else 0.34
+        return 0.52 if slot!="monday" else 0.36
+    ending=text.rstrip()
+    if ending.endswith((".", "!", "?")):
+        return 0.39
+    if ending.endswith((":",";")):
+        return 0.30
+    if ending.endswith(","):
+        return 0.20
+    return 0.16 if index%3 else 0.23
 
 
 def speech(segments,slot):
+    """TTS as natural 24 kHz source; preserve pitch and word articulation.
+
+    Main improvements over Oratoria 5.0:
+    - no manual resampling that shifts the male voice's pitch;
+    - faster, closer-to-natural inference speech instead of blanket slow-down;
+    - modest low-mid cleanup and consonant clarity without harsh high boost;
+    - no loudness normalization per phrase (normalize once on final narration);
+    - PCM 24-bit intermediate, AAC 192 kbps at 48 kHz final output.
+    """
     pipeline=KPipeline(lang_code="p",repo_id="hexgrad/Kokoro-82M",device="cpu")
     sounds=[]
     for i,text in enumerate(segments):
@@ -275,24 +288,28 @@ def speech(segments,slot):
             raise RuntimeError("TTS did not generate narration")
         raw=TMP/f'raw-{i:03}.wav'
         fixed=TMP/f'voice-{i:03}.wav'
-        sf.write(raw,np.concatenate(chunks),24000,subtype="PCM_16")
-        # Retain the approved speaker; preserve variations in intensity and
-        # avoid aggressive constant-volume compression.
-        filters=("asetrate=23400,aresample=24000,atempo=1.025641,"
-                 "highpass=f=72,equalizer=f=155:t=q:w=0.9:g=1.0,"
-                 "equalizer=f=300:t=q:w=1:g=-1.1,"
-                 "equalizer=f=2750:t=q:w=1:g=1.35,"
-                 "acompressor=threshold=0.23:ratio=1.40:attack=28:release=175,"
-                 "loudnorm=I=-17:TP=-2:LRA=11,"
-                 "afade=t=in:st=0:d=0.025")
+        sf.write(raw,np.concatenate(chunks),24000,subtype="PCM_24")
+        samples=sf.info(raw).frames
+        duration=samples/24000
+        if not 0.3<duration<60:
+            raise RuntimeError(f"Unexpected TTS segment length: {duration:.2f}s")
+        # Do not alter pitch via asetrate. Moderate compression avoids a
+        # robotic, consistently loud delivery. Natural pauses remain audible.
+        filters=("highpass=f=65,"
+                 "equalizer=f=245:t=q:w=1:g=-1.3,"
+                 "equalizer=f=3050:t=q:w=0.9:g=1.45,"
+                 "lowpass=f=10800,"
+                 "acompressor=threshold=0.20:ratio=1.28:attack=24:release=190,"
+                 "afade=t=in:st=0:d=0.024,"
+                 f"afade=t=out:st={max(0.0,duration-0.045):.3f}:d=0.045")
         run(["ffmpeg","-y","-v","error","-i",str(raw),"-af",filters,
-             "-ar","24000","-ac","1",str(fixed)])
-        inf=sf.info(fixed)
-        duration=inf.frames/inf.samplerate
-        if not 0.3<duration<50:
-            raise RuntimeError(f"Invalid expressive narration duration: {duration}")
+             "-ar","48000","-ac","1","-c:a","pcm_s24le",str(fixed)])
+        info=sf.info(fixed)
+        fixed_duration=info.frames/info.samplerate
+        if not 0.30<fixed_duration<60:
+            raise RuntimeError("Narration processing produced invalid duration")
         pause=breath_after(text,i,len(segments),slot)
-        sounds.append((fixed,duration,pause,profile))
+        sounds.append((fixed,fixed_duration,pause,profile))
     return sounds
 
 
@@ -496,7 +513,7 @@ def main():
               "video_sha256":sha,"script_id":choice["id"],"reference":choice["reference"],
               "source_url":choice["source_url"],"duration_seconds":round(seconds,2),
               "approval_status":"PENDING HUMAN REVIEW: exact MP4, captions, rights and voice",
-              "voice_profile":"Impacto Studio 5.0 — oratória expressiva com pausas semânticas e dinâmica natural",
+              "voice_profile":"Oratória Impacto 6.0 — dicção clara, altura natural, pausas de sentido e dinâmica preservada",
               "visual_style":visual_style,
               "visual_source_count":len(set(x["source_id"] for x in directions)),
               "music_style":soundtrack["kind"],"music_provenance":soundtrack}
