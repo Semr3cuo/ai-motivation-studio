@@ -1,5 +1,9 @@
 name: Criar videos biblicos diariamente - rascunhos
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/generate_biblical_daily.py'
   schedule:
     # 07h00 Brasilia (10h UTC): a daily creative draft, including non-publication days.
     - cron: '0 10 * * *'
