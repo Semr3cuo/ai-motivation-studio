@@ -56,6 +56,10 @@ jobs:
             --pattern 'Mente_Inabalavel_Salmos_121_1-2_Almeida_1911_v49.mp4' \
             --dir branding
           mv branding/Mente_Inabalavel_Salmos_121_1-2_Almeida_1911_v49.mp4 branding/approved.mp4
+      - name: Load only licensed instrumental hymns (if available)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/fetch_approved_hymns.py
       - name: Generate and validate fresh Bible video
         env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
