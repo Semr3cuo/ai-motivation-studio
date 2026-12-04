@@ -1,4 +1,4 @@
-"""Autogenerate (but do not auto-publish) Scripture-grounded YouTube videos.
+"""Autogenerate Scripture-grounded videos with the approved Oratória Impacto 7.0 narrator.
 
 Only vetted Pexels nature photographs, a curated Almeida 1911 catalog,
 the approved channel outro, a reproducible local Kokoro narrator, and original
@@ -27,6 +27,7 @@ import soundfile as sf
 from PIL import Image, ImageDraw, ImageFont
 from kokoro import KPipeline
 from visual_variations import direction_plan, split_to_at_least_three
+from voice_impacto7 import speech_v7
 
 OUT=Path("output/biblical-current")
 MEDIA=OUT/"footage"
@@ -445,7 +446,7 @@ def main():
         raise RuntimeError("Selected slot differs from target date")
     choice,segments=load_content(args.slot,date)
     clips,credits=download_approved(date)
-    sounds=speech(segments,args.slot)
+    sounds=speech_v7(segments,args.slot)
     visual_config=json.loads(Path("content/visual_direction.json").read_text(encoding="utf-8"))
     sources=[c["pexels_id"] for c in credits]
     directions=direction_plan(date,choice["id"],args.slot,
@@ -521,7 +522,7 @@ def main():
               "video_sha256":sha,"script_id":choice["id"],"reference":choice["reference"],
               "source_url":choice["source_url"],"duration_seconds":round(seconds,2),
               "approval_status":"PENDING HUMAN REVIEW: exact MP4, captions, rights and voice",
-              "voice_profile":"Oratória Impacto 6.0 — dicção clara, altura natural, pausas de sentido e dinâmica preservada",
+              "voice_profile":"Oratória Impacto 7.0 — voz masculina consistente, dicção clara, ritmo narrativo e pausas expressivas",
               "visual_style":visual_style,
               "visual_source_count":len(set(x["source_id"] for x in directions)),
               "visual_provider":"Pexels",
