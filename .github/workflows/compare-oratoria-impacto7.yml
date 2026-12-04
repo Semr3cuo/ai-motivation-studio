@@ -1,0 +1,63 @@
+name: Comparar narracao Oratoria Impacto 6 e 7
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/compare-oratoria-impacto7.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  voice-comparison:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Instalar sintese de voz existente
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg espeak-ng libsndfile1
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install 'kokoro==0.9.4' 'misaki[pt]' soundfile pillow numpy
+      - name: Gerar arquivos A B com o mesmo texto biblico
+        run: |
+          python3 - <<'PY'
+          import json,sys
+          from pathlib import Path
+          import numpy as np,soundfile as sf
+          sys.path.insert(0,'scripts')
+          from generate_biblical_daily import speech
+          from voice_impacto7 import speech_v7
+          seg=[
+           "No vale de Elá, os israelitas e os filisteus estavam frente a frente. Um guerreiro chamado Golias desafiava o exército de Israel.",
+           "Davi era um jovem pastor de ovelhas. Seu pai, Jessé, o enviou para levar alimentos aos seus irmãos no acampamento.",
+           "Davi não estava acostumado à armadura do rei. Por isso, foi enfrentar o filisteu com seu cajado e sua funda.",
+           "Diante do gigante, Davi afirmou que vinha em nome do Senhor dos Exércitos."
+          ]
+          out=Path('output/voice-comparison');out.mkdir(parents=True,exist_ok=True)
+          infos={}
+          for tag,fn in [('Oratoria-Impacto-6',speech),('Oratoria-Impacto-7-candidata',speech_v7)]:
+              sounds=fn(seg,'monday')
+              chunks=[]
+              for path,dur,pause,profile in sounds:
+                  data,rate=sf.read(path,dtype='float32')
+                  if rate!=48000:raise RuntimeError('Invalid sample rate')
+                  if data.ndim>1:data=data.mean(axis=1)
+                  chunks.extend([data,np.zeros(round(48000*pause),dtype='float32')])
+              total=np.concatenate(chunks)
+              sf.write(out/(tag+'.wav'),total,48000,subtype='PCM_16')
+              infos[tag]={'seconds':round(len(total)/48000,1),'voices':[t[3]['voice'] if 'voice' in t[3] else 'pm_alex,pm_santa' for t in sounds]}
+          (out/'comparison.json').write_text(json.dumps({'text':seg,'comparison':infos,'status':'DEMO ONLY; automatic publication unchanged'},ensure_ascii=False,indent=2),encoding='utf-8')
+          print(infos)
+          PY
+      - name: Guardar as duas versoes para avaliacao humana
+        uses: actions/upload-artifact@v4
+        with:
+          name: comparativo-voz-6-vs-7
+          path: output/voice-comparison/
+          retention-days: 7
+          if-no-files-found: error
