@@ -103,6 +103,25 @@ def main(directory):
     if history:
         raise RuntimeError("A prior upload was reserved. Manually reconcile before retry.")
 
+    # Protect an entire scheduled day, not just the MP4 hash. Two TTS
+    # renders of the same passage can have different SHA-256 values.
+    automatic = os.getenv("AUTO_SCHEDULED_UPLOAD") == "true"
+    date_refbase = None
+    if automatic:
+        service_date = metadata.get("service_date", "")
+        slot = metadata.get("slot", "")
+        if not re.fullmatch(r"20[0-9]{2}-[01][0-9]-[0-3][0-9]", service_date):
+            raise RuntimeError("Invalid automatic video service date.")
+        if slot not in ("monday", "tuesday", "thursday", "saturday"):
+            raise RuntimeError("Invalid automatic video slot.")
+        if scheduled is None:
+            raise RuntimeError("An automatic upload must have a future time.")
+        date_refbase = f"tags/youtube-scheduled-date/{service_date}/{slot}"
+        existing = call("GET", f"{gh_url}/matching-refs/{date_refbase}",
+                        headers=gh_headers).json()
+        if existing:
+            raise RuntimeError("Date already reserved or uploaded; inspect YouTube Studio before retrying.")
+
     data = call("POST", "https://oauth2.googleapis.com/token", data={
         "client_id": os.environ["YOUTUBE_CLIENT_ID"],
         "client_secret": os.environ["YOUTUBE_CLIENT_SECRET"],
@@ -122,7 +141,14 @@ def main(directory):
         call("POST", f"{gh_url}/refs", headers=gh_headers, expected=(201,),
              json={"ref": f"refs/{tagbase}/{name}", "sha": os.environ["GITHUB_SHA"]})
 
-    # Prevent concurrent retries from creating duplicate videos.
+    def record_date(name):
+        if date_refbase:
+            call("POST", f"{gh_url}/refs", headers=gh_headers, expected=(201,),
+                 json={"ref": f"refs/{date_refbase}/{name}", "sha": os.environ["GITHUB_SHA"]})
+
+    # Before sending any bytes, reserve the date as well as the exact MP4.
+    # If a process dies mid-upload, a later run will stop rather than duplicate.
+    record_date("pending")
     record("pending")
     status = {"privacyStatus": "private", "selfDeclaredMadeForKids": False}
     if scheduled is not None:
@@ -166,6 +192,7 @@ def main(directory):
         actual = dt.datetime.fromisoformat(found.replace("Z", "+00:00"))
         if abs((actual - scheduled).total_seconds()) > 2:
             raise RuntimeError("YouTube schedule does not match the approved time.")
+        record_date(f"uploaded/{video_id}")
         print(f"Confirmed scheduled upload: https://youtu.be/{video_id} at {found}")
     else:
         print(f"Confirmed PRIVATE upload: https://youtu.be/{video_id}")
