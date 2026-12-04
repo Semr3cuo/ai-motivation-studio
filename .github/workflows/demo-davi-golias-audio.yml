@@ -1,0 +1,81 @@
+name: DEMONSTRACAO cinematografica Davi Golias audio
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/demo-davi-golias-audio.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  narration-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Instalar narracao original do canal
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg espeak-ng libsndfile1 fonts-dejavu-core
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install 'kokoro==0.9.4' 'misaki[pt]' soundfile pillow numpy
+      - name: Criar audio demonstrativo fiel a 1 Samuel 17
+        run: |
+          python3 - <<'PY'
+          import sys,json,datetime as dt
+          from pathlib import Path
+          import numpy as np
+          import soundfile as sf
+          sys.path.insert(0,'scripts')
+          from generate_biblical_daily import speech,devotional_instrumental
+          script=[
+            "No vale de Elá, os israelitas e os filisteus estavam frente a frente. Um guerreiro chamado Golias desafiava o exército de Israel.",
+            "Durante muitos dias, ninguém se atreveu a enfrentá-lo. O medo dominava os soldados de Saul.",
+            "Davi era um jovem pastor de ovelhas. Seu pai, Jessé, o enviou para levar alimentos aos seus irmãos no acampamento.",
+            "Ao ouvir as ameaças de Golias, Davi decidiu apresentar-se diante do rei Saul.",
+            "Davi não estava acostumado à armadura do rei. Por isso, foi enfrentar o filisteu com seu cajado e sua funda.",
+            "No ribeiro, escolheu cinco pedras lisas e as guardou no alforje de pastor.",
+            "Diante do gigante, Davi afirmou que vinha em nome do Senhor dos Exércitos.",
+            "Então correu ao encontro do filisteu, lançou uma pedra com sua funda e o atingiu na testa. Golias caiu por terra."
+          ]
+          sounds=speech(script,'monday')
+          dest=Path('output/demo-davi-golias')
+          dest.mkdir(parents=True,exist_ok=True)
+          parts=[]
+          timeline=[]
+          elapsed=0.0
+          for i,(text,(path,duration,pause,profile)) in enumerate(zip(script,sounds)):
+              samples,rate=sf.read(str(path),dtype='float32')
+              if samples.ndim>1:samples=samples.mean(axis=1)
+              if rate!=48000:raise RuntimeError('Unexpected narration rate')
+              parts.append(samples)
+              parts.append(np.zeros(int(pause*rate),dtype=np.float32))
+              timeline.append(dict(text=text,scene=min(i//2,3),start=round(elapsed,3),
+                                   spoken_end=round(elapsed+duration,3),
+                                   end=round(elapsed+duration+pause,3)))
+              elapsed+=duration+pause
+          combined=np.concatenate(parts)
+          sf.write(dest/'narration.wav',combined,48000,subtype='PCM_16')
+          sf.write(dest/'narration-preview.mp3',combined,48000,format='MPEG')
+          instrumental=devotional_instrumental(len(combined)/48000,'impacto',dt.date(2026,12,4))
+          import shutil
+          shutil.copyfile(instrumental,dest/'soundtrack.wav')
+          (dest/'timeline.json').write_text(json.dumps({'reference':'1 Samuel 17','version':'Almeida 1911 - narracao original fiel ao relato; nao citacao literal', 'segments':timeline},ensure_ascii=False,indent=2),encoding='utf-8')
+          print('Prepared demo of',len(combined)/48000,'seconds')
+          PY
+      - name: Armazenar somente audio e marcacoes da previa
+        uses: actions/upload-artifact@v4
+        with:
+          name: demo-davi-golias-narracao
+          path: |
+            output/demo-davi-golias/narration.wav
+            output/demo-davi-golias/narration-preview.mp3
+            output/demo-davi-golias/soundtrack.wav
+            output/demo-davi-golias/timeline.json
+          retention-days: 7
+          if-no-files-found: error
