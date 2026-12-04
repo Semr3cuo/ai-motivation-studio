@@ -1,5 +1,7 @@
 # Mente Inabalável — produção e agendamento automáticos
 
+**Linha editorial atual:** duas vertentes aprovadas — histórias bíblicas fiéis à edição histórica João Ferreira de Almeida 1911 e mensagens motivacionais originais, ambas com cenas IA cinematográficas coerentes com cada narração. [Consulte o plano editorial, modelos de produção e calendário proposto](docs/linha-editorial-duas-vertentes.md). O calendário proposto ainda não substitui a programação técnica ativa.
+
 **Operação atual:** geração diária de vídeos bíblicos com textos previamente selecionados da edição João Ferreira de Almeida 1911, fundos cinematográficos Pexels em Full HD vertical, narração IA em português, legendas e trilha instrumental devocional original. O canal autorizado é validado pelo OAuth do YouTube antes do envio.
 
 **Calendário de publicação (Brasília):** segunda-feira 19h (história bíblica longa), terça-feira 12h (Short), quinta-feira 19h (Short) e sábado 9h (Short). Os demais dias geram rascunhos para arquivo e avaliação, sem upload.
