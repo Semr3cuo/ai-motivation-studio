@@ -61,7 +61,6 @@ jobs:
               elapsed+=duration+pause
           combined=np.concatenate(parts)
           sf.write(dest/'narration.wav',combined,48000,subtype='PCM_16')
-          sf.write(dest/'narration-preview.mp3',combined,48000,format='MPEG')
           instrumental=devotional_instrumental(len(combined)/48000,'impacto',dt.date(2026,12,4))
           import shutil
           shutil.copyfile(instrumental,dest/'soundtrack.wav')
@@ -74,7 +73,6 @@ jobs:
           name: demo-davi-golias-narracao
           path: |
             output/demo-davi-golias/narration.wav
-            output/demo-davi-golias/narration-preview.mp3
             output/demo-davi-golias/soundtrack.wav
             output/demo-davi-golias/timeline.json
           retention-days: 7
