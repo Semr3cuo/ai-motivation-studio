@@ -1,21 +1,28 @@
-"""Experimental natural, restrained Brazilian Portuguese narration.
+"""Approved natural, restrained Brazilian Portuguese narration.
 
-Oratória Impacto 7.0 is a *candidate*, not an approved production preset.
+Oratória Impacto 7.0 was selected by the channel owner for production.
 Changes compared with 6.0:
 - single consistent pt-BR narrator (no multi-voice interpolation);
 - subtle rhetorical tempo, not pitch manipulation or forced deepening;
 - punctuation-aware pauses and gentle, low-ratio mastering;
 - no rewriting of the Scripture or staged dramatic dialogue.
 
-Only the demo workflow calls this module. The scheduled channel continues
-with the previously approved narration until the owner hears the sample.
+The production generator and comparison workflow now use this same voice
+module; demonstration files are independent of publishing authorization.
 """
+import subprocess as sp
 import numpy as np
 import soundfile as sf
 from pathlib import Path
 from kokoro import KPipeline
 
-from generate_biblical_daily import TMP,run
+# Define paths locally to avoid circular imports with the production generator.
+TMP=Path("output/biblical-current/work")
+TMP.mkdir(parents=True,exist_ok=True)
+
+
+def run(args):
+    sp.run(args,check=True,stdout=sp.DEVNULL,timeout=480)
 
 
 def delivery(text,index,total,slot):
@@ -47,7 +54,7 @@ def pause_after(text,index,total,slot):
 
 
 def speech_v7(segments,slot):
-    """Produce pitch-faithful 48 kHz PCM narration for side-by-side review."""
+    """Produce approved pitch-faithful 48 kHz PCM narration."""
     if not segments: raise ValueError("No narration to synthesize")
     pipeline=KPipeline(lang_code="p",repo_id="hexgrad/Kokoro-82M",device="cpu")
     sounds=[]
