@@ -1,0 +1,70 @@
+name: Fiscalizar postagens programadas do Mente Inabalavel
+on:
+  schedule:
+    # Conferir depois do horario de estreia, sempre em UTC (Brasilia = UTC-3).
+    - cron: '30 22 * * 1,4' # segunda e quinta, 19h30 Brasilia
+    - cron: '30 15 * * 2'   # terca, 12h30 Brasilia
+    - cron: '30 12 * * 6'   # sabado, 09h30 Brasilia
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Conferir comprovante de upload/agendamento e registrar ausencia
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt,json,os,subprocess
+          from zoneinfo import ZoneInfo
+          now=dt.datetime.now(ZoneInfo('America/Sao_Paulo'))
+          slots={0:('monday','19:00'),1:('tuesday','12:00'),
+                 3:('thursday','19:00'),5:('saturday','09:00')}
+          if now.weekday() not in slots:
+              print('No scheduled publication today')
+              raise SystemExit(0)
+          slot,clock=slots[now.weekday()]
+          when=dt.datetime.combine(now.date(),dt.time.fromisoformat(clock),tzinfo=now.tzinfo)
+          if now<when+dt.timedelta(minutes=20):
+              print('Publication window not finished yet')
+              raise SystemExit(0)
+          day=now.date().isoformat()
+          repo=os.environ['GITHUB_REPOSITORY']
+          prefix=f'tags/youtube-scheduled-date/{day}/{slot}'
+          result=subprocess.run(['gh','api',f'repos/{repo}/git/matching-refs/{prefix}'],
+                                 capture_output=True,text=True)
+          if result.returncode!=0:
+              raise SystemExit('Failed to check publication records. Audit must not claim success.')
+          refs=json.loads(result.stdout)
+          if any('/uploaded/' in entry.get('ref','') for entry in refs):
+              ids=[entry['ref'].split('/uploaded/')[-1] for entry in refs if '/uploaded/' in entry.get('ref','')]
+              print('Confirmed upload record for',day,slot,'video:',','.join(ids))
+              raise SystemExit(0)
+          title=f'[ALERTA POSTAGEM] {day} {slot} - agendamento nao confirmado'
+          existing=subprocess.run(['gh','issue','list','--repo',repo,'--state','all',
+                 '--search',f'"{title}" in:title','--json','title','--limit','30'],
+                 capture_output=True,text=True)
+          if existing.returncode!=0:
+              raise SystemExit('Unable to check existing alerts; avoid duplicate issue')
+          if any(v.get('title')==title for v in json.loads(existing.stdout)):
+              raise SystemExit('Publication gap already reported')
+          reason='Nenhuma reserva encontrada' if not refs else 'Reserva existente sem comprovante de upload confirmado'
+          body=(f'**Falha no monitoramento de publicacao automatica**\\n\\n'
+                f'Data: {day} | Slot: {slot} | Hora prevista: {clock} Brasilia\\n'
+                f'Situacao: {reason}\\n\\n'
+                'A integracao nao confirmou o envio e agendamento. Confira o YouTube Studio e '
+                'os logs do Actions antes de qualquer reenvio, para evitar duplicatas.\\n'
+                'Esta ocorrencia nao significa que o YouTube nao publicou; exige verificacao.')
+          out=subprocess.run(['gh','issue','create','--repo',repo,'--title',title,'--body',body],
+                             capture_output=True,text=True)
+          if out.returncode!=0:
+              raise SystemExit('Failed to create missing-publication alert')
+          print('ALERT OPENED:',out.stdout.strip())
+          raise SystemExit('Publication not confirmed; see alert issue')
+          PY
