@@ -1,4 +1,4 @@
-name: Criar videos biblicos diariamente - rascunhos
+name: Produzir e agendar automaticamente videos biblicos
 on:
   schedule:
     # 07h00 Brasilia (10h UTC): a daily creative draft, including non-publication days.
@@ -11,7 +11,7 @@ on:
         type: string
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: biblical-daily-production
@@ -20,7 +20,7 @@ concurrency:
 jobs:
   create:
     runs-on: ubuntu-latest
-    timeout-minutes: 48
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: Identify the local Brazilian publication day
@@ -83,6 +83,26 @@ jobs:
             output/biblical-current/soundtrack.json
           if-no-files-found: error
           retention-days: 7
+      - name: Preparar video para agendamento automatico
+        if: github.event_name == 'schedule' && (steps.day.outputs.slot == 'monday' || steps.day.outputs.slot == 'tuesday' || steps.day.outputs.slot == 'thursday' || steps.day.outputs.slot == 'saturday')
+        run: |
+          mkdir -p upload-input
+          cp output/biblical-current/mente-inabalavel.mp4 upload-input/
+          cp output/biblical-current/metadata.json upload-input/
+          cp output/biblical-current/credits.json upload-input/
+          cp output/biblical-current/soundtrack.json upload-input/
+          python scripts/auto_publish_verified.py
+      - name: Instalar cliente para envio ao YouTube
+        if: github.event_name == 'schedule' && (steps.day.outputs.slot == 'monday' || steps.day.outputs.slot == 'tuesday' || steps.day.outputs.slot == 'thursday' || steps.day.outputs.slot == 'saturday')
+        run: pip install requests==2.32.5
+      - name: Enviar ao YouTube como privado e confirmar estreia programada
+        if: github.event_name == 'schedule' && (steps.day.outputs.slot == 'monday' || steps.day.outputs.slot == 'tuesday' || steps.day.outputs.slot == 'thursday' || steps.day.outputs.slot == 'saturday')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python -m app.youtube_upload upload-input
       - name: Show approval and publishing instructions
         env:
           TARGET_SLOT: ${{ steps.day.outputs.slot }}
@@ -91,7 +111,8 @@ jobs:
           {
             echo '## Video gerado para revisao'
             echo "Data: $TARGET_DATE | Dia: $TARGET_SLOT"
-            echo 'O vídeo foi renderizado automaticamente, mas NÃO foi enviado ao YouTube.'
+            echo 'A rotina agenda automaticamente somente nos dias de postagem e se todas as validacoes forem aprovadas.'
+            echo 'Execucoes manuais e dias sem publicacao geram apenas rascunhos.'
             echo 'Confira a fidelidade ao texto bíblico, narração, sincronização e direitos das cenas.'
-            echo 'Depois de aprovar o MP4 exato, é preciso liberá-lo na fila de publicação com SHA-256.'
+            echo 'Confira o resultado da etapa Enviar ao YouTube para verificar se a estreia foi confirmada.'
           } >> "$GITHUB_STEP_SUMMARY"
