@@ -1,0 +1,108 @@
+name: Publicar Short compensatorio de 04-12 as 10h
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-short-recovery-2026-12-04.yml'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: upload-youtube-approved-biblical
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recuperar video de ontem ja selecionado pelo proprietario
+        uses: actions/download-artifact@v4
+        with:
+          run-id: 47149901610
+          name: pexels-proverbios-2026-12-03-revisao
+          path: upload-input
+          github-token: ${{ github.token }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validar arquivo, origem, direitos e horario compensatorio
+        env:
+          TARGET_TIME: '2026-12-04 10:00'
+          EXPECTED_SHA: 'ea3dd8e2d6afe557cda7856323c2411890ab99f03ae8d390fa949f8bbee05643'
+        run: |
+          python - <<'PY'
+          import datetime as dt
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+
+          root=Path('upload-input')
+          meta=json.loads((root/'metadata.json').read_text(encoding='utf-8'))
+          credits=json.loads((root/'credits.json').read_text(encoding='utf-8'))
+          soundtrack=json.loads((root/'soundtrack.json').read_text(encoding='utf-8'))
+          photo_manifest=json.loads(Path('assets/footage/approved_pexels.json').read_text(encoding='utf-8'))
+          if meta.get('channel_id')!='UCxOFjW_MRwbakr9364KreTQ':
+              raise SystemExit('Wrong channel')
+          if (meta.get('title')!='Confia no Senhor | Provérbios 3:5–6 #Shorts'
+              or meta.get('script_id')!='proverbios-3-5-6'
+              or meta.get('service_date')!='2026-12-03'
+              or meta.get('translation')!='João Ferreira de Almeida 1911'
+              or meta.get('visual_provider')!='Pexels'):
+              raise SystemExit('Video differs from selected and previously reviewed Short')
+          if meta.get('video_sha256')!=os.environ['EXPECTED_SHA']:
+              raise SystemExit('Unexpected metadata SHA')
+          video=root/'mente-inabalavel.mp4'
+          with video.open('rb') as fd:
+              actual=hashlib.file_digest(fd,'sha256').hexdigest()
+          if actual!=os.environ['EXPECTED_SHA']:
+              raise SystemExit('MP4 SHA does not match previously reviewed video')
+          vetted={p['id']:p for p in photo_manifest['photos'] if p.get('rights_reviewed') is True}
+          if len(credits)<3 or len({c.get('pexels_id') for c in credits})<3:
+              raise SystemExit('Unreviewed visual sources')
+          for c in credits:
+              p=vetted.get(c.get('pexels_id'))
+              if not p or not c.get('rights_reviewed'):
+                  raise SystemExit('Visual source is not authorized')
+              if (c.get('source')!=p['source'] or c.get('author')!=p['author']
+                 or c.get('license')!=photo_manifest['license']
+                 or c.get('license_url')!=photo_manifest['license_url']):
+                  raise SystemExit('Visual licensing metadata mismatch')
+          if soundtrack.get('kind')!='original_devotional_instrumental':
+              raise SystemExit('Music license requires manual review')
+          if json.loads(Path('assets/music/approved_hymns.json').read_text(encoding='utf-8')).get('approved_tracks'):
+              raise SystemExit('Music library changed; re-review required')
+          time=dt.datetime.strptime(os.environ['TARGET_TIME'],'%Y-%m-%d %H:%M').replace(tzinfo=ZoneInfo('America/Sao_Paulo'))
+          now=dt.datetime.now(ZoneInfo('America/Sao_Paulo'))
+          if time <= now+dt.timedelta(minutes=15):
+              raise SystemExit('10:00 schedule too close: stop, do not publish accidentally')
+          meta['approved']=True
+          meta['rights_cleared']=True
+          meta['approval_status']='Approval by channel owner for compensatory publication on 2026-12-04 at 10:00 BRT of exact Pexels MP4'
+          (root/'metadata.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2),encoding='utf-8')
+          with Path(os.environ['GITHUB_ENV']).open('a',encoding='utf-8') as fh:
+              fh.write('PUBLISH_AT_BRASILIA='+os.environ['TARGET_TIME']+'\n')
+          print('Authorized reviewed Short',actual,'at',time.isoformat())
+          PY
+      - name: Instalar cliente YouTube
+        run: pip install requests==2.32.5
+      - name: Enviar privado e confirmar agendamento no YouTube
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python -m app.youtube_upload upload-input
+      - name: Resumo da recuperacao
+        if: always()
+        run: |
+          echo '## Recuperacao Shorts 04/12/2026 10:00 BRT' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Somente a etapa de envio com log de confirmacao prova que o YouTube agendou a publicacao.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Em caso de erro, verificar no YouTube Studio antes de tentar novamente para evitar duplicacoes.' >> "$GITHUB_STEP_SUMMARY"
