@@ -3,6 +3,8 @@ on:
   schedule:
     # 06h00 Brasilia (09h UTC): lead time for scheduled Shorts at 09h.
     - cron: '0 9 * * *'
+    # Backup 07h15 Brasilia on publication days only; skips already-uploaded dates.
+    - cron: '15 10 * * 1,2,4,6'
   workflow_dispatch:
     inputs:
       date:
@@ -37,16 +39,46 @@ jobs:
               print('date='+date.isoformat(),file=f)
           print('Producing Bible video for',date.isoformat(),date.strftime('%A'))
           PY
+      - name: Conferir se agendamento de hoje ja foi reservado
+        id: preflight
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IS_BACKUP: ${{ github.event.schedule == '15 10 * * 1,2,4,6' }}
+          TARGET_SLOT: ${{ steps.day.outputs.slot }}
+          TARGET_DATE: ${{ steps.day.outputs.date }}
+        run: |
+          python3 - <<'PY'
+          import os,subprocess
+          out=os.environ["GITHUB_OUTPUT"]
+          skip=False
+          if os.environ.get("IS_BACKUP")=="true":
+              slot=os.environ["TARGET_SLOT"]
+              date=os.environ["TARGET_DATE"]
+              ref=f"tags/youtube-scheduled-date/{date}/{slot}"
+              result=subprocess.run(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/git/matching-refs/{ref}"],
+                                    capture_output=True,text=True)
+              if result.returncode!=0:
+                  raise SystemExit("Cannot check reservation safely; backup skipped")
+              import json
+              skip=bool(json.loads(result.stdout))
+          with open(out,"a") as fp:
+              print(f"run_needed={str(not skip).lower()}",file=fp)
+          if skip:print("Date already reserved: do not duplicate scheduled publication")
+          else:print("No date reservation: generation eligible")
+          PY
       - uses: actions/setup-python@v5
+        if: steps.preflight.outputs.run_needed == 'true'
         with:
           python-version: '3.11'
       - name: Install free CPU narration and video tools
+        if: steps.preflight.outputs.run_needed == 'true'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y ffmpeg fonts-dejavu-core espeak-ng libsndfile1
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install 'kokoro==0.9.4' 'misaki[pt]' soundfile pillow numpy
       - name: Download already-approved Mente Inabalavel logo outro
+        if: steps.preflight.outputs.run_needed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -57,10 +89,12 @@ jobs:
             --dir branding
           mv branding/Mente_Inabalavel_Salmos_121_1-2_Almeida_1911_v49.mp4 branding/approved.mp4
       - name: Load only licensed instrumental hymns (if available)
+        if: steps.preflight.outputs.run_needed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/fetch_approved_hymns.py
       - name: Generate and validate fresh Bible video
+        if: steps.preflight.outputs.run_needed == 'true'
         env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           TARGET_SLOT: ${{ steps.day.outputs.slot }}
@@ -71,6 +105,7 @@ jobs:
             --slot "$TARGET_SLOT" --date "$TARGET_DATE" \
             --approved-outro branding/approved.mp4
       - name: Archive generated video for audit and review
+        if: steps.preflight.outputs.run_needed == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: 'biblico-${{ steps.day.outputs.date }}-revisao'
@@ -84,7 +119,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
       - name: Preparar video para agendamento automatico
-        if: github.event_name == 'schedule' && (steps.day.outputs.slot == 'monday' || steps.day.outputs.slot == 'tuesday' || steps.day.outputs.slot == 'thursday' || steps.day.outputs.slot == 'saturday')
+        if: steps.preflight.outputs.run_needed == 'true' && github.event_name == 'schedule' && (steps.day.outputs.slot == 'monday' || steps.day.outputs.slot == 'tuesday' || steps.day.outputs.slot == 'thursday' || steps.day.outputs.slot == 'saturday')
         run: |
           mkdir -p upload-input
           cp output/biblical-current/mente-inabalavel.mp4 upload-input/
@@ -93,17 +128,19 @@ jobs:
           cp output/biblical-current/soundtrack.json upload-input/
           python scripts/auto_publish_verified.py
       - name: Instalar cliente para envio ao YouTube
-        if: github.event_name == 'schedule' && (steps.day.outputs.slot == 'monday' || steps.day.outputs.slot == 'tuesday' || steps.day.outputs.slot == 'thursday' || steps.day.outputs.slot == 'saturday')
+        if: steps.preflight.outputs.run_needed == 'true' && github.event_name == 'schedule' && (steps.day.outputs.slot == 'monday' || steps.day.outputs.slot == 'tuesday' || steps.day.outputs.slot == 'thursday' || steps.day.outputs.slot == 'saturday')
         run: pip install requests==2.32.5
       - name: Enviar ao YouTube como privado e confirmar estreia programada
-        if: github.event_name == 'schedule' && (steps.day.outputs.slot == 'monday' || steps.day.outputs.slot == 'tuesday' || steps.day.outputs.slot == 'thursday' || steps.day.outputs.slot == 'saturday')
+        if: steps.preflight.outputs.run_needed == 'true' && github.event_name == 'schedule' && (steps.day.outputs.slot == 'monday' || steps.day.outputs.slot == 'tuesday' || steps.day.outputs.slot == 'thursday' || steps.day.outputs.slot == 'saturday')
         env:
           GH_TOKEN: ${{ github.token }}
+          AUTO_SCHEDULED_UPLOAD: 'true'
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: python -m app.youtube_upload upload-input
       - name: Show approval and publishing instructions
+        if: steps.preflight.outputs.run_needed == 'true'
         env:
           TARGET_SLOT: ${{ steps.day.outputs.slot }}
           TARGET_DATE: ${{ steps.day.outputs.date }}
