@@ -1,0 +1,37 @@
+name: Prévia motivacional Acorda Antes Que Seja Tarde
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/preview-motivational.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install narration and cinematic video tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg espeak-ng libsndfile1 fonts-dejavu-core
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install 'kokoro==0.9.4' 'misaki[pt]' soundfile pillow numpy
+      - name: Produce independent motivational base (never publish)
+        run: |
+          python -m py_compile scripts/generate_motivational_preview.py scripts/voice_impacto7.py
+          python scripts/generate_motivational_preview.py
+      - name: Upload MP4 and review metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-base-motivacional-acorda
+          path: |
+            output/motivational-preview/mente-inabalavel-acorda-antes-que-seja-tarde.mp4
+            output/motivational-preview/previa.jpg
+            output/motivational-preview/metadata.json
+          retention-days: 7
+          if-no-files-found: error
