@@ -1,14 +1,17 @@
-# Mente Inabalável — produção bíblica automática
+# Mente Inabalável — produção e agendamento automáticos
 
-**Sistema atual (dezembro de 2026):** geração diária de vídeos bíblicos com passagens de João Ferreira de Almeida 1911, fotografias cinematográficas Pexels em Full HD vertical com movimento suave, voz Impacto Studio, legendas sincronizadas, trilha original e encerramento dourado. Os vídeos gerados seguem para revisão, antes de serem enviados ou agendados no canal.
+**Operação atual:** geração diária de vídeos bíblicos com textos previamente selecionados da edição João Ferreira de Almeida 1911, fundos cinematográficos Pexels em Full HD vertical, narração IA em português, legendas e trilha instrumental devocional original. O canal autorizado é validado pelo OAuth do YouTube antes do envio.
 
-- [Biblioteca visual Pexels](assets/footage/approved_pexels.json) — fotos selecionadas, URLs oficiais e créditos; novas fotos exigem revisão\n- [Gerar vídeos diariamente](.github/workflows/produce-biblical-daily.yml) — execução diária às 7h de Brasília, com rascunhos e pacote de revisão
-- [Aprovar e agendar um vídeo gerado](.github/workflows/approve-generated-biblical.yml) — valida hash SHA-256 e confirma direitos antes do upload
-- [Diretriz editorial bíblica](docs/diretriz-editorial-biblica.md)
-- [Manual completo da produção diária](docs/producao-automatica-diaria.md)
-- [Calendário de postagens](docs/como-programar-postagens.md)
+**Calendário de publicação (Brasília):** segunda-feira 19h (história bíblica longa), terça-feira 12h (Short), quinta-feira 19h (Short) e sábado 9h (Short). Os demais dias geram rascunhos para arquivo e avaliação, sem upload.
 
-**Dias de publicação combinados:** segunda-feira 19h (história bíblica longa); terça-feira 12h, quinta-feira 19h e sábado 9h (Shorts), horário de Brasília. A geração de rascunhos ocorre todos os dias, inclusive nos dias sem postagem. Publicação não é feita sem aprovação do vídeo exato. A validação de um upload de Salmos 121:1–2 em 30/11 não implica aprovação de outros vídeos.
+- [Produção e upload automático](.github/workflows/produce-biblical-daily.yml): produção diária às **6h de Brasília**; nos quatro dias de publicação, valida e agenda como vídeo privado no YouTube
+- **Tentativa de reserva:** às **7h15 de Brasília**, apenas segunda/terça/quinta/sábado, caso ainda não exista uma reserva de publicação do dia. A segunda execução não deve criar duplicatas
+- [Validação automática](scripts/auto_publish_verified.py): verifica data, canal, passagem bíblica, fontes Pexels previamente revisadas, música original, resolução Full HD, SHA-256 e horário
+- [Controle de duplicação](app/youtube_upload.py): reserva no GitHub tanto a identificação do MP4 quanto a **data/slot** de publicação antes do upload; nenhuma tentativa repetida pode ultrapassar a reserva sem reconciliação
+- [Biblioteca de paisagens Pexels](assets/footage/approved_pexels.json): catálogo fechado de fotografias com procedência e licença identificadas
+- [Aprovação manual excepcional](.github/workflows/approve-generated-biblical.yml): disponível para vídeos fora da programação automática
+
+**Comprovação:** uma execução do GitHub marcada como sucesso na geração NÃO basta para confirmar uma postagem. A etapa de upload precisa exibir **Confirmed scheduled upload** e a URL do vídeo. Os agendamentos do GitHub podem sofrer atrasos, e erros de API, revisão de direitos ou credenciais interrompem a publicação por segurança. A aprovação permanente do proprietário vale apenas para o catálogo fechado de materiais já curados, não para músicas ou cenas novas.
 
 ---
 
