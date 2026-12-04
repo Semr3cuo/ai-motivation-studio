@@ -1,8 +1,8 @@
 name: Produzir e agendar automaticamente videos biblicos
 on:
   schedule:
-    # 07h00 Brasilia (10h UTC): a daily creative draft, including non-publication days.
-    - cron: '0 10 * * *'
+    # 06h00 Brasilia (09h UTC): lead time for scheduled Shorts at 09h.
+    - cron: '0 9 * * *'
   workflow_dispatch:
     inputs:
       date:
@@ -70,7 +70,7 @@ jobs:
           python scripts/generate_biblical_daily.py \
             --slot "$TARGET_SLOT" --date "$TARGET_DATE" \
             --approved-outro branding/approved.mp4
-      - name: Archive draft to review (never auto-publish)
+      - name: Archive generated video for audit and review
         uses: actions/upload-artifact@v4
         with:
           name: 'biblico-${{ steps.day.outputs.date }}-revisao'
