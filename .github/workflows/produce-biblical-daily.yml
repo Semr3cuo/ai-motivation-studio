@@ -119,7 +119,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
       - name: Preparar video para agendamento automatico
-        if: steps.preflight.outputs.run_needed == 'true' && github.event_name == 'schedule' && (steps.day.outputs.slot == 'monday' || steps.day.outputs.slot == 'tuesday' || steps.day.outputs.slot == 'thursday' || steps.day.outputs.slot == 'saturday')
+        if: steps.preflight.outputs.run_needed == 'true' && false && (steps.day.outputs.slot == 'monday' || steps.day.outputs.slot == 'tuesday' || steps.day.outputs.slot == 'thursday' || steps.day.outputs.slot == 'saturday')
         run: |
           mkdir -p upload-input
           cp output/biblical-current/mente-inabalavel.mp4 upload-input/
@@ -128,10 +128,10 @@ jobs:
           cp output/biblical-current/soundtrack.json upload-input/
           python scripts/auto_publish_verified.py
       - name: Instalar cliente para envio ao YouTube
-        if: steps.preflight.outputs.run_needed == 'true' && github.event_name == 'schedule' && (steps.day.outputs.slot == 'monday' || steps.day.outputs.slot == 'tuesday' || steps.day.outputs.slot == 'thursday' || steps.day.outputs.slot == 'saturday')
+        if: steps.preflight.outputs.run_needed == 'true' && false && (steps.day.outputs.slot == 'monday' || steps.day.outputs.slot == 'tuesday' || steps.day.outputs.slot == 'thursday' || steps.day.outputs.slot == 'saturday')
         run: pip install requests==2.32.5
       - name: Enviar ao YouTube como privado e confirmar estreia programada
-        if: steps.preflight.outputs.run_needed == 'true' && github.event_name == 'schedule' && (steps.day.outputs.slot == 'monday' || steps.day.outputs.slot == 'tuesday' || steps.day.outputs.slot == 'thursday' || steps.day.outputs.slot == 'saturday')
+        if: steps.preflight.outputs.run_needed == 'true' && false && (steps.day.outputs.slot == 'monday' || steps.day.outputs.slot == 'tuesday' || steps.day.outputs.slot == 'thursday' || steps.day.outputs.slot == 'saturday')
         env:
           GH_TOKEN: ${{ github.token }}
           AUTO_SCHEDULED_UPLOAD: 'true'
@@ -148,8 +148,8 @@ jobs:
           {
             echo '## Video gerado para revisao'
             echo "Data: $TARGET_DATE | Dia: $TARGET_SLOT"
-            echo 'A rotina agenda automaticamente somente nos dias de postagem e se todas as validacoes forem aprovadas.'
+            echo 'Envio automatico suspenso: revisao cinematografica humana obrigatoria.'
             echo 'Execucoes manuais e dias sem publicacao geram apenas rascunhos.'
             echo 'Confira a fidelidade ao texto bíblico, narração, sincronização e direitos das cenas.'
-            echo 'Confira o resultado da etapa Enviar ao YouTube para verificar se a estreia foi confirmada.'
+            echo 'Nenhum envio automatico nesta rotina durante a transicao visual.'
           } >> "$GITHUB_STEP_SUMMARY"
