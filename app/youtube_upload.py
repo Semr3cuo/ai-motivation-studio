@@ -84,6 +84,9 @@ def main(directory):
         raise RuntimeError("Description exceeds YouTube limit.")
 
     scheduled = scheduling_datetime()
+    immediate = os.getenv("APPROVED_IMMEDIATE_UPLOAD") == "true"
+    if immediate and (scheduled is not None or metadata.get("release_tag") != "davi-golias-cinematografica-final-v1" or metadata.get("video_sha256") != "3156f35b5c13370d635d427f0bac824157e6965d1a41effc9cae167236d345d6"):
+        raise RuntimeError("Immediate upload is restricted to the exact approved Davi e Golias release.")
     with video.open("rb") as f:
         digest = hashlib.file_digest(f, "sha256").hexdigest()
     if digest != metadata.get("video_sha256"):
@@ -137,6 +140,20 @@ def main(directory):
     if [c.get("id") for c in channels] != [CHANNEL]:
         raise RuntimeError("OAuth credentials belong to another YouTube channel.")
 
+    if immediate:
+        old = call("GET", f"{YOUTUBE}/videos", headers=auth,
+                   params={"part": "snippet,status", "id": "RRwpo5DiuJ0"}).json().get("items")
+        if not isinstance(old, list) or len(old) > 1:
+            raise RuntimeError("Could not reconcile previous video; no upload attempted.")
+        if old:
+            previous = old[0]
+            state = previous.get("status", {})
+            if previous.get("id") != "RRwpo5DiuJ0" or previous.get("snippet", {}).get("channelId") != CHANNEL or state.get("privacyStatus") != "private" or state.get("publishAt"):
+                raise RuntimeError("Previous video may be public or scheduled; reconcile in Studio before uploading.")
+            print("Previous video verified private and not scheduled.")
+        else:
+            print("Previous video not returned by authenticated channel API; owner reports not published.")
+
     def record(name):
         call("POST", f"{gh_url}/refs", headers=gh_headers, expected=(201,),
              json={"ref": f"refs/{tagbase}/{name}", "sha": os.environ["GITHUB_SHA"]})
@@ -150,7 +167,9 @@ def main(directory):
     # If a process dies mid-upload, a later run will stop rather than duplicate.
     record_date("pending")
     record("pending")
-    status = {"privacyStatus": "private", "selfDeclaredMadeForKids": False}
+    status = {"privacyStatus": "public" if immediate else "private", "selfDeclaredMadeForKids": False}
+    if immediate:
+        status["containsSyntheticMedia"] = True
     if scheduled is not None:
         status["publishAt"] = scheduled.isoformat(timespec="seconds").replace("+00:00", "Z")
     start = call(
@@ -183,6 +202,11 @@ def main(directory):
     if len(verified) != 1 or verified[0].get("snippet", {}).get("channelId") != CHANNEL:
         raise RuntimeError("Uploaded video channel could not be verified.")
     yt_status = verified[0].get("status", {})
+    if immediate:
+        if yt_status.get("privacyStatus") != "public":
+            raise RuntimeError(f"Upload recorded but public visibility not confirmed: https://youtu.be/{video_id}; inspect Studio, do not retry.")
+        print(f"Confirmed PUBLIC upload: https://youtu.be/{video_id}; processing/playability may still be pending.")
+        return
     if yt_status.get("privacyStatus") != "private":
         raise RuntimeError("Video privacy status is not private.")
     if scheduled is not None:
