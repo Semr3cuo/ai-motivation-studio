@@ -1,7 +1,7 @@
 {
   "enabled": false,
   "approved": true,
-  "rights_cleared": false,
+  "rights_cleared": true,
   "approval_basis": "Responsável aprovou nesta conversa a versão final com abertura e encerramento e autorizou publicação em 08/12/2026.",
   "format": "bible_story_long",
   "channel_id": "UCxOFjW_MRwbakr9364KreTQ",
@@ -17,19 +17,21 @@
     {
       "title": "Cenas cinematográficas geradas por IA e identidade visual",
       "author": "Produção Mente Inabalável com ChatGPT",
-      "license": "Pendente de revisão final dos direitos",
+      "license": "Utilização comercial confirmada pelo responsável",
       "license_url": "https://openai.com/policies/terms-of-use/",
       "source": "Geração de imagens e montagem nesta conversa",
-      "rights_reviewed": false
+      "rights_reviewed": true,
+      "review_notes": "Confirmação expressa do responsável; não constitui auditoria independente de direitos."
     }
   ],
   "release_asset_verification": "GitHub Releases API confirmou asset uploaded, nome Davi_e_Golias_Final_Mente_Inabalavel.mp4, tamanho 65144012 bytes e digest sha256 igual ao hash aprovado: 3156f35b5c13370d635d427f0bac824157e6965d1a41effc9cae167236d345d6. Fila mantida desativada enquanto pendem direitos e reconciliação do vídeo anterior.",
-  "duplicate_guard_note": "Conferir no YouTube Studio o vídeo anterior RRwpo5DiuJ0 e cancelar ou manter privado antes de habilitar esta fila.",
+  "duplicate_guard_note": "Responsável informou que não foi colocado versão antiga; situação de privacidade do vídeo RRwpo5DiuJ0 ainda não confirmada. Manter fila desativada até reconciliação.",
   "publication_note": "A autorização de publicação imediata foi concedida; este workflow agenda por slot e não publica imediatamente. Não habilitar até confirmar asset, direitos e ausência de duplicidade.",
   "previous_queue": {
     "topic": "Salmos 121:1–2 — O Meu Socorro",
     "release_tag": "biblico-salmos-121-1911-v49",
     "video_sha256": "6f5b2cc48b2658ddc6dcd67ac0f350e6fbdad440296d3e353dd55c66702cccbc",
     "archived_after_successful_upload": "Original approved short was uploaded and scheduled on 2026-11-30. Future Monday queue reserved for newly approved long biblical stories."
-  }
+  },
+  "rights_confirmation": "Responsável confirmou expressamente os direitos de utilização comercial das imagens, narração e trilha sonora em 08/12/2026."
 }
