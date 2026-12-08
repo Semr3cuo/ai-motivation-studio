@@ -52,3 +52,5 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: python -m app.youtube_upload upload-input
+
+# Retry with sanitized API diagnostics after verified empty upload reservation.
