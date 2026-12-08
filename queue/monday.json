@@ -23,7 +23,7 @@
       "rights_reviewed": false
     }
   ],
-  "release_asset_verification": "MP4 local identificado por SHA-256; asset remoto ainda não confirmado.",
+  "release_asset_verification": "GitHub Releases API confirmou asset uploaded, nome Davi_e_Golias_Final_Mente_Inabalavel.mp4, tamanho 65144012 bytes e digest sha256 igual ao hash aprovado: 3156f35b5c13370d635d427f0bac824157e6965d1a41effc9cae167236d345d6. Fila mantida desativada enquanto pendem direitos e reconciliação do vídeo anterior.",
   "duplicate_guard_note": "Conferir no YouTube Studio o vídeo anterior RRwpo5DiuJ0 e cancelar ou manter privado antes de habilitar esta fila.",
   "publication_note": "A autorização de publicação imediata foi concedida; este workflow agenda por slot e não publica imediatamente. Não habilitar até confirmar asset, direitos e ausência de duplicidade.",
   "previous_queue": {
