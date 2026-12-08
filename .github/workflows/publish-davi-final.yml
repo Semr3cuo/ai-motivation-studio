@@ -1,0 +1,54 @@
+name: Publicar Davi e Golias final aprovado
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-davi-final.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: upload-youtube-approved-biblical
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Baixar e verificar arquivo aprovado
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p upload-input
+          gh release download davi-golias-cinematografica-final-v1 --repo "$GITHUB_REPOSITORY" --pattern Davi_e_Golias_Final_Mente_Inabalavel.mp4 --dir upload-input
+          mv upload-input/Davi_e_Golias_Final_Mente_Inabalavel.mp4 upload-input/mente-inabalavel.mp4
+          echo '3156f35b5c13370d635d427f0bac824157e6965d1a41effc9cae167236d345d6  upload-input/mente-inabalavel.mp4' | sha256sum -c -
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('queue/monday.json').read_text())
+          assert d['approved'] is True and d['rights_cleared'] is True
+          assert d['release_tag']=='davi-golias-cinematografica-final-v1'
+          assert d['video_sha256']=='3156f35b5c13370d635d427f0bac824157e6965d1a41effc9cae167236d345d6'
+          assert d['asset_name']=='Davi_e_Golias_Final_Mente_Inabalavel.mp4'
+          assert d['enabled'] is False
+          Path('upload-input/credits.json').write_text(json.dumps(d.pop('credits'),ensure_ascii=False))
+          Path('upload-input/metadata.json').write_text(json.dumps(d,ensure_ascii=False))
+          PY
+      - run: pip install requests==2.32.5
+      - name: Verificar anterior e publicar exclusivamente o MP4 aprovado
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APPROVED_IMMEDIATE_UPLOAD: 'true'
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python -m app.youtube_upload upload-input
