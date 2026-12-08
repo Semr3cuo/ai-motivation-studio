@@ -25,7 +25,28 @@ def call(method, url, *, expected=(200,), **kwargs):
     except requests.RequestException:
         raise RuntimeError("API request failed; inspect YouTube Studio before retrying.") from None
     if response.status_code not in expected:
-        raise RuntimeError(f"External API rejected {method}: HTTP {response.status_code}.")
+        # Report only allowlisted error identifiers, never tokens, bodies or URLs.
+        service = ("Google OAuth" if url == "https://oauth2.googleapis.com/token"
+                   else "GitHub" if url.startswith("https://api.github.com/")
+                   else "YouTube")
+        known = {"invalid_grant", "invalid_client", "unauthorized_client",
+                 "invalid_request", "invalid_scope", "unsupported_grant_type",
+                 "access_denied", "insufficientPermissions", "quotaExceeded",
+                 "uploadLimitExceeded", "forbidden", "invalidValue",
+                 "invalidVideoMetadata", "badRequest"}
+        reason = "unclassified"
+        try:
+            error = response.json().get("error")
+            if isinstance(error, str) and error in known:
+                reason = error
+            elif isinstance(error, dict):
+                for entry in error.get("errors", []):
+                    if isinstance(entry, dict) and entry.get("reason") in known:
+                        reason = entry["reason"]
+                        break
+        except (ValueError, TypeError, AttributeError):
+            pass
+        raise RuntimeError(f"{service} rejected {method}: HTTP {response.status_code}; reason={reason}.")
     return response
 
 
