@@ -40,6 +40,8 @@ jobs:
           assert d['video_sha256']=='3156f35b5c13370d635d427f0bac824157e6965d1a41effc9cae167236d345d6'
           assert d['asset_name']=='Davi_e_Golias_Final_Mente_Inabalavel.mp4'
           assert d['enabled'] is False
+          if d.get('manual_publication_report'):
+              raise SystemExit('Manual publication reported; automatic re-upload blocked.')
           Path('upload-input/credits.json').write_text(json.dumps(d.pop('credits'),ensure_ascii=False))
           Path('upload-input/metadata.json').write_text(json.dumps(d,ensure_ascii=False))
           PY
