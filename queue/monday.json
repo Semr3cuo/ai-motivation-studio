@@ -26,12 +26,19 @@
   ],
   "release_asset_verification": "GitHub Releases API confirmou asset uploaded, nome Davi_e_Golias_Final_Mente_Inabalavel.mp4, tamanho 65144012 bytes e digest sha256 igual ao hash aprovado: 3156f35b5c13370d635d427f0bac824157e6965d1a41effc9cae167236d345d6. Fila mantida desativada enquanto pendem direitos e reconciliação do vídeo anterior.",
   "duplicate_guard_note": "Responsável informou que não foi colocado versão antiga; situação de privacidade do vídeo RRwpo5DiuJ0 ainda não confirmada. Manter fila desativada até reconciliação.",
-  "publication_note": "A autorização de publicação imediata foi concedida; este workflow agenda por slot e não publica imediatamente. Não habilitar até confirmar asset, direitos e ausência de duplicidade.",
+  "publication_note": "Responsável informou publicação manual da versão final em 08/12/2026. Não reenviar automaticamente. ID público ainda não informado.",
   "previous_queue": {
     "topic": "Salmos 121:1–2 — O Meu Socorro",
     "release_tag": "biblico-salmos-121-1911-v49",
     "video_sha256": "6f5b2cc48b2658ddc6dcd67ac0f350e6fbdad440296d3e353dd55c66702cccbc",
     "archived_after_successful_upload": "Original approved short was uploaded and scheduled on 2026-11-30. Future Monday queue reserved for newly approved long biblical stories."
   },
-  "rights_confirmation": "Responsável confirmou expressamente os direitos de utilização comercial das imagens, narração e trilha sonora em 08/12/2026."
+  "rights_confirmation": "Responsável confirmou expressamente os direitos de utilização comercial das imagens, narração e trilha sonora em 08/12/2026.",
+  "manual_publication_report": {
+    "reported_by": "Responsável pelo canal",
+    "date": "2026-12-08",
+    "status": "published_reported_by_owner",
+    "youtube_video_id": null,
+    "independently_verified": false
+  }
 }
