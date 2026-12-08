@@ -54,3 +54,5 @@ jobs:
         run: python -m app.youtube_upload upload-input
 
 # Retry with sanitized API diagnostics after verified empty upload reservation.
+
+# Retry after owner confirmed replacement OAuth credentials in production mode.
