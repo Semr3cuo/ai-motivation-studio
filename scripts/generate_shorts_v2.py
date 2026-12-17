@@ -45,7 +45,7 @@ def phrase_groups(text):
         result.append(current)
     return result
 
-def gen_images(scenes, folder, kind):
+def gen_images(scenes, folder, kind, alternates):
     import torch
     from diffusers import StableDiffusionPipeline, LCMScheduler
     from PIL import Image, ImageStat
@@ -58,25 +58,41 @@ def gen_images(scenes, folder, kind):
     pipe.fuse_lora()
     pipe.to("cpu")
     images = []
-    identity = ("elderly Middle Eastern Jewish man Daniel, gray beard, olive skin, "
-        "beige linen robe, brown shawl, Persian-era Babylon, 6th century BCE"
-        if kind=="biblico" else "same fictional Brazilian man, 30 years old, short dark brown hair, "
-        "light brown skin, subtle stubble, gray t-shirt, dark trousers")
+    if pipe.safety_checker is None:
+        raise RuntimeError("Image safety checker unavailable")
+    identity = ("elderly gray-bearded Daniel, ancient Persian-era Babylon"
+        if kind=="biblico" else "adult Brazilian man, short dark hair, light brown skin")
     for i, (narration, scene) in enumerate(scenes):
-        prompt = f"{identity}. {scene}. Photorealistic cinematic film still, vertical portrait framing, grounded believable environment, natural anatomy, high detail, dramatic directional lighting, single coherent scene, subject centered, no text, no logo."
-        seed = (62016 if kind=="biblico" else 83016) + i*1009
-        result = pipe(prompt, width=SOURCE_W, height=SOURCE_H, num_inference_steps=6,
-            guidance_scale=1.0, generator=torch.Generator(device="cpu").manual_seed(seed))
-        if result.nsfw_content_detected and any(result.nsfw_content_detected):
-            raise RuntimeError("Image safety filter activated; no fallback image permitted")
-        image = result.images[0].convert("RGB")
-        if image.size != (SOURCE_W,SOURCE_H) or max(ImageStat.Stat(image).stddev) < 8:
-            raise RuntimeError("Image invalid or near uniform")
+        # Each alternative is a separately composed, family-friendly depiction
+        # of the same narrative beat. Never use a rejected image.
+        prompt_candidates=[scene, alternates[i]]
+        seed_base = (62016 if kind=="biblico" else 83016) + i*1009
+        image = None
+        for attempt, composition in enumerate(prompt_candidates):
+            seed=seed_base+attempt*101
+            context = "ancient Persian-era Babylon" if kind=="biblico" and i==3 else identity
+            prompt=f"Cinematic film photograph, {context}. {composition}. Fully clothed, vertical portrait."
+            token_count=len(pipe.tokenizer(prompt, truncation=False)["input_ids"])
+            if token_count>pipe.tokenizer.model_max_length:
+                raise RuntimeError(f"Scene {i+1} prompt too long: {token_count}")
+            result = pipe(prompt, width=SOURCE_W, height=SOURCE_H, num_inference_steps=6,
+                guidance_scale=1.0, generator=torch.Generator(device="cpu").manual_seed(seed))
+            if result.nsfw_content_detected is None or any(result.nsfw_content_detected):
+                print(f"Scene {i+1}: rejected by active safety checker; discarding image.",flush=True)
+                continue
+            candidate = result.images[0].convert("RGB")
+            if candidate.size != (SOURCE_W,SOURCE_H) or max(ImageStat.Stat(candidate).stddev) < 8:
+                print(f"Scene {i+1}: invalid image discarded.",flush=True)
+                continue
+            image=candidate
+            break
+        if image is None:
+            raise RuntimeError(f"Scene {i+1}: no acceptable family-friendly image; review required")
         path = folder/f"scene-{i+1:02}.png"
         image.save(path)
         images.append({"scene":i+1,"narration":narration,"prompt":prompt,"seed":seed,
             "file":path.name,"sha256":sha(path),"native_size":list(image.size),
-            "model":MODEL,"adapter":ADAPTER})
+            "model":MODEL,"adapter":ADAPTER,"safety_check":"passed","composition_attempt":attempt+1})
         print("AI image ready:",path,flush=True)
     if len({i["sha256"] for i in images}) != len(scenes):
         raise RuntimeError("Duplicate generated image")
@@ -190,7 +206,7 @@ def main():
     work.mkdir(exist_ok=True)
     image_folder=root/"images"
     image_folder.mkdir(exist_ok=True)
-    images=gen_images(scenes,image_folder,kind)
+    images=gen_images(scenes,image_folder,kind,plan['alternate_scene_prompts'])
     (root/"images.json").write_text(json.dumps(images,ensure_ascii=False,indent=2))
     timeline,cues,voice=synthesize(scenes,work,kind)
     full_srt=root/"legendas.srt"

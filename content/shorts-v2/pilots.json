@@ -3,21 +3,65 @@
     "title": "Daniel na cova dos leões",
     "reference": "Daniel 6:10–23 | relato adaptado; Daniel 6:19, Almeida 1911 (ortografia atualizada)",
     "scenes": [
-      ["Daniel sabia que continuar orando poderia custar a própria vida. Mesmo assim, não abandonou sua fé.", "Elderly prophet Daniel kneeling by a window in a humble Persian-era house, ancient Babylon clay brick walls, praying with quiet courage; amber sunset, close medium shot"],
-      ["Por ordem do rei Dario, Daniel foi lançado na cova dos leões. Uma pedra selou a entrada.", "Two ancient Persian guards standing beside a huge round stone at the entrance of a dark lions den, elderly Daniel visible in shadow just inside, low angle, dramatic torchlight, no violence"],
-      ["Durante a noite, Deus enviou seu anjo e fechou a boca dos leões. Daniel não sofreu nenhum dano.", "Elderly gray-bearded Daniel sitting peacefully in a cavern, two realistic adult lions lying calmly beside him, ethereal warm shaft of light suggesting divine protection, medium-wide shot, no attack"],
-      ["Daniel, capítulo seis, versículo dezenove: Então o rei se levantou pela manhã cedo, e foi com pressa à cova dos leões.", "Ancient Persian King Darius approaching stone entrance anxiously before sunrise, royal purple and gold robe, guards moving the seal stone, warm morning light, medium shot"],
-      ["Daniel saiu ileso porque confiou no seu Deus. Que a sua fé permaneça firme, mesmo quando tudo parece impossível. Domine sua mente. Transforme sua vida.", "Elderly prophet Daniel with beige linen robe and gray beard standing safely outside the den, calm expression and hands lowered, King Darius relieved in background, warm sunrise, hopeful close portrait"]
+      [
+        "Daniel sabia que continuar orando poderia custar a própria vida. Mesmo assim, não abandonou sua fé.",
+        "Daniel in a floor-length beige robe, kneeling in prayer beside a clay-brick window in ancient Babylon at sunset"
+      ],
+      [
+        "Por ordem do rei Dario, Daniel foi lançado na cova dos leões. Uma pedra selou a entrada.",
+        "Daniel in a floor-length beige robe stands near two Persian guards and a round stone doorway, torchlit ancient Babylon"
+      ],
+      [
+        "Durante a noite, Deus enviou seu anjo e fechou a boca dos leões. Daniel não sofreu nenhum dano.",
+        "Daniel in a long beige robe sits peacefully on a stone ledge beside two resting lions, warm ray of light in a cavern"
+      ],
+      [
+        "Daniel, capítulo seis, versículo dezenove: Então o rei se levantou pela manhã cedo, e foi com pressa à cova dos leões.",
+        "King Darius wearing a royal purple robe walks toward a sealed stone cave with Persian guards at sunrise"
+      ],
+      [
+        "Daniel saiu ileso porque confiou no seu Deus. Que a sua fé permaneça firme, mesmo quando tudo parece impossível. Domine sua mente. Transforme sua vida.",
+        "Daniel in a long beige robe stands safely outside a stone cave, smiling with relief at dawn, King Darius behind him"
+      ]
+    ],
+    "alternate_scene_prompts": [
+      "Close portrait of Daniel wearing a modest linen robe, hands clasped in prayer beside an ancient window",
+      "Two fully armored Persian guards guard a sealed stone cave entrance, Daniel in his long robe nearby",
+      "Wide shot of Daniel praying in his long robe on a rock ledge, calm lions resting across the cave, golden light",
+      "King Darius in a modest royal robe looks anxiously at the cave entrance at dawn, two guards beside him",
+      "Close portrait of fully robed Daniel smiling peacefully in golden morning light outside the cave"
     ]
   },
   "motivacional": {
     "title": "Ninguém virá salvar você",
     "scenes": [
-      ["Enquanto você espera alguém mudar sua vida, o tempo está passando. E esse tempo não volta.", "Tired Brazilian man sitting on edge of bed before dawn, alarm clock in foreground, head down, lived-in modest apartment, cinematic blue-gray light"],
-      ["Olhe no espelho. Você está diante da pessoa que precisa tomar a primeira decisão. Não adianta esperar pelo momento perfeito.", "Brazilian man in gray shirt looking at his own face in bathroom mirror, tired yet determined eyes, believable reflection, cinematic warm side light"],
-      ["Pare de negociar com suas desculpas. Levante. Faça o que precisa ser feito, mesmo quando a vontade não aparece.", "Brazilian man crouched tying worn black running shoes next to apartment door before dawn, detailed realistic hands and shoes, focused expression, close-up"],
-      ["Cada dia em que você escolhe avançar, apesar do cansaço, constrói uma versão mais forte de si mesmo.", "Same Brazilian man in gray sports shirt climbing concrete outdoor stairs, sweat, breath, sense of effort and progress, low angle cinematic street photography"],
-      ["Não espere que alguém comece por você. Dê o primeiro passo hoje. Domine sua mente. Transforme sua vida.", "Same Brazilian man standing upright after training, sweat and steady eyes, quiet pride, silhouetted by golden sidelight against dark urban wall, close heroic portrait"]
+      [
+        "Enquanto você espera alguém mudar sua vida, o tempo está passando. E esse tempo não volta.",
+        "Adult Brazilian man wearing a gray T-shirt and black trousers sits at a kitchen table before dawn, looking at an alarm clock"
+      ],
+      [
+        "Olhe no espelho. Você está diante da pessoa que precisa tomar a primeira decisão. Não adianta esperar pelo momento perfeito.",
+        "Adult Brazilian man in gray shirt and dark trousers looks thoughtfully at his reflection in a hallway mirror"
+      ],
+      [
+        "Pare de negociar com suas desculpas. Levante. Faça o que precisa ser feito, mesmo quando a vontade não aparece.",
+        "Adult Brazilian man wearing gray T-shirt and black tracksuit trousers ties his running shoes by an apartment door"
+      ],
+      [
+        "Cada dia em que você escolhe avançar, apesar do cansaço, constrói uma versão mais forte de si mesmo.",
+        "Adult Brazilian man wearing gray sports shirt and black tracksuit trousers climbs concrete outdoor stairs at sunrise"
+      ],
+      [
+        "Não espere que alguém comece por você. Dê o primeiro passo hoje. Domine sua mente. Transforme sua vida.",
+        "Adult Brazilian man wearing gray sports shirt and black trousers stands proudly at the top of city stairs, dawn sunlight"
+      ]
+    ],
+    "alternate_scene_prompts": [
+      "Fully dressed man in a gray shirt sits at a kitchen table watching a clock in the early morning",
+      "Close portrait of a fully dressed man looking into a wall mirror, thoughtful expression",
+      "Close-up of hands tying running shoes, black tracksuit trousers, apartment door at dawn",
+      "Fully dressed runner in gray sports shirt and black trousers walks up city stairs, determined expression",
+      "Close portrait of fully dressed runner in a gray sports shirt, determined smile in golden morning light"
     ]
   }
 }
