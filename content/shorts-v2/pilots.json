@@ -1,53 +1,23 @@
 {
   "biblico": {
     "title": "Daniel na cova dos leões",
-    "reference": "Daniel 6:16–23",
+    "reference": "Daniel 6:10–23 | relato adaptado; Daniel 6:19, Almeida 1911 (ortografia atualizada)",
     "scenes": [
-      [
-        "Daniel foi lançado na cova dos leões por permanecer fiel a Deus.",
-        "Ancient Babylon, elderly Daniel with gray beard and simple beige robe escorted toward stone lions den, cinematic historical realism"
-      ],
-      [
-        "Uma pedra fechou a entrada. Mas Deus não abandonou Daniel.",
-        "Same elderly Daniel inside ancient stone den, lions resting nearby, warm shaft of light, cinematic realism"
-      ],
-      [
-        "Deus enviou seu anjo e fechou a boca dos leões.",
-        "Same Daniel praying peacefully beside resting lions, luminous angelic presence, ancient stone chamber"
-      ],
-      [
-        "Ao amanhecer, o rei encontrou Daniel vivo. A fé permaneceu firme.",
-        "Same Daniel emerging unharmed from stone den at dawn, relieved ancient Persian king, cinematic realism"
-      ],
-      [
-        "Domine sua mente. Transforme sua vida.",
-        "Same Daniel standing peacefully in dawn light, close portrait"
-      ]
+      ["Daniel sabia que continuar orando poderia custar a própria vida. Mesmo assim, não abandonou sua fé.", "Elderly prophet Daniel kneeling by a window in a humble Persian-era house, ancient Babylon clay brick walls, praying with quiet courage; amber sunset, close medium shot"],
+      ["Por ordem do rei Dario, Daniel foi lançado na cova dos leões. Uma pedra selou a entrada.", "Two ancient Persian guards standing beside a huge round stone at the entrance of a dark lions den, elderly Daniel visible in shadow just inside, low angle, dramatic torchlight, no violence"],
+      ["Durante a noite, Deus enviou seu anjo e fechou a boca dos leões. Daniel não sofreu nenhum dano.", "Elderly gray-bearded Daniel sitting peacefully in a cavern, two realistic adult lions lying calmly beside him, ethereal warm shaft of light suggesting divine protection, medium-wide shot, no attack"],
+      ["Daniel, capítulo seis, versículo dezenove: Então o rei se levantou pela manhã cedo, e foi com pressa à cova dos leões.", "Ancient Persian King Darius approaching stone entrance anxiously before sunrise, royal purple and gold robe, guards moving the seal stone, warm morning light, medium shot"],
+      ["Daniel saiu ileso porque confiou no seu Deus. Que a sua fé permaneça firme, mesmo quando tudo parece impossível. Domine sua mente. Transforme sua vida.", "Elderly prophet Daniel with beige linen robe and gray beard standing safely outside the den, calm expression and hands lowered, King Darius relieved in background, warm sunrise, hopeful close portrait"]
     ]
   },
   "motivacional": {
     "title": "Ninguém virá salvar você",
     "scenes": [
-      [
-        "Enquanto você espera alguém mudar sua vida, o tempo está passando.",
-        "Tired young adult man with short dark hair sitting on edge of bed before dawn, cinematic realistic photography"
-      ],
-      [
-        "Olhe no espelho. Você está diante da pessoa responsável pelo seu próximo passo.",
-        "Same man looking at his reflection in bathroom mirror, intense expression, cinematic realism"
-      ],
-      [
-        "Pare de negociar com suas desculpas. Comece mesmo sem vontade.",
-        "Same man tying worn running shoes in dim apartment hallway, cinematic close-up"
-      ],
-      [
-        "Cada passo difícil constrói uma versão mais forte de você.",
-        "Same man running up concrete stairs, sweat and determination, cinematic realism"
-      ],
-      [
-        "Domine sua mente. Transforme sua vida.",
-        "Same man standing upright after training, golden rim light, cinematic portrait"
-      ]
+      ["Enquanto você espera alguém mudar sua vida, o tempo está passando. E esse tempo não volta.", "Tired Brazilian man sitting on edge of bed before dawn, alarm clock in foreground, head down, lived-in modest apartment, cinematic blue-gray light"],
+      ["Olhe no espelho. Você está diante da pessoa que precisa tomar a primeira decisão. Não adianta esperar pelo momento perfeito.", "Brazilian man in gray shirt looking at his own face in bathroom mirror, tired yet determined eyes, believable reflection, cinematic warm side light"],
+      ["Pare de negociar com suas desculpas. Levante. Faça o que precisa ser feito, mesmo quando a vontade não aparece.", "Brazilian man crouched tying worn black running shoes next to apartment door before dawn, detailed realistic hands and shoes, focused expression, close-up"],
+      ["Cada dia em que você escolhe avançar, apesar do cansaço, constrói uma versão mais forte de si mesmo.", "Same Brazilian man in gray sports shirt climbing concrete outdoor stairs, sweat, breath, sense of effort and progress, low angle cinematic street photography"],
+      ["Não espere que alguém comece por você. Dê o primeiro passo hoje. Domine sua mente. Transforme sua vida.", "Same Brazilian man standing upright after training, sweat and steady eyes, quiet pride, silhouetted by golden sidelight against dark urban wall, close heroic portrait"]
     ]
   }
 }

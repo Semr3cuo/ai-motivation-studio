@@ -1,0 +1,61 @@
+name: Render Shorts Cinematograficos 2.0 - revisao
+on:
+  push:
+    branches: [shorts-cinematograficos-v2]
+    paths:
+      - '.github/workflows/shorts-cinematograficos-v2.yml'
+      - 'scripts/generate_shorts_v2.py'
+      - 'content/shorts-v2/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: shorts-v2-render-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [biblico, motivacional]
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      OMP_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install free CPU image, voice and rendering tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-dejavu-core espeak-ng libsndfile1
+          python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'diffusers==0.32.2' 'transformers==4.48.3' 'accelerate==1.3.0' 'peft==0.14.0' 'huggingface-hub==0.28.1' 'safetensors>=0.4.5' 'kokoro==0.9.4' 'misaki[pt]' 'soundfile' 'pillow' 'numpy<2'
+      - name: Download rights-reviewed hymns if available
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/fetch_approved_hymns.py
+      - name: Generate original scene images, voice, captions and validated MP4
+        run: |
+          python -m py_compile scripts/generate_shorts_v2.py
+          python scripts/generate_shorts_v2.py --kind ${{ matrix.kind }}
+      - name: Archive validated video for manual review
+        uses: actions/upload-artifact@v4
+        with:
+          name: shorts-v2-${{ matrix.kind }}-revisao
+          path: |
+            output/shorts-v2/${{ matrix.kind }}/*.mp4
+            output/shorts-v2/${{ matrix.kind }}/legendas.srt
+            output/shorts-v2/${{ matrix.kind }}/validation.json
+            output/shorts-v2/${{ matrix.kind }}/images.json
+            output/shorts-v2/${{ matrix.kind }}/images/*.png
+          if-no-files-found: error
+          retention-days: 14
+      - name: Record review status
+        run: |
+          echo 'MP4 gerado e validado tecnicamente. Revisao audiovisual humana pendente. Nenhum upload ao YouTube.' >> "$GITHUB_STEP_SUMMARY"
