@@ -1,0 +1,52 @@
+name: SISEON Shorts cinematograficos V3 - revisao
+on:
+  push:
+    branches: [shorts-cinematograficos-v2]
+    paths:
+      - '.github/workflows/shorts-cinematograficos-v3.yml'
+      - 'scripts/generate_shorts_v3.py'
+      - 'content/shorts-v3/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: shorts-v3-review-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install free voice and render tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-dejavu-core espeak-ng libsndfile1
+          python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'kokoro==0.9.4' 'misaki[pt]' 'soundfile' 'pillow' 'numpy<2'
+      - name: Download rights-reviewed hymns if available
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/fetch_approved_hymns.py
+      - name: Render Daniel with curated cinematic AI storyboard and aligned captions
+        run: |
+          python -m py_compile scripts/generate_shorts_v3.py
+          python scripts/generate_shorts_v3.py --kind biblico
+      - name: Archive complete MP4 for manual review
+        uses: actions/upload-artifact@v4
+        with:
+          name: siseon-daniel-v3-revisao
+          path: |
+            output/shorts-v3/biblico/*.mp4
+            output/shorts-v3/biblico/legendas.srt
+            output/shorts-v3/biblico/legendas.ass
+            output/shorts-v3/biblico/validation.json
+            output/shorts-v3/biblico/images/*.jpg
+          if-no-files-found: error
+          retention-days: 14
+      - name: Record review status
+        run: echo 'Render tecnicamente validado; revisao audiovisual pendente. Nenhum upload ao YouTube.' >> "$GITHUB_STEP_SUMMARY"
+

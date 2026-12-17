@@ -1,0 +1,114 @@
+{
+  "title": "Daniel na cova dos leões",
+  "reference": "Daniel 6:10–23 | relato adaptado; Daniel 6:19, Almeida 1911 (ortografia atualizada)",
+  "filename": "SISEON_Daniel_na_cova_dos_leoes_V3.mp4",
+  "shots": [
+    {
+      "narration": "Daniel sabia que continuar orando poderia custar a própria vida.",
+      "description": "Daniel ora de joelhos junto à janela da Babilônia ao pôr do sol.",
+      "visual": "ai_scene",
+      "asset": "biblico/shot-01.jpg",
+      "provenance": "Imagem cinematográfica criada por ImageGen para esta tomada; referência de personagem compartilhada, 17/12/2026",
+      "cues": [
+        "Daniel sabia que continuar orando",
+        "poderia custar a própria vida."
+      ]
+    },
+    {
+      "narration": "Mesmo assim, não abandonou sua fé.",
+      "description": "Close de Daniel, serenidade e mãos unidas.",
+      "visual": "ai_scene",
+      "asset": "biblico/shot-02.jpg",
+      "provenance": "Imagem cinematográfica criada por ImageGen para esta tomada; referência de personagem compartilhada, 17/12/2026",
+      "cues": [
+        "Mesmo assim, não abandonou sua fé."
+      ]
+    },
+    {
+      "narration": "Por ordem do rei Dario, Daniel foi lançado na cova dos leões.",
+      "description": "Guardas persas escoltam Daniel até a entrada da cova.",
+      "visual": "ai_scene",
+      "asset": "biblico/shot-03.jpg",
+      "provenance": "Imagem cinematográfica criada por ImageGen para esta tomada; referência de personagem compartilhada, 17/12/2026",
+      "cues": [
+        "Por ordem do rei Dario,",
+        "Daniel foi lançado na cova dos leões."
+      ]
+    },
+    {
+      "narration": "Uma pedra selou a entrada.",
+      "description": "Guardas fecham a cova com uma pedra, iluminação de tochas.",
+      "visual": "ai_scene",
+      "asset": "biblico/shot-04.jpg",
+      "provenance": "Imagem cinematográfica criada por ImageGen para esta tomada; referência de personagem compartilhada, 17/12/2026",
+      "cues": [
+        "Uma pedra selou a entrada."
+      ]
+    },
+    {
+      "narration": "Durante a noite, Deus enviou seu anjo e fechou a boca dos leões.",
+      "description": "Daniel na caverna com mensageiro angelical e leões calmos.",
+      "visual": "ai_scene",
+      "asset": "biblico/shot-05.jpg",
+      "provenance": "Imagem cinematográfica criada por ImageGen para esta tomada; referência de personagem compartilhada, 17/12/2026",
+      "cues": [
+        "Durante a noite, Deus enviou seu anjo",
+        "e fechou a boca dos leões."
+      ]
+    },
+    {
+      "narration": "Daniel não sofreu nenhum dano.",
+      "description": "Daniel ileso, sentado em segurança próximo a um leão em repouso.",
+      "visual": "ai_scene",
+      "asset": "biblico/shot-06.jpg",
+      "provenance": "Imagem cinematográfica criada por ImageGen para esta tomada; referência de personagem compartilhada, 17/12/2026",
+      "cues": [
+        "Daniel não sofreu nenhum dano."
+      ]
+    },
+    {
+      "narration": "Daniel, capítulo seis, versículo dezenove: Então o rei se levantou pela manhã cedo, e foi com pressa à cova dos leões.",
+      "description": "Rei Dario apressado ao amanhecer, a caminho da cova.",
+      "visual": "ai_scene",
+      "asset": "biblico/shot-07.jpg",
+      "provenance": "Imagem cinematográfica criada por ImageGen para esta tomada; referência de personagem compartilhada, 17/12/2026",
+      "cues": [
+        "Daniel, capítulo seis, versículo dezenove:",
+        "Então o rei se levantou pela manhã cedo,",
+        "e foi com pressa à cova dos leões."
+      ]
+    },
+    {
+      "narration": "Daniel saiu ileso porque confiou no seu Deus.",
+      "description": "Daniel emerge ileso e é recebido pelo rei Dario.",
+      "visual": "ai_scene",
+      "asset": "biblico/shot-08.jpg",
+      "provenance": "Imagem cinematográfica criada por ImageGen para esta tomada; referência de personagem compartilhada, 17/12/2026",
+      "cues": [
+        "Daniel saiu ileso porque confiou no seu Deus."
+      ]
+    },
+    {
+      "narration": "Que a sua fé permaneça firme, mesmo quando tudo parece impossível.",
+      "description": "Close de Daniel agradecido sob a luz dourada do amanhecer.",
+      "visual": "ai_scene",
+      "asset": "biblico/shot-09.jpg",
+      "provenance": "Imagem cinematográfica criada por ImageGen para esta tomada; referência de personagem compartilhada, 17/12/2026",
+      "cues": [
+        "Que a sua fé permaneça firme,",
+        "mesmo quando tudo parece impossível."
+      ]
+    },
+    {
+      "narration": "Domine sua mente. Transforme sua vida.",
+      "description": "Tela final SISEON, falcão dourado e slogan.",
+      "visual": "brand",
+      "asset": "brand/siseon-logo.jpg",
+      "provenance": "Identidade SISEON gerada por IA em 17/12/2026",
+      "cues": [
+        "Domine sua mente.",
+        "Transforme sua vida."
+      ]
+    }
+  ]
+}
