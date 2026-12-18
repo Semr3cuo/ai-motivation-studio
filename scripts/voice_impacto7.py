@@ -45,12 +45,46 @@ def delivery(text,index,total,slot):
     return {"speed":speed,"intent":intention,"voice":"pm_alex"}
 
 
+def trim_tts_edges(signal, samplerate=24000):
+    """Remove TTS-generated edge silence without touching the spoken waveform.
+
+    Keep 30 ms context on both sides of detected speech. Work on the dry
+    narration, before mixing music. Never force pauses at image/caption cuts.
+    """
+    import numpy as np
+    x=np.asarray(signal,dtype=np.float32)
+    if x.ndim!=1 or not len(x) or not np.isfinite(x).all():
+        raise RuntimeError("Invalid dry narration")
+    hop=max(1,round(.010*samplerate))
+    padded=np.pad(x,(0,(-len(x))%hop))
+    rms=np.sqrt(np.mean(padded.reshape(-1,hop)**2,axis=1))
+    peak=float(np.max(rms))
+    if peak<.001:
+        raise RuntimeError("Dry narration contains no speech")
+    threshold=max(1e-5,min(.0008,peak*.003))
+    activity=np.flatnonzero(rms>=threshold)
+    guard=round(.035*samplerate)
+    start=max(0,int(activity[0])*hop-guard)
+    end=min(len(x),(int(activity[-1])+1)*hop+guard)
+    result=x[start:end].copy()
+    if len(result)<round(.10*samplerate):
+        raise RuntimeError("Trimmed narration too short")
+    return result
+
+
+def natural_gap(text):
+    """Pauses follow punctuation and cadence, not scene boundaries."""
+    ending=text.rstrip()
+    if ending.endswith((".", "!", "?")):
+        return .16
+    if ending.endswith((";",":",",")):
+        return .085
+    return .04
+
+
 def pause_after(text,index,total,slot):
-    if index==total-1:return .55 if slot=="monday" else .60
-    if text.rstrip().endswith((".", "!", "?")):return .38
-    if text.rstrip().endswith((";",":")):return .30
-    if text.rstrip().endswith(","):return .23
-    return .18
+    if index==total-1:return .24
+    return natural_gap(text)
 
 
 def speech_v7(segments,slot):
@@ -66,7 +100,7 @@ def speech_v7(segments,slot):
                 for part in pipeline(text,voice=profile["voice"],speed=profile["speed"])
                 if part.audio is not None]
         if not chunks:raise RuntimeError(f"No speech from segment {i}")
-        signal=np.concatenate(chunks)
+        signal=trim_tts_edges(np.concatenate(chunks))
         if not np.all(np.isfinite(signal)):
             raise RuntimeError("Non-finite TTS samples")
         raw=TMP/f'v7-raw-{i:03}.wav'
