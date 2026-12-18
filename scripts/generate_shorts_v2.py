@@ -100,6 +100,43 @@ def gen_images(scenes, folder, kind, alternates):
     gc.collect()
     return images
 
+def trim_tts_edges(signal, samplerate=24000):
+    """Remove TTS-generated edge silence without touching the spoken waveform.
+
+    Keep 30 ms context on both sides of detected speech. Work on the dry
+    narration, before mixing music. Never force pauses at image/caption cuts.
+    """
+    import numpy as np
+    x=np.asarray(signal,dtype=np.float32)
+    if x.ndim!=1 or not len(x) or not np.isfinite(x).all():
+        raise RuntimeError("Invalid dry narration")
+    hop=max(1,round(.010*samplerate))
+    padded=np.pad(x,(0,(-len(x))%hop))
+    rms=np.sqrt(np.mean(padded.reshape(-1,hop)**2,axis=1))
+    peak=float(np.max(rms))
+    if peak<.001:
+        raise RuntimeError("Dry narration contains no speech")
+    threshold=max(1e-5,min(.0008,peak*.003))
+    activity=np.flatnonzero(rms>=threshold)
+    guard=round(.035*samplerate)
+    start=max(0,int(activity[0])*hop-guard)
+    end=min(len(x),(int(activity[-1])+1)*hop+guard)
+    result=x[start:end].copy()
+    if len(result)<round(.10*samplerate):
+        raise RuntimeError("Trimmed narration too short")
+    return result
+
+
+def natural_gap(text):
+    """Pauses follow punctuation and cadence, not scene boundaries."""
+    ending=text.rstrip()
+    if ending.endswith((".", "!", "?")):
+        return .16
+    if ending.endswith((";",":",",")):
+        return .085
+    return .04
+
+
 def synthesize(scenes, work, kind):
     import soundfile as sf
     import numpy as np
@@ -118,7 +155,7 @@ def synthesize(scenes, work, kind):
             chunks=[np.asarray(p.audio,dtype=np.float32) for p in pipeline(cue,voice=voice,speed=speed) if p.audio is not None]
             if not chunks:
                 raise RuntimeError("No narration")
-            audio=np.concatenate(chunks)
+            audio=trim_tts_edges(np.concatenate(chunks))
             if not np.isfinite(audio).all() or len(audio)<2400 or np.max(np.abs(audio))<.001:
                 raise RuntimeError("Invalid narration")
             start=position
@@ -126,10 +163,10 @@ def synthesize(scenes, work, kind):
             position+=len(audio)/24000
             cues.append((start-stage_start,position-stage_start,cue))
             srt.append((start,position,cue))
-            pause=np.zeros(int(24000*(.18 if cue.endswith((".", "!", "?")) else .08)),dtype=np.float32)
+            pause=np.zeros(round(24000*natural_gap(cue)),dtype=np.float32)
             parts.append(pause)
             position+=len(pause)/24000
-        length_frames=math.ceil((position-stage_start+.35)*FPS)
+        length_frames=math.ceil((position-stage_start-1e-9)*FPS)
         length=length_frames/FPS
         audio=np.concatenate(parts)
         extra = round(length*24000)-len(audio)
