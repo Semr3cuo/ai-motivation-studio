@@ -1,0 +1,97 @@
+{
+  "title": "O preço de continuar igual",
+  "filename": "SISEON_O_preco_de_continuar_igual.mp4",
+  "shots": [
+    {
+      "narration": "Você chega em casa cansado e acha que o dia acabou.",
+      "description": "Trabalhadora chega cansada ao apartamento depois do expediente.",
+      "visual": "ai_scene",
+      "asset": "lote-19dez/motivacional/shot-01.jpg",
+      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 19/12/2026.",
+      "cues": [
+        "Você chega em casa cansado",
+        "e acha que o dia acabou."
+      ]
+    },
+    {
+      "narration": "Mas seus sonhos não desaparecem só porque você está exausto.",
+      "description": "Ela contempla o relógio, as contas e o caderno.",
+      "visual": "ai_scene",
+      "asset": "lote-19dez/motivacional/shot-02.jpg",
+      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 19/12/2026.",
+      "cues": [
+        "Mas seus sonhos não desaparecem",
+        "só porque você está exausto."
+      ]
+    },
+    {
+      "narration": "Cada vez que escolhe uma desculpa, você adia a vida que deseja.",
+      "description": "Ela deixa o telefone de lado.",
+      "visual": "ai_scene",
+      "asset": "lote-19dez/motivacional/shot-03.jpg",
+      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 19/12/2026.",
+      "cues": [
+        "Cada vez que escolhe uma desculpa,",
+        "você adia a vida que deseja."
+      ]
+    },
+    {
+      "narration": "Desligue as distrações. Abra o caderno. Faça o que prometeu a si mesmo.",
+      "description": "Ela começa a estudar.",
+      "visual": "ai_scene",
+      "asset": "lote-19dez/motivacional/shot-04.jpg",
+      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 19/12/2026.",
+      "cues": [
+        "Desligue as distrações.",
+        "Abra o caderno.",
+        "Faça o que prometeu a si mesmo."
+      ]
+    },
+    {
+      "narration": "Ninguém vê as noites difíceis, mas a disciplina está construindo seu futuro em silêncio.",
+      "description": "Detalhe da escrita e do estudo concentrado.",
+      "visual": "ai_scene",
+      "asset": "lote-19dez/motivacional/shot-05.jpg",
+      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 19/12/2026.",
+      "cues": [
+        "Ninguém vê as noites difíceis,",
+        "mas a disciplina está construindo",
+        "seu futuro em silêncio."
+      ]
+    },
+    {
+      "narration": "Amanhã, talvez você ainda não tenha chegado lá. Mas já não será a mesma pessoa.",
+      "description": "De manhã, ela sai para o trabalho com o caderno e determinação.",
+      "visual": "ai_scene",
+      "asset": "lote-19dez/motivacional/shot-06.jpg",
+      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 19/12/2026.",
+      "cues": [
+        "Amanhã, talvez você ainda",
+        "não tenha chegado lá.",
+        "Mas já não será a mesma pessoa."
+      ]
+    },
+    {
+      "narration": "Não espere a motivação. Comece hoje, mesmo cansado. O seu futuro depende das suas escolhas.",
+      "description": "Retrato da protagonista ao iniciar um novo dia com confiança.",
+      "visual": "ai_scene",
+      "asset": "lote-19dez/motivacional/shot-07.jpg",
+      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 19/12/2026.",
+      "cues": [
+        "Não espere a motivação.",
+        "Comece hoje, mesmo cansado.",
+        "O seu futuro depende das suas escolhas."
+      ]
+    },
+    {
+      "narration": "Domine sua mente. Transforme sua vida.",
+      "description": "Identidade oficial SISEON.",
+      "visual": "brand",
+      "asset": "brand/siseon-logo.jpg",
+      "cues": [
+        "Domine sua mente.",
+        "Transforme sua vida."
+      ]
+    }
+  ]
+}

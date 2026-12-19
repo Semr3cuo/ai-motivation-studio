@@ -1,114 +1,100 @@
 {
-  "title": "Daniel na cova dos leões",
-  "reference": "Daniel 6:10–23 | relato adaptado; Daniel 6:19, Almeida 1911 (ortografia atualizada)",
-  "filename": "SISEON_Daniel_na_cova_dos_leoes_V3.mp4",
+  "title": "Pedro caminha sobre as águas",
+  "filename": "SISEON_Pedro_caminha_sobre_as_aguas.mp4",
   "shots": [
     {
-      "narration": "Daniel sabia que continuar orando poderia custar a própria vida.",
-      "description": "Daniel ora de joelhos junto à janela da Babilônia ao pôr do sol.",
+      "narration": "Durante a noite, os discípulos enfrentavam uma tempestade no mar.",
+      "description": "Discípulos enfrentam vento e ondas dentro do barco.",
       "visual": "ai_scene",
-      "asset": "biblico/shot-01.jpg",
-      "provenance": "Imagem cinematográfica criada por ImageGen para esta tomada; referência de personagem compartilhada, 17/12/2026",
+      "asset": "lote-19dez/biblico/shot-01.jpg",
+      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 19/12/2026.",
       "cues": [
-        "Daniel sabia que continuar orando",
-        "poderia custar a própria vida."
+        "Durante a noite, os discípulos",
+        "enfrentavam uma tempestade no mar."
       ]
     },
     {
-      "narration": "Mesmo assim, não abandonou sua fé.",
-      "description": "Close de Daniel, serenidade e mãos unidas.",
+      "narration": "Jesus aproximou-se deles, caminhando sobre as águas.",
+      "description": "Jesus caminhando sobre as águas.",
       "visual": "ai_scene",
-      "asset": "biblico/shot-02.jpg",
-      "provenance": "Imagem cinematográfica criada por ImageGen para esta tomada; referência de personagem compartilhada, 17/12/2026",
+      "asset": "lote-19dez/biblico/shot-02.jpg",
+      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 19/12/2026.",
       "cues": [
-        "Mesmo assim, não abandonou sua fé."
+        "Jesus aproximou-se deles,",
+        "caminhando sobre as águas."
       ]
     },
     {
-      "narration": "Por ordem do rei Dario, Daniel foi lançado na cova dos leões.",
-      "description": "Guardas persas escoltam Daniel até a entrada da cova.",
+      "narration": "Pedro pediu para ir ao seu encontro. Jesus respondeu: Vem.",
+      "description": "Pedro chama Jesus, prestes a sair do barco.",
       "visual": "ai_scene",
-      "asset": "biblico/shot-03.jpg",
-      "provenance": "Imagem cinematográfica criada por ImageGen para esta tomada; referência de personagem compartilhada, 17/12/2026",
+      "asset": "lote-19dez/biblico/shot-03.jpg",
+      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 19/12/2026.",
       "cues": [
-        "Por ordem do rei Dario,",
-        "Daniel foi lançado na cova dos leões."
+        "Pedro pediu para ir ao seu encontro.",
+        "Jesus respondeu: Vem."
       ]
     },
     {
-      "narration": "Uma pedra selou a entrada.",
-      "description": "Guardas fecham a cova com uma pedra, iluminação de tochas.",
+      "narration": "Pedro saiu do barco e caminhou sobre as águas.",
+      "description": "Pedro caminha sobre o mar em direção a Jesus.",
       "visual": "ai_scene",
-      "asset": "biblico/shot-04.jpg",
-      "provenance": "Imagem cinematográfica criada por ImageGen para esta tomada; referência de personagem compartilhada, 17/12/2026",
+      "asset": "lote-19dez/biblico/shot-04.jpg",
+      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 19/12/2026.",
       "cues": [
-        "Uma pedra selou a entrada."
+        "Pedro saiu do barco e caminhou",
+        "sobre as águas."
       ]
     },
     {
-      "narration": "Durante a noite, Deus enviou seu anjo e fechou a boca dos leões.",
-      "description": "Daniel na caverna com mensageiro angelical e leões calmos.",
+      "narration": "Mas, ao sentir o vento, teve medo e começou a afundar. Senhor, salva-me!",
+      "description": "Pedro começa a afundar e pede socorro.",
       "visual": "ai_scene",
-      "asset": "biblico/shot-05.jpg",
-      "provenance": "Imagem cinematográfica criada por ImageGen para esta tomada; referência de personagem compartilhada, 17/12/2026",
+      "asset": "lote-19dez/biblico/shot-05.jpg",
+      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 19/12/2026.",
       "cues": [
-        "Durante a noite, Deus enviou seu anjo",
-        "e fechou a boca dos leões."
+        "Mas, ao sentir o vento, teve medo",
+        "e começou a afundar.",
+        "Senhor, salva-me!"
       ]
     },
     {
-      "narration": "Daniel não sofreu nenhum dano.",
-      "description": "Daniel ileso, sentado em segurança próximo a um leão em repouso.",
+      "narration": "Mateus quatorze, versículo trinta e um: E logo Jesus, estendendo a mão, segurou-o, e disse-lhe: Homem de pouca fé, por que duvidaste?",
+      "description": "Jesus estende a mão e segura Pedro.",
       "visual": "ai_scene",
-      "asset": "biblico/shot-06.jpg",
-      "provenance": "Imagem cinematográfica criada por ImageGen para esta tomada; referência de personagem compartilhada, 17/12/2026",
+      "asset": "lote-19dez/biblico/shot-06.jpg",
+      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 19/12/2026.",
       "cues": [
-        "Daniel não sofreu nenhum dano."
+        "Mateus quatorze, versículo trinta e um:",
+        "E logo Jesus, estendendo a mão,",
+        "segurou-o, e disse-lhe:",
+        "Homem de pouca fé,",
+        "por que duvidaste?"
       ]
     },
     {
-      "narration": "Daniel, capítulo seis, versículo dezenove: Então o rei se levantou pela manhã cedo, e foi com pressa à cova dos leões.",
-      "description": "Rei Dario apressado ao amanhecer, a caminho da cova.",
+      "narration": "Quando entraram no barco, o vento cessou. Não deixe o medo ser maior que sua fé.",
+      "description": "Pedro e Jesus voltam ao barco; o mar se acalma.",
       "visual": "ai_scene",
-      "asset": "biblico/shot-07.jpg",
-      "provenance": "Imagem cinematográfica criada por ImageGen para esta tomada; referência de personagem compartilhada, 17/12/2026",
+      "asset": "lote-19dez/biblico/shot-07.jpg",
+      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 19/12/2026.",
       "cues": [
-        "Daniel, capítulo seis, versículo dezenove:",
-        "Então o rei se levantou pela manhã cedo,",
-        "e foi com pressa à cova dos leões."
-      ]
-    },
-    {
-      "narration": "Daniel saiu ileso porque confiou no seu Deus.",
-      "description": "Daniel emerge ileso e é recebido pelo rei Dario.",
-      "visual": "ai_scene",
-      "asset": "biblico/shot-08.jpg",
-      "provenance": "Imagem cinematográfica criada por ImageGen para esta tomada; referência de personagem compartilhada, 17/12/2026",
-      "cues": [
-        "Daniel saiu ileso porque confiou no seu Deus."
-      ]
-    },
-    {
-      "narration": "Que a sua fé permaneça firme, mesmo quando tudo parece impossível.",
-      "description": "Close de Daniel agradecido sob a luz dourada do amanhecer.",
-      "visual": "ai_scene",
-      "asset": "biblico/shot-09.jpg",
-      "provenance": "Imagem cinematográfica criada por ImageGen para esta tomada; referência de personagem compartilhada, 17/12/2026",
-      "cues": [
-        "Que a sua fé permaneça firme,",
-        "mesmo quando tudo parece impossível."
+        "Quando entraram no barco,",
+        "o vento cessou.",
+        "Não deixe o medo ser maior",
+        "que sua fé."
       ]
     },
     {
       "narration": "Domine sua mente. Transforme sua vida.",
-      "description": "Tela final SISEON, falcão dourado e slogan.",
+      "description": "Identidade oficial SISEON.",
       "visual": "brand",
       "asset": "brand/siseon-logo.jpg",
-      "provenance": "Identidade SISEON gerada por IA em 17/12/2026",
       "cues": [
         "Domine sua mente.",
         "Transforme sua vida."
       ]
     }
-  ]
+  ],
+  "reference": "Mateus 14:22–33 | relato adaptado; versículo 31, Almeida 1911 (ortografia atualizada)"
 }
