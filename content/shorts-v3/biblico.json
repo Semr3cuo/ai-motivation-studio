@@ -1,94 +1,97 @@
 {
-  "title": "Jonas e a segunda chance",
-  "filename": "SISEON_Jonas_e_a_segunda_chance.mp4",
-  "reference": "Jonas 1–3 | relato adaptado; versículo 1:17, Almeida 1911 (ortografia atualizada)",
+  "title": "Jó: a fé em meio ao sofrimento",
+  "filename": "SISEON_Jo_A_fe_em_meio_ao_sofrimento.mp4",
+  "reference": "Jó 1–42 | relato adaptado; Jó 1:21, Almeida 1911 (ortografia atualizada)",
   "shots": [
     {
-      "narration": "Deus chamou Jonas para anunciar sua palavra em Nínive. Mas Jonas embarcou na direção contrária.",
-      "description": "Jonas embarca para fugir.",
+      "narration": "Jó era um homem íntegro que temia a Deus. Mas sua vida mudou quando chegaram as provações.",
+      "description": "Jó vive com integridade.",
       "cues": [
-        "Deus chamou Jonas",
-        "para anunciar sua palavra em Nínive.",
-        "Mas Jonas embarcou",
-        "na direção contrária."
+        "Jó era um homem íntegro",
+        "que temia a Deus.",
+        "Mas sua vida mudou",
+        "quando chegaram as provações."
       ],
       "visual": "ai_scene",
-      "asset": "lote-biblico-extra/jonas/shot-01.jpg",
-      "provenance": "Imagem cinematográfica original gerada por IA para esta tomada, 21/12/2026."
+      "asset": "lote-sansao-jo/jo/shot-01.jpg",
+      "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "Durante a viagem, uma tempestade atingiu o navio, e os marinheiros temeram pela vida.",
-      "description": "Tempestade no mar.",
+      "narration": "Em um só dia, perdeu seus bens e recebeu a notícia da morte de seus filhos.",
+      "description": "Mensageiro entrega notícia trágica.",
       "cues": [
-        "Durante a viagem,",
-        "uma tempestade atingiu o navio,",
-        "e os marinheiros temeram pela vida."
+        "Em um só dia,",
+        "perdeu seus bens",
+        "e recebeu a notícia",
+        "da morte de seus filhos."
       ],
       "visual": "ai_scene",
-      "asset": "lote-biblico-extra/jonas/shot-02.jpg",
-      "provenance": "Imagem cinematográfica original gerada por IA para esta tomada, 21/12/2026."
+      "asset": "lote-sansao-jo/jo/shot-02.jpg",
+      "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "Jonas reconheceu sua desobediência. Disse aos marinheiros que o lançassem ao mar.",
-      "description": "Jonas fala aos marinheiros.",
+      "narration": "Mesmo em profunda tristeza, Jó se prostrou e adorou a Deus.",
+      "description": "Jó sofre suas perdas.",
       "cues": [
-        "Jonas reconheceu sua desobediência.",
-        "Disse aos marinheiros",
-        "que o lançassem ao mar."
+        "Mesmo em profunda tristeza,",
+        "Jó se prostrou e adorou a Deus."
       ],
       "visual": "ai_scene",
-      "asset": "lote-biblico-extra/jonas/shot-03.jpg",
-      "provenance": "Imagem cinematográfica original gerada por IA para esta tomada, 21/12/2026."
+      "asset": "lote-sansao-jo/jo/shot-03.jpg",
+      "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "Jonas um, versículo dezessete: Preparou, pois, o Senhor um grande peixe, que tragasse a Jonas; e esteve Jonas três dias e três noites nas entranhas do peixe.",
-      "description": "Jonas e o grande peixe.",
+      "narration": "Jó um, versículo vinte e um: E disse: Nu saí do ventre de minha mãe, e nu tornarei para lá; o Senhor o deu, e o Senhor o tomou: bendito seja o nome do Senhor.",
+      "description": "Jó adora a Deus.",
       "cues": [
-        "Jonas um, versículo dezessete:",
-        "Preparou, pois, o Senhor",
-        "um grande peixe,",
-        "que tragasse a Jonas;",
-        "e esteve Jonas três dias e três noites",
-        "nas entranhas do peixe."
+        "Jó um, versículo vinte e um:",
+        "E disse: Nu saí do ventre de minha mãe,",
+        "e nu tornarei para lá;",
+        "o Senhor o deu,",
+        "e o Senhor o tomou:",
+        "bendito seja o nome do Senhor."
       ],
       "visual": "ai_scene",
-      "asset": "lote-biblico-extra/jonas/shot-04.jpg",
-      "provenance": "Imagem cinematográfica original gerada por IA para esta tomada, 21/12/2026."
+      "asset": "lote-sansao-jo/jo/shot-04.jpg",
+      "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "No ventre do peixe, Jonas orou ao Senhor, e Deus ouviu sua oração.",
-      "description": "Jonas ora.",
+      "narration": "Jó também sofreu com enfermidades. Seus amigos vieram consolá-lo, mas nem sempre entenderam sua dor.",
+      "description": "Jó conversa com amigos.",
       "cues": [
-        "No ventre do peixe,",
-        "Jonas orou ao Senhor,",
-        "e Deus ouviu sua oração."
+        "Jó também sofreu com enfermidades.",
+        "Seus amigos vieram consolá-lo,",
+        "mas nem sempre entenderam sua dor."
       ],
       "visual": "ai_scene",
-      "asset": "lote-biblico-extra/jonas/shot-05.jpg",
-      "provenance": "Imagem cinematográfica original gerada por IA para esta tomada, 21/12/2026."
+      "asset": "lote-sansao-jo/jo/shot-05.jpg",
+      "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "O Senhor o fez voltar à terra firme e lhe deu uma nova oportunidade.",
-      "description": "Jonas em terra firme.",
+      "narration": "Deus falou a Jó do meio de um redemoinho. Jó reconheceu a grandeza do Senhor.",
+      "description": "Deus fala a Jó do redemoinho.",
       "cues": [
-        "O Senhor o fez voltar à terra firme",
-        "e lhe deu uma nova oportunidade."
+        "Deus falou a Jó",
+        "do meio de um redemoinho.",
+        "Jó reconheceu a grandeza do Senhor."
       ],
       "visual": "ai_scene",
-      "asset": "lote-biblico-extra/jonas/shot-06.jpg",
-      "provenance": "Imagem cinematográfica original gerada por IA para esta tomada, 21/12/2026."
+      "asset": "lote-sansao-jo/jo/shot-06.jpg",
+      "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "Dessa vez, Jonas foi a Nínive. A misericórdia de Deus nos chama a recomeçar.",
-      "description": "Jonas prega em Nínive.",
+      "narration": "Ao final da história, Deus restaurou a vida de Jó. Sua jornada nos ensina que podemos buscar a Deus mesmo quando não entendemos a dor.",
+      "description": "Restauração de Jó.",
       "cues": [
-        "Dessa vez, Jonas foi a Nínive.",
-        "A misericórdia de Deus",
-        "nos chama a recomeçar."
+        "Ao final da história,",
+        "Deus restaurou a vida de Jó.",
+        "Sua jornada nos ensina",
+        "que podemos buscar a Deus",
+        "mesmo quando não entendemos a dor."
       ],
       "visual": "ai_scene",
-      "asset": "lote-biblico-extra/jonas/shot-07.jpg",
-      "provenance": "Imagem cinematográfica original gerada por IA para esta tomada, 21/12/2026."
+      "asset": "lote-sansao-jo/jo/shot-07.jpg",
+      "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
       "narration": "Domine sua mente. Transforme sua vida.",
