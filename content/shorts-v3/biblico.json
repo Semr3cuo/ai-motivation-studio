@@ -1,94 +1,97 @@
 {
-  "title": "Jonas e a segunda chance",
-  "filename": "SISEON_Jonas_e_a_segunda_chance.mp4",
-  "reference": "Jonas 1–3 | relato adaptado; versículo 1:17, Almeida 1911 (ortografia atualizada)",
+  "title": "Sansão: a força e a queda",
+  "filename": "SISEON_Sansao_A_forca_e_a_queda.mp4",
+  "reference": "Juízes 13–16 | relato adaptado; Juízes 16:22, Almeida Revista e Corrigida 1969",
   "shots": [
     {
-      "narration": "Deus chamou Jonas para anunciar sua palavra em Nínive. Mas Jonas embarcou na direção contrária.",
-      "description": "Jonas embarca para fugir.",
+      "narration": "Sansão recebeu de Deus uma força extraordinária. Mas a força não o livrou das consequências de suas escolhas.",
+      "description": "Sansão recebe grande força.",
       "cues": [
-        "Deus chamou Jonas",
-        "para anunciar sua palavra em Nínive.",
-        "Mas Jonas embarcou",
-        "na direção contrária."
+        "Sansão recebeu de Deus",
+        "uma força extraordinária.",
+        "Mas a força não o livrou",
+        "das consequências de suas escolhas."
       ],
       "visual": "ai_scene",
-      "asset": "lote-biblico-extra/jonas/shot-01.jpg",
-      "provenance": "Imagem cinematográfica original gerada por IA para esta tomada, 21/12/2026."
+      "asset": "lote-sansao-jo/sansao/shot-01.jpg",
+      "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "Durante a viagem, uma tempestade atingiu o navio, e os marinheiros temeram pela vida.",
-      "description": "Tempestade no mar.",
+      "narration": "Separado para Deus desde o nascimento, Sansão julgou Israel durante vinte anos.",
+      "description": "Sansão como juiz de Israel.",
       "cues": [
-        "Durante a viagem,",
-        "uma tempestade atingiu o navio,",
-        "e os marinheiros temeram pela vida."
+        "Separado para Deus desde o nascimento,",
+        "Sansão julgou Israel",
+        "durante vinte anos."
       ],
       "visual": "ai_scene",
-      "asset": "lote-biblico-extra/jonas/shot-02.jpg",
-      "provenance": "Imagem cinematográfica original gerada por IA para esta tomada, 21/12/2026."
+      "asset": "lote-sansao-jo/sansao/shot-02.jpg",
+      "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "Jonas reconheceu sua desobediência. Disse aos marinheiros que o lançassem ao mar.",
-      "description": "Jonas fala aos marinheiros.",
+      "narration": "Dalila insistiu até descobrir o segredo de Sansão. Ele revelou que seus cabelos nunca haviam sido cortados.",
+      "description": "Dalila descobre o segredo.",
       "cues": [
-        "Jonas reconheceu sua desobediência.",
-        "Disse aos marinheiros",
-        "que o lançassem ao mar."
+        "Dalila insistiu até descobrir",
+        "o segredo de Sansão.",
+        "Ele revelou que seus cabelos",
+        "nunca haviam sido cortados."
       ],
       "visual": "ai_scene",
-      "asset": "lote-biblico-extra/jonas/shot-03.jpg",
-      "provenance": "Imagem cinematográfica original gerada por IA para esta tomada, 21/12/2026."
+      "asset": "lote-sansao-jo/sansao/shot-03.jpg",
+      "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "Jonas um, versículo dezessete: Preparou, pois, o Senhor um grande peixe, que tragasse a Jonas; e esteve Jonas três dias e três noites nas entranhas do peixe.",
-      "description": "Jonas e o grande peixe.",
+      "narration": "Seus cabelos foram cortados enquanto dormia. Ele perdeu a força e foi preso pelos filisteus.",
+      "description": "Sansão perde a força e é preso.",
       "cues": [
-        "Jonas um, versículo dezessete:",
-        "Preparou, pois, o Senhor",
-        "um grande peixe,",
-        "que tragasse a Jonas;",
-        "e esteve Jonas três dias e três noites",
-        "nas entranhas do peixe."
+        "Seus cabelos foram cortados",
+        "enquanto dormia.",
+        "Ele perdeu a força",
+        "e foi preso pelos filisteus."
       ],
       "visual": "ai_scene",
-      "asset": "lote-biblico-extra/jonas/shot-04.jpg",
-      "provenance": "Imagem cinematográfica original gerada por IA para esta tomada, 21/12/2026."
+      "asset": "lote-sansao-jo/sansao/shot-04.jpg",
+      "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "No ventre do peixe, Jonas orou ao Senhor, e Deus ouviu sua oração.",
-      "description": "Jonas ora.",
+      "narration": "Juízes dezesseis, versículo vinte e dois: E o cabelo da sua cabeça lhe começou a crescer, como quando foi rapado.",
+      "description": "O cabelo volta a crescer na prisão.",
       "cues": [
-        "No ventre do peixe,",
-        "Jonas orou ao Senhor,",
-        "e Deus ouviu sua oração."
+        "Juízes dezesseis, versículo vinte e dois:",
+        "E o cabelo da sua cabeça",
+        "lhe começou a crescer,",
+        "como quando foi rapado."
       ],
       "visual": "ai_scene",
-      "asset": "lote-biblico-extra/jonas/shot-05.jpg",
-      "provenance": "Imagem cinematográfica original gerada por IA para esta tomada, 21/12/2026."
+      "asset": "lote-sansao-jo/sansao/shot-05.jpg",
+      "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "O Senhor o fez voltar à terra firme e lhe deu uma nova oportunidade.",
-      "description": "Jonas em terra firme.",
+      "narration": "No templo dos filisteus, Sansão clamou a Deus por força mais uma vez.",
+      "description": "Sansão clama no templo.",
       "cues": [
-        "O Senhor o fez voltar à terra firme",
-        "e lhe deu uma nova oportunidade."
+        "No templo dos filisteus,",
+        "Sansão clamou a Deus",
+        "por força mais uma vez."
       ],
       "visual": "ai_scene",
-      "asset": "lote-biblico-extra/jonas/shot-06.jpg",
-      "provenance": "Imagem cinematográfica original gerada por IA para esta tomada, 21/12/2026."
+      "asset": "lote-sansao-jo/sansao/shot-06.jpg",
+      "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "Dessa vez, Jonas foi a Nínive. A misericórdia de Deus nos chama a recomeçar.",
-      "description": "Jonas prega em Nínive.",
+      "narration": "O templo desabou, e Sansão morreu. Sua história nos alerta: a verdadeira força não dispensa a obediência a Deus.",
+      "description": "Templo e reflexão final.",
       "cues": [
-        "Dessa vez, Jonas foi a Nínive.",
-        "A misericórdia de Deus",
-        "nos chama a recomeçar."
+        "O templo desabou,",
+        "e Sansão morreu.",
+        "Sua história nos alerta:",
+        "a verdadeira força não dispensa",
+        "a obediência a Deus."
       ],
       "visual": "ai_scene",
-      "asset": "lote-biblico-extra/jonas/shot-07.jpg",
-      "provenance": "Imagem cinematográfica original gerada por IA para esta tomada, 21/12/2026."
+      "asset": "lote-sansao-jo/sansao/shot-07.jpg",
+      "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
       "narration": "Domine sua mente. Transforme sua vida.",
