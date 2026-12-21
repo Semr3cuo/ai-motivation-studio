@@ -1,86 +1,90 @@
 {
-  "title": "O preço de continuar igual",
-  "filename": "SISEON_O_preco_de_continuar_igual.mp4",
+  "title": "Não espere janeiro",
+  "filename": "SISEON_Nao_espere_janeiro.mp4",
   "shots": [
     {
-      "narration": "Você chega em casa cansado e acha que o dia acabou.",
-      "description": "Trabalhadora chega cansada ao apartamento depois do expediente.",
+      "narration": "Você vai esperar janeiro para mudar, de novo? Quantas vezes já fez essa promessa?",
+      "description": "Homem encara o calendário em casa.",
       "visual": "ai_scene",
-      "asset": "lote-19dez/motivacional/shot-01.jpg",
-      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 19/12/2026.",
+      "asset": "lote-21dez/motivacional/shot-01.jpg",
+      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 21/12/2026.",
       "cues": [
-        "Você chega em casa cansado",
-        "e acha que o dia acabou."
+        "Você vai esperar janeiro",
+        "para mudar, de novo?",
+        "Quantas vezes já fez essa promessa?"
       ]
     },
     {
-      "narration": "Mas seus sonhos não desaparecem só porque você está exausto.",
-      "description": "Ela contempla o relógio, as contas e o caderno.",
+      "narration": "O calendário muda sozinho. A sua vida, não. O problema nunca foi a data.",
+      "description": "Homem diante de um caderno fechado.",
       "visual": "ai_scene",
-      "asset": "lote-19dez/motivacional/shot-02.jpg",
-      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 19/12/2026.",
+      "asset": "lote-21dez/motivacional/shot-02.jpg",
+      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 21/12/2026.",
       "cues": [
-        "Mas seus sonhos não desaparecem",
-        "só porque você está exausto."
+        "O calendário muda sozinho.",
+        "A sua vida, não.",
+        "O problema nunca foi a data."
       ]
     },
     {
-      "narration": "Cada vez que escolhe uma desculpa, você adia a vida que deseja.",
-      "description": "Ela deixa o telefone de lado.",
+      "narration": "Escolha uma meta. Escreva o primeiro passo. E pare de negociar com as suas desculpas.",
+      "description": "Homem abre o caderno e traça uma meta.",
       "visual": "ai_scene",
-      "asset": "lote-19dez/motivacional/shot-03.jpg",
-      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 19/12/2026.",
+      "asset": "lote-21dez/motivacional/shot-03.jpg",
+      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 21/12/2026.",
       "cues": [
-        "Cada vez que escolhe uma desculpa,",
-        "você adia a vida que deseja."
+        "Escolha uma meta.",
+        "Escreva o primeiro passo.",
+        "E pare de negociar",
+        "com as suas desculpas."
       ]
     },
     {
-      "narration": "Desligue as distrações. Abra o caderno. Faça o que prometeu a si mesmo.",
-      "description": "Ela começa a estudar.",
+      "narration": "Não precisa começar perfeito. Precisa começar hoje, com o que você tem.",
+      "description": "Homem amarra os tênis antes de sair.",
       "visual": "ai_scene",
-      "asset": "lote-19dez/motivacional/shot-04.jpg",
-      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 19/12/2026.",
+      "asset": "lote-21dez/motivacional/shot-04.jpg",
+      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 21/12/2026.",
       "cues": [
-        "Desligue as distrações.",
-        "Abra o caderno.",
-        "Faça o que prometeu a si mesmo."
+        "Não precisa começar perfeito.",
+        "Precisa começar hoje,",
+        "com o que você tem."
       ]
     },
     {
-      "narration": "Ninguém vê as noites difíceis, mas a disciplina está construindo seu futuro em silêncio.",
-      "description": "Detalhe da escrita e do estudo concentrado.",
+      "narration": "Cada pequena atitude repetida constrói a disciplina que você ainda não tem.",
+      "description": "Homem corre ao amanhecer.",
       "visual": "ai_scene",
-      "asset": "lote-19dez/motivacional/shot-05.jpg",
-      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 19/12/2026.",
+      "asset": "lote-21dez/motivacional/shot-05.jpg",
+      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 21/12/2026.",
       "cues": [
-        "Ninguém vê as noites difíceis,",
-        "mas a disciplina está construindo",
-        "seu futuro em silêncio."
+        "Cada pequena atitude repetida",
+        "constrói a disciplina",
+        "que você ainda não tem."
       ]
     },
     {
-      "narration": "Amanhã, talvez você ainda não tenha chegado lá. Mas já não será a mesma pessoa.",
-      "description": "De manhã, ela sai para o trabalho com o caderno e determinação.",
+      "narration": "Quando o ano novo chegar, você pode ter mais uma promessa, ou já ter começado.",
+      "description": "Homem registra o progresso no caderno.",
       "visual": "ai_scene",
-      "asset": "lote-19dez/motivacional/shot-06.jpg",
-      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 19/12/2026.",
+      "asset": "lote-21dez/motivacional/shot-06.jpg",
+      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 21/12/2026.",
       "cues": [
-        "Amanhã, talvez você ainda",
-        "não tenha chegado lá.",
-        "Mas já não será a mesma pessoa."
+        "Quando o ano novo chegar,",
+        "você pode ter mais uma promessa,",
+        "ou já ter começado."
       ]
     },
     {
-      "narration": "Não espere a motivação. Comece hoje, mesmo cansado. O seu futuro depende das suas escolhas.",
-      "description": "Retrato da protagonista ao iniciar um novo dia com confiança.",
+      "narration": "A decisão é sua. Não espere dois mil e vinte e sete. Faça o primeiro movimento agora.",
+      "description": "Homem confiante diante da manhã.",
       "visual": "ai_scene",
-      "asset": "lote-19dez/motivacional/shot-07.jpg",
-      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 19/12/2026.",
+      "asset": "lote-21dez/motivacional/shot-07.jpg",
+      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 21/12/2026.",
       "cues": [
-        "Não espere a motivação.",
-        "Comece hoje, mesmo cansado.",
-        "O seu futuro depende das suas escolhas."
+        "A decisão é sua.",
+        "Não espere dois mil e vinte e sete.",
+        "Faça o primeiro movimento agora."
       ]
     },
     {

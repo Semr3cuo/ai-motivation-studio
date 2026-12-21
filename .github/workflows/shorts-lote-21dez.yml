@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: shorts-lote-21dez-${{ github.ref }}
+  group: shorts-lote-21dez-motivacional-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   render:
@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        kind: [biblico]
+        kind: [motivacional]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
