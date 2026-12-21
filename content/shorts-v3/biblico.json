@@ -1,96 +1,96 @@
 {
-  "title": "Jó: a fé em meio ao sofrimento",
-  "filename": "SISEON_Jo_A_fe_em_meio_ao_sofrimento.mp4",
-  "reference": "Jó 1–42 | relato adaptado; Jó 1:21, Almeida 1911 (ortografia atualizada)",
+  "title": "Pedro: da negação à restauração",
+  "filename": "SISEON_Pedro_Da_negacao_a_restauracao.mp4",
+  "reference": "Lucas 22:54–62; João 21:15–19 | relato adaptado; Lucas 22:62, Almeida 1911 (ortografia atualizada)",
   "shots": [
     {
-      "narration": "Jó era um homem íntegro que temia a Deus. Mas sua vida mudou quando chegaram as provações.",
-      "description": "Jó vive com integridade.",
+      "narration": "Pedro prometeu seguir Jesus até a prisão e a morte. Mas naquela noite, sua coragem seria provada.",
+      "description": "Pedro promete fidelidade.",
       "cues": [
-        "Jó era um homem íntegro",
-        "que temia a Deus.",
-        "Mas sua vida mudou",
-        "quando chegaram as provações."
+        "Pedro prometeu seguir Jesus",
+        "até a prisão e a morte.",
+        "Mas naquela noite,",
+        "sua coragem seria provada."
       ],
       "visual": "ai_scene",
-      "asset": "lote-sansao-jo/jo/shot-01.jpg",
+      "asset": "lote-ester-pedro/pedro/shot-01.jpg",
       "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "Em um só dia, perdeu seus bens e recebeu a notícia da morte de seus filhos.",
-      "description": "Mensageiro entrega notícia trágica.",
+      "narration": "Quando Jesus foi preso, Pedro o seguiu de longe. No pátio, uma mulher o reconheceu como discípulo.",
+      "description": "Pedro é reconhecido.",
       "cues": [
-        "Em um só dia,",
-        "perdeu seus bens",
-        "e recebeu a notícia",
-        "da morte de seus filhos."
+        "Quando Jesus foi preso,",
+        "Pedro o seguiu de longe.",
+        "No pátio, uma mulher",
+        "o reconheceu como discípulo."
       ],
       "visual": "ai_scene",
-      "asset": "lote-sansao-jo/jo/shot-02.jpg",
+      "asset": "lote-ester-pedro/pedro/shot-02.jpg",
       "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "Mesmo em profunda tristeza, Jó se prostrou e adorou a Deus.",
-      "description": "Jó sofre suas perdas.",
+      "narration": "Pedro negou conhecer Jesus. Foi questionado novamente e o negou três vezes. Então o galo cantou.",
+      "description": "Pedro nega Jesus.",
       "cues": [
-        "Mesmo em profunda tristeza,",
-        "Jó se prostrou e adorou a Deus."
+        "Pedro negou conhecer Jesus.",
+        "Foi questionado novamente",
+        "e o negou três vezes.",
+        "Então o galo cantou."
       ],
       "visual": "ai_scene",
-      "asset": "lote-sansao-jo/jo/shot-03.jpg",
+      "asset": "lote-ester-pedro/pedro/shot-03.jpg",
       "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "Jó um, versículo vinte e um: E disse: Nu saí do ventre de minha mãe, e nu tornarei para lá; o Senhor o deu, e o Senhor o tomou: bendito seja o nome do Senhor.",
-      "description": "Jó adora a Deus.",
+      "narration": "Pedro lembrou-se das palavras de Jesus. Lucas vinte e dois, sessenta e dois: E, saindo Pedro para fora, chorou amargamente.",
+      "description": "Pedro chora.",
       "cues": [
-        "Jó um, versículo vinte e um:",
-        "E disse: Nu saí do ventre de minha mãe,",
-        "e nu tornarei para lá;",
-        "o Senhor o deu,",
-        "e o Senhor o tomou:",
-        "bendito seja o nome do Senhor."
+        "Pedro lembrou-se das palavras de Jesus.",
+        "Lucas vinte e dois, sessenta e dois:",
+        "E, saindo Pedro para fora,",
+        "chorou amargamente."
       ],
       "visual": "ai_scene",
-      "asset": "lote-sansao-jo/jo/shot-04.jpg",
+      "asset": "lote-ester-pedro/pedro/shot-04.jpg",
       "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "Jó também sofreu com enfermidades. Seus amigos vieram consolá-lo, mas nem sempre entenderam sua dor.",
-      "description": "Jó conversa com amigos.",
+      "narration": "Depois da ressurreição, Jesus encontrou seus discípulos às margens do mar de Tiberíades.",
+      "description": "Jesus ressuscitado encontra os discípulos.",
       "cues": [
-        "Jó também sofreu com enfermidades.",
-        "Seus amigos vieram consolá-lo,",
-        "mas nem sempre entenderam sua dor."
+        "Depois da ressurreição,",
+        "Jesus encontrou seus discípulos",
+        "às margens do mar de Tiberíades."
       ],
       "visual": "ai_scene",
-      "asset": "lote-sansao-jo/jo/shot-05.jpg",
+      "asset": "lote-ester-pedro/pedro/shot-05.jpg",
       "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "Deus falou a Jó do meio de um redemoinho. Jó reconheceu a grandeza do Senhor.",
-      "description": "Deus fala a Jó do redemoinho.",
+      "narration": "Por três vezes, Jesus perguntou a Pedro se ele o amava. E lhe confiou o cuidado de seu rebanho.",
+      "description": "Jesus fala com Pedro.",
       "cues": [
-        "Deus falou a Jó",
-        "do meio de um redemoinho.",
-        "Jó reconheceu a grandeza do Senhor."
+        "Por três vezes,",
+        "Jesus perguntou a Pedro",
+        "se ele o amava.",
+        "E lhe confiou o cuidado de seu rebanho."
       ],
       "visual": "ai_scene",
-      "asset": "lote-sansao-jo/jo/shot-06.jpg",
+      "asset": "lote-ester-pedro/pedro/shot-06.jpg",
       "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "Ao final da história, Deus restaurou a vida de Jó. Sua jornada nos ensina que podemos buscar a Deus mesmo quando não entendemos a dor.",
-      "description": "Restauração de Jó.",
+      "narration": "Pedro recebeu uma nova missão. Seu erro não foi o fim da história. O perdão de Cristo abre caminho para recomeçar.",
+      "description": "Pedro recebe nova missão.",
       "cues": [
-        "Ao final da história,",
-        "Deus restaurou a vida de Jó.",
-        "Sua jornada nos ensina",
-        "que podemos buscar a Deus",
-        "mesmo quando não entendemos a dor."
+        "Pedro recebeu uma nova missão.",
+        "Seu erro não foi o fim da história.",
+        "O perdão de Cristo",
+        "abre caminho para recomeçar."
       ],
       "visual": "ai_scene",
-      "asset": "lote-sansao-jo/jo/shot-07.jpg",
+      "asset": "lote-ester-pedro/pedro/shot-07.jpg",
       "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
