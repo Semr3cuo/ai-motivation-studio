@@ -1,92 +1,94 @@
 {
-  "title": "O verdadeiro sentido do Natal",
-  "filename": "SISEON_O_verdadeiro_sentido_do_Natal.mp4",
+  "title": "Jonas e a segunda chance",
+  "filename": "SISEON_Jonas_e_a_segunda_chance.mp4",
+  "reference": "Jonas 1–3 | relato adaptado; versículo 1:17, Almeida 1911 (ortografia atualizada)",
   "shots": [
     {
-      "narration": "Naquela noite, perto de Belém, pastores guardavam seus rebanhos.",
-      "description": "Pastores cuidam dos rebanhos à noite.",
-      "visual": "ai_scene",
-      "asset": "lote-21dez/biblico/shot-01.jpg",
-      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 21/12/2026.",
+      "narration": "Deus chamou Jonas para anunciar sua palavra em Nínive. Mas Jonas embarcou na direção contrária.",
+      "description": "Jonas embarca para fugir.",
       "cues": [
-        "Naquela noite, perto de Belém,",
-        "pastores guardavam seus rebanhos."
-      ]
+        "Deus chamou Jonas",
+        "para anunciar sua palavra em Nínive.",
+        "Mas Jonas embarcou",
+        "na direção contrária."
+      ],
+      "visual": "ai_scene",
+      "asset": "lote-biblico-extra/jonas/shot-01.jpg",
+      "provenance": "Imagem cinematográfica original gerada por IA para esta tomada, 21/12/2026."
     },
     {
-      "narration": "De repente, um anjo do Senhor apareceu, e a glória de Deus os envolveu.",
-      "description": "O anjo aparece aos pastores.",
-      "visual": "ai_scene",
-      "asset": "lote-21dez/biblico/shot-02.jpg",
-      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 21/12/2026.",
+      "narration": "Durante a viagem, uma tempestade atingiu o navio, e os marinheiros temeram pela vida.",
+      "description": "Tempestade no mar.",
       "cues": [
-        "De repente, um anjo do Senhor",
-        "apareceu, e a glória de Deus",
-        "os envolveu."
-      ]
+        "Durante a viagem,",
+        "uma tempestade atingiu o navio,",
+        "e os marinheiros temeram pela vida."
+      ],
+      "visual": "ai_scene",
+      "asset": "lote-biblico-extra/jonas/shot-02.jpg",
+      "provenance": "Imagem cinematográfica original gerada por IA para esta tomada, 21/12/2026."
     },
     {
-      "narration": "Lucas dois, versículo onze: Que hoje, na cidade de Davi, vos nasceu o Salvador, que é Cristo, o Senhor.",
-      "description": "O anjo anuncia o nascimento de Jesus.",
-      "visual": "ai_scene",
-      "asset": "lote-21dez/biblico/shot-03.jpg",
-      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 21/12/2026.",
+      "narration": "Jonas reconheceu sua desobediência. Disse aos marinheiros que o lançassem ao mar.",
+      "description": "Jonas fala aos marinheiros.",
       "cues": [
-        "Lucas dois, versículo onze:",
-        "Que hoje, na cidade de Davi,",
-        "vos nasceu o Salvador,",
-        "que é Cristo, o Senhor."
-      ]
+        "Jonas reconheceu sua desobediência.",
+        "Disse aos marinheiros",
+        "que o lançassem ao mar."
+      ],
+      "visual": "ai_scene",
+      "asset": "lote-biblico-extra/jonas/shot-03.jpg",
+      "provenance": "Imagem cinematográfica original gerada por IA para esta tomada, 21/12/2026."
     },
     {
-      "narration": "Assim que os anjos se retiraram, os pastores partiram depressa para Belém.",
-      "description": "Pastores seguem para Belém.",
-      "visual": "ai_scene",
-      "asset": "lote-21dez/biblico/shot-04.jpg",
-      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 21/12/2026.",
+      "narration": "Jonas um, versículo dezessete: Preparou, pois, o Senhor um grande peixe, que tragasse a Jonas; e esteve Jonas três dias e três noites nas entranhas do peixe.",
+      "description": "Jonas e o grande peixe.",
       "cues": [
-        "Assim que os anjos se retiraram,",
-        "os pastores partiram depressa",
-        "para Belém."
-      ]
+        "Jonas um, versículo dezessete:",
+        "Preparou, pois, o Senhor",
+        "um grande peixe,",
+        "que tragasse a Jonas;",
+        "e esteve Jonas três dias e três noites",
+        "nas entranhas do peixe."
+      ],
+      "visual": "ai_scene",
+      "asset": "lote-biblico-extra/jonas/shot-04.jpg",
+      "provenance": "Imagem cinematográfica original gerada por IA para esta tomada, 21/12/2026."
     },
     {
-      "narration": "Encontraram Maria, José e o menino Jesus, deitado numa manjedoura.",
-      "description": "Pastores encontram Jesus na manjedoura.",
-      "visual": "ai_scene",
-      "asset": "lote-21dez/biblico/shot-05.jpg",
-      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 21/12/2026.",
+      "narration": "No ventre do peixe, Jonas orou ao Senhor, e Deus ouviu sua oração.",
+      "description": "Jonas ora.",
       "cues": [
-        "Encontraram Maria, José",
-        "e o menino Jesus,",
-        "deitado numa manjedoura."
-      ]
+        "No ventre do peixe,",
+        "Jonas orou ao Senhor,",
+        "e Deus ouviu sua oração."
+      ],
+      "visual": "ai_scene",
+      "asset": "lote-biblico-extra/jonas/shot-05.jpg",
+      "provenance": "Imagem cinematográfica original gerada por IA para esta tomada, 21/12/2026."
     },
     {
-      "narration": "O Salvador não nasceu cercado de riquezas, mas em humildade. Deus trouxe esperança ao mundo.",
-      "description": "Pastor contempla Jesus com gratidão.",
-      "visual": "ai_scene",
-      "asset": "lote-21dez/biblico/shot-06.jpg",
-      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 21/12/2026.",
+      "narration": "O Senhor o fez voltar à terra firme e lhe deu uma nova oportunidade.",
+      "description": "Jonas em terra firme.",
       "cues": [
-        "O Salvador não nasceu",
-        "cercado de riquezas,",
-        "mas em humildade.",
-        "Deus trouxe esperança ao mundo."
-      ]
+        "O Senhor o fez voltar à terra firme",
+        "e lhe deu uma nova oportunidade."
+      ],
+      "visual": "ai_scene",
+      "asset": "lote-biblico-extra/jonas/shot-06.jpg",
+      "provenance": "Imagem cinematográfica original gerada por IA para esta tomada, 21/12/2026."
     },
     {
-      "narration": "Os pastores divulgaram a notícia e glorificaram a Deus. Neste Natal, lembre-se de quem é o centro da celebração.",
-      "description": "Pastores compartilham a boa notícia.",
-      "visual": "ai_scene",
-      "asset": "lote-21dez/biblico/shot-07.jpg",
-      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 21/12/2026.",
+      "narration": "Dessa vez, Jonas foi a Nínive. A misericórdia de Deus nos chama a recomeçar.",
+      "description": "Jonas prega em Nínive.",
       "cues": [
-        "Os pastores divulgaram a notícia",
-        "e glorificaram a Deus.",
-        "Neste Natal, lembre-se de quem",
-        "é o centro da celebração."
-      ]
+        "Dessa vez, Jonas foi a Nínive.",
+        "A misericórdia de Deus",
+        "nos chama a recomeçar."
+      ],
+      "visual": "ai_scene",
+      "asset": "lote-biblico-extra/jonas/shot-07.jpg",
+      "provenance": "Imagem cinematográfica original gerada por IA para esta tomada, 21/12/2026."
     },
     {
       "narration": "Domine sua mente. Transforme sua vida.",
@@ -98,6 +100,5 @@
         "Transforme sua vida."
       ]
     }
-  ],
-  "reference": "Lucas 2:8–20 | relato adaptado; versículo 11, Almeida 1911 (ortografia atualizada)"
+  ]
 }
