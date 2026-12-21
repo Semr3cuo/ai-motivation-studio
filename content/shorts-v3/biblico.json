@@ -1,88 +1,91 @@
 {
-  "title": "Pedro caminha sobre as águas",
-  "filename": "SISEON_Pedro_caminha_sobre_as_aguas.mp4",
+  "title": "O verdadeiro sentido do Natal",
+  "filename": "SISEON_O_verdadeiro_sentido_do_Natal.mp4",
   "shots": [
     {
-      "narration": "Durante a noite, os discípulos enfrentavam uma tempestade no mar.",
-      "description": "Discípulos enfrentam vento e ondas dentro do barco.",
+      "narration": "Naquela noite, perto de Belém, pastores guardavam seus rebanhos.",
+      "description": "Pastores cuidam dos rebanhos à noite.",
       "visual": "ai_scene",
-      "asset": "lote-19dez/biblico/shot-01.jpg",
-      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 19/12/2026.",
+      "asset": "lote-21dez/biblico/shot-01.jpg",
+      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 21/12/2026.",
       "cues": [
-        "Durante a noite, os discípulos",
-        "enfrentavam uma tempestade no mar."
+        "Naquela noite, perto de Belém,",
+        "pastores guardavam seus rebanhos."
       ]
     },
     {
-      "narration": "Jesus aproximou-se deles, caminhando sobre as águas.",
-      "description": "Jesus caminhando sobre as águas.",
+      "narration": "De repente, um anjo do Senhor apareceu, e a glória de Deus os envolveu.",
+      "description": "O anjo aparece aos pastores.",
       "visual": "ai_scene",
-      "asset": "lote-19dez/biblico/shot-02.jpg",
-      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 19/12/2026.",
+      "asset": "lote-21dez/biblico/shot-02.jpg",
+      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 21/12/2026.",
       "cues": [
-        "Jesus aproximou-se deles,",
-        "caminhando sobre as águas."
+        "De repente, um anjo do Senhor",
+        "apareceu, e a glória de Deus",
+        "os envolveu."
       ]
     },
     {
-      "narration": "Pedro pediu para ir ao seu encontro. Jesus respondeu: Vem.",
-      "description": "Pedro chama Jesus, prestes a sair do barco.",
+      "narration": "Lucas dois, versículo onze: Que hoje, na cidade de Davi, vos nasceu o Salvador, que é Cristo, o Senhor.",
+      "description": "O anjo anuncia o nascimento de Jesus.",
       "visual": "ai_scene",
-      "asset": "lote-19dez/biblico/shot-03.jpg",
-      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 19/12/2026.",
+      "asset": "lote-21dez/biblico/shot-03.jpg",
+      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 21/12/2026.",
       "cues": [
-        "Pedro pediu para ir ao seu encontro.",
-        "Jesus respondeu: Vem."
+        "Lucas dois, versículo onze:",
+        "Que hoje, na cidade de Davi,",
+        "vos nasceu o Salvador,",
+        "que é Cristo, o Senhor."
       ]
     },
     {
-      "narration": "Pedro saiu do barco e caminhou sobre as águas.",
-      "description": "Pedro caminha sobre o mar em direção a Jesus.",
+      "narration": "Assim que os anjos se retiraram, os pastores partiram depressa para Belém.",
+      "description": "Pastores seguem para Belém.",
       "visual": "ai_scene",
-      "asset": "lote-19dez/biblico/shot-04.jpg",
-      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 19/12/2026.",
+      "asset": "lote-21dez/biblico/shot-04.jpg",
+      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 21/12/2026.",
       "cues": [
-        "Pedro saiu do barco e caminhou",
-        "sobre as águas."
+        "Assim que os anjos se retiraram,",
+        "os pastores partiram depressa",
+        "para Belém."
       ]
     },
     {
-      "narration": "Mas, ao sentir o vento, teve medo e começou a afundar. Senhor, salva-me!",
-      "description": "Pedro começa a afundar e pede socorro.",
+      "narration": "Encontraram Maria, José e o menino Jesus, deitado numa manjedoura.",
+      "description": "Pastores encontram Jesus na manjedoura.",
       "visual": "ai_scene",
-      "asset": "lote-19dez/biblico/shot-05.jpg",
-      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 19/12/2026.",
+      "asset": "lote-21dez/biblico/shot-05.jpg",
+      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 21/12/2026.",
       "cues": [
-        "Mas, ao sentir o vento, teve medo",
-        "e começou a afundar.",
-        "Senhor, salva-me!"
+        "Encontraram Maria, José",
+        "e o menino Jesus,",
+        "deitado numa manjedoura."
       ]
     },
     {
-      "narration": "Mateus quatorze, versículo trinta e um: E logo Jesus, estendendo a mão, segurou-o, e disse-lhe: Homem de pouca fé, por que duvidaste?",
-      "description": "Jesus estende a mão e segura Pedro.",
+      "narration": "O Salvador não nasceu cercado de riquezas, mas em humildade. Deus trouxe esperança ao mundo.",
+      "description": "Pastor contempla Jesus com gratidão.",
       "visual": "ai_scene",
-      "asset": "lote-19dez/biblico/shot-06.jpg",
-      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 19/12/2026.",
+      "asset": "lote-21dez/biblico/shot-06.jpg",
+      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 21/12/2026.",
       "cues": [
-        "Mateus quatorze, versículo trinta e um:",
-        "E logo Jesus, estendendo a mão,",
-        "segurou-o, e disse-lhe:",
-        "Homem de pouca fé,",
-        "por que duvidaste?"
+        "O Salvador não nasceu",
+        "cercado de riquezas,",
+        "mas em humildade.",
+        "Deus trouxe esperança ao mundo."
       ]
     },
     {
-      "narration": "Quando entraram no barco, o vento cessou. Não deixe o medo ser maior que sua fé.",
-      "description": "Pedro e Jesus voltam ao barco; o mar se acalma.",
+      "narration": "Os pastores divulgaram a notícia e glorificaram a Deus. Neste Natal, lembre-se de quem é o centro da celebração.",
+      "description": "Pastores compartilham a boa notícia.",
       "visual": "ai_scene",
-      "asset": "lote-19dez/biblico/shot-07.jpg",
-      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 19/12/2026.",
+      "asset": "lote-21dez/biblico/shot-07.jpg",
+      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 21/12/2026.",
       "cues": [
-        "Quando entraram no barco,",
-        "o vento cessou.",
-        "Não deixe o medo ser maior",
-        "que sua fé."
+        "Os pastores divulgaram a notícia",
+        "e glorificaram a Deus.",
+        "Neste Natal, lembre-se de quem",
+        "é o centro da celebração."
       ]
     },
     {
@@ -96,5 +99,5 @@
       ]
     }
   ],
-  "reference": "Mateus 14:22–33 | relato adaptado; versículo 31, Almeida 1911 (ortografia atualizada)"
+  "reference": "Lucas 2:8–20 | relato adaptado; versículo 11, Almeida 1911 (ortografia atualizada)"
 }
