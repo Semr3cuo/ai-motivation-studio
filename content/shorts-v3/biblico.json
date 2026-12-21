@@ -1,92 +1,93 @@
 {
-  "title": "O verdadeiro sentido do Natal",
-  "filename": "SISEON_O_verdadeiro_sentido_do_Natal.mp4",
+  "title": "José do Egito: a força do perdão",
+  "filename": "SISEON_Jose_do_Egito_A_forca_do_perdao.mp4",
+  "reference": "Gênesis 37–50 | relato adaptado; versículo 50:20, Almeida 1911 (ortografia atualizada)",
   "shots": [
     {
-      "narration": "Naquela noite, perto de Belém, pastores guardavam seus rebanhos.",
-      "description": "Pastores cuidam dos rebanhos à noite.",
-      "visual": "ai_scene",
-      "asset": "lote-21dez/biblico/shot-01.jpg",
-      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 21/12/2026.",
+      "narration": "José foi odiado pelos próprios irmãos, que tinham inveja dele.",
+      "description": "José e seus irmãos em Canaã.",
       "cues": [
-        "Naquela noite, perto de Belém,",
-        "pastores guardavam seus rebanhos."
-      ]
+        "José foi odiado",
+        "pelos próprios irmãos,",
+        "que tinham inveja dele."
+      ],
+      "visual": "ai_scene",
+      "asset": "lote-biblico-21/jose/shot-01.jpg",
+      "provenance": "Imagem cinematográfica original gerada por IA para esta tomada, 21/12/2026."
     },
     {
-      "narration": "De repente, um anjo do Senhor apareceu, e a glória de Deus os envolveu.",
-      "description": "O anjo aparece aos pastores.",
-      "visual": "ai_scene",
-      "asset": "lote-21dez/biblico/shot-02.jpg",
-      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 21/12/2026.",
+      "narration": "Lançado numa cisterna, foi vendido e levado ao Egito, longe de sua família.",
+      "description": "José sozinho numa cisterna.",
       "cues": [
-        "De repente, um anjo do Senhor",
-        "apareceu, e a glória de Deus",
-        "os envolveu."
-      ]
+        "Lançado numa cisterna,",
+        "foi vendido e levado ao Egito,",
+        "longe de sua família."
+      ],
+      "visual": "ai_scene",
+      "asset": "lote-biblico-21/jose/shot-02.jpg",
+      "provenance": "Imagem cinematográfica original gerada por IA para esta tomada, 21/12/2026."
     },
     {
-      "narration": "Lucas dois, versículo onze: Que hoje, na cidade de Davi, vos nasceu o Salvador, que é Cristo, o Senhor.",
-      "description": "O anjo anuncia o nascimento de Jesus.",
-      "visual": "ai_scene",
-      "asset": "lote-21dez/biblico/shot-03.jpg",
-      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 21/12/2026.",
+      "narration": "Mesmo preso injustamente, José não abandonou sua confiança em Deus.",
+      "description": "José permanece fiel na prisão.",
       "cues": [
-        "Lucas dois, versículo onze:",
-        "Que hoje, na cidade de Davi,",
-        "vos nasceu o Salvador,",
-        "que é Cristo, o Senhor."
-      ]
+        "Mesmo preso injustamente,",
+        "José não abandonou",
+        "sua confiança em Deus."
+      ],
+      "visual": "ai_scene",
+      "asset": "lote-biblico-21/jose/shot-03.jpg",
+      "provenance": "Imagem cinematográfica original gerada por IA para esta tomada, 21/12/2026."
     },
     {
-      "narration": "Assim que os anjos se retiraram, os pastores partiram depressa para Belém.",
-      "description": "Pastores seguem para Belém.",
-      "visual": "ai_scene",
-      "asset": "lote-21dez/biblico/shot-04.jpg",
-      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 21/12/2026.",
+      "narration": "Ao interpretar os sonhos de Faraó, tornou-se governador do Egito.",
+      "description": "José diante de Faraó.",
       "cues": [
-        "Assim que os anjos se retiraram,",
-        "os pastores partiram depressa",
-        "para Belém."
-      ]
+        "Ao interpretar os sonhos de Faraó,",
+        "tornou-se governador do Egito."
+      ],
+      "visual": "ai_scene",
+      "asset": "lote-biblico-21/jose/shot-04.jpg",
+      "provenance": "Imagem cinematográfica original gerada por IA para esta tomada, 21/12/2026."
     },
     {
-      "narration": "Encontraram Maria, José e o menino Jesus, deitado numa manjedoura.",
-      "description": "Pastores encontram Jesus na manjedoura.",
-      "visual": "ai_scene",
-      "asset": "lote-21dez/biblico/shot-05.jpg",
-      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 21/12/2026.",
+      "narration": "Preparou o país para a fome e ajudou a preservar muitas vidas.",
+      "description": "José organiza os estoques de grãos.",
       "cues": [
-        "Encontraram Maria, José",
-        "e o menino Jesus,",
-        "deitado numa manjedoura."
-      ]
+        "Preparou o país para a fome",
+        "e ajudou a preservar muitas vidas."
+      ],
+      "visual": "ai_scene",
+      "asset": "lote-biblico-21/jose/shot-05.jpg",
+      "provenance": "Imagem cinematográfica original gerada por IA para esta tomada, 21/12/2026."
     },
     {
-      "narration": "O Salvador não nasceu cercado de riquezas, mas em humildade. Deus trouxe esperança ao mundo.",
-      "description": "Pastor contempla Jesus com gratidão.",
-      "visual": "ai_scene",
-      "asset": "lote-21dez/biblico/shot-06.jpg",
-      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 21/12/2026.",
+      "narration": "Quando seus irmãos vieram buscar alimento, José poderia se vingar. Mas escolheu perdoar.",
+      "description": "José reencontra seus irmãos.",
       "cues": [
-        "O Salvador não nasceu",
-        "cercado de riquezas,",
-        "mas em humildade.",
-        "Deus trouxe esperança ao mundo."
-      ]
+        "Quando seus irmãos vieram",
+        "buscar alimento,",
+        "José poderia se vingar.",
+        "Mas escolheu perdoar."
+      ],
+      "visual": "ai_scene",
+      "asset": "lote-biblico-21/jose/shot-06.jpg",
+      "provenance": "Imagem cinematográfica original gerada por IA para esta tomada, 21/12/2026."
     },
     {
-      "narration": "Os pastores divulgaram a notícia e glorificaram a Deus. Neste Natal, lembre-se de quem é o centro da celebração.",
-      "description": "Pastores compartilham a boa notícia.",
-      "visual": "ai_scene",
-      "asset": "lote-21dez/biblico/shot-07.jpg",
-      "provenance": "Imagem cinematográfica original gerada por ImageGen para esta tomada, 21/12/2026.",
+      "narration": "Gênesis cinquenta, versículo vinte: Vós bem intentastes mal contra mim, porém Deus o intentou para bem, para fazer como está neste dia, para conservar em vida a um povo grande.",
+      "description": "José reconcilia-se com seus irmãos.",
       "cues": [
-        "Os pastores divulgaram a notícia",
-        "e glorificaram a Deus.",
-        "Neste Natal, lembre-se de quem",
-        "é o centro da celebração."
-      ]
+        "Gênesis cinquenta, versículo vinte:",
+        "Vós bem intentastes mal contra mim,",
+        "porém Deus o intentou para bem,",
+        "para fazer como está neste dia,",
+        "para conservar em vida",
+        "a um povo grande."
+      ],
+      "visual": "ai_scene",
+      "asset": "lote-biblico-21/jose/shot-07.jpg",
+      "provenance": "Imagem cinematográfica original gerada por IA para esta tomada, 21/12/2026."
     },
     {
       "narration": "Domine sua mente. Transforme sua vida.",
@@ -98,6 +99,5 @@
         "Transforme sua vida."
       ]
     }
-  ],
-  "reference": "Lucas 2:8–20 | relato adaptado; versículo 11, Almeida 1911 (ortografia atualizada)"
+  ]
 }
