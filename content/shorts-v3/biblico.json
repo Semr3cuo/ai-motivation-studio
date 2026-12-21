@@ -1,96 +1,92 @@
 {
-  "title": "Jó: a fé em meio ao sofrimento",
-  "filename": "SISEON_Jo_A_fe_em_meio_ao_sofrimento.mp4",
-  "reference": "Jó 1–42 | relato adaptado; Jó 1:21, Almeida 1911 (ortografia atualizada)",
+  "title": "Ester: coragem para salvar seu povo",
+  "filename": "SISEON_Ester_A_coragem_que_salvou_seu_povo.mp4",
+  "reference": "Ester 3–8 | relato adaptado; Ester 8:16, Almeida 1911 (ortografia atualizada)",
   "shots": [
     {
-      "narration": "Jó era um homem íntegro que temia a Deus. Mas sua vida mudou quando chegaram as provações.",
-      "description": "Jó vive com integridade.",
+      "narration": "Ester tornou-se rainha da Pérsia, mas sua maior missão ainda estava por vir.",
+      "description": "Ester no palácio.",
       "cues": [
-        "Jó era um homem íntegro",
-        "que temia a Deus.",
-        "Mas sua vida mudou",
-        "quando chegaram as provações."
+        "Ester tornou-se rainha da Pérsia,",
+        "mas sua maior missão",
+        "ainda estava por vir."
       ],
       "visual": "ai_scene",
-      "asset": "lote-sansao-jo/jo/shot-01.jpg",
+      "asset": "lote-ester-pedro/ester/shot-01.jpg",
       "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "Em um só dia, perdeu seus bens e recebeu a notícia da morte de seus filhos.",
-      "description": "Mensageiro entrega notícia trágica.",
+      "narration": "Hamã tramou a destruição dos judeus. Mardoqueu soube do decreto e pediu ajuda à rainha.",
+      "description": "Mardoqueu recebe a notícia.",
       "cues": [
-        "Em um só dia,",
-        "perdeu seus bens",
-        "e recebeu a notícia",
-        "da morte de seus filhos."
+        "Hamã tramou a destruição dos judeus.",
+        "Mardoqueu soube do decreto",
+        "e pediu ajuda à rainha."
       ],
       "visual": "ai_scene",
-      "asset": "lote-sansao-jo/jo/shot-02.jpg",
+      "asset": "lote-ester-pedro/ester/shot-02.jpg",
       "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "Mesmo em profunda tristeza, Jó se prostrou e adorou a Deus.",
-      "description": "Jó sofre suas perdas.",
+      "narration": "Ester sabia que entrar na presença do rei sem ser chamada poderia custar sua própria vida.",
+      "description": "Ester recebe mensagem de Mardoqueu.",
       "cues": [
-        "Mesmo em profunda tristeza,",
-        "Jó se prostrou e adorou a Deus."
+        "Ester sabia que entrar",
+        "na presença do rei sem ser chamada",
+        "poderia custar sua própria vida."
       ],
       "visual": "ai_scene",
-      "asset": "lote-sansao-jo/jo/shot-03.jpg",
+      "asset": "lote-ester-pedro/ester/shot-03.jpg",
       "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "Jó um, versículo vinte e um: E disse: Nu saí do ventre de minha mãe, e nu tornarei para lá; o Senhor o deu, e o Senhor o tomou: bendito seja o nome do Senhor.",
-      "description": "Jó adora a Deus.",
+      "narration": "Ela pediu que seu povo jejuasse e decidiu enfrentar o perigo, mesmo sem saber se sobreviveria.",
+      "description": "Ester se prepara com suas servas.",
       "cues": [
-        "Jó um, versículo vinte e um:",
-        "E disse: Nu saí do ventre de minha mãe,",
-        "e nu tornarei para lá;",
-        "o Senhor o deu,",
-        "e o Senhor o tomou:",
-        "bendito seja o nome do Senhor."
+        "Ela pediu que seu povo jejuasse",
+        "e decidiu enfrentar o perigo,",
+        "mesmo sem saber se sobreviveria."
       ],
       "visual": "ai_scene",
-      "asset": "lote-sansao-jo/jo/shot-04.jpg",
+      "asset": "lote-ester-pedro/ester/shot-04.jpg",
       "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "Jó também sofreu com enfermidades. Seus amigos vieram consolá-lo, mas nem sempre entenderam sua dor.",
-      "description": "Jó conversa com amigos.",
+      "narration": "Ao entrar no palácio, Ester encontrou favor diante do rei, que lhe estendeu o cetro de ouro.",
+      "description": "Ester diante de Assuero.",
       "cues": [
-        "Jó também sofreu com enfermidades.",
-        "Seus amigos vieram consolá-lo,",
-        "mas nem sempre entenderam sua dor."
+        "Ao entrar no palácio,",
+        "Ester encontrou favor diante do rei,",
+        "que lhe estendeu o cetro de ouro."
       ],
       "visual": "ai_scene",
-      "asset": "lote-sansao-jo/jo/shot-05.jpg",
+      "asset": "lote-ester-pedro/ester/shot-05.jpg",
       "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "Deus falou a Jó do meio de um redemoinho. Jó reconheceu a grandeza do Senhor.",
-      "description": "Deus fala a Jó do redemoinho.",
+      "narration": "Durante um banquete, revelou a ameaça contra seu povo. O rei ouviu seu pedido e permitiu que os judeus se defendessem.",
+      "description": "Ester revela a ameaça no banquete.",
       "cues": [
-        "Deus falou a Jó",
-        "do meio de um redemoinho.",
-        "Jó reconheceu a grandeza do Senhor."
+        "Durante um banquete,",
+        "revelou a ameaça contra seu povo.",
+        "O rei ouviu seu pedido",
+        "e permitiu que os judeus se defendessem."
       ],
       "visual": "ai_scene",
-      "asset": "lote-sansao-jo/jo/shot-06.jpg",
+      "asset": "lote-ester-pedro/ester/shot-06.jpg",
       "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "Ao final da história, Deus restaurou a vida de Jó. Sua jornada nos ensina que podemos buscar a Deus mesmo quando não entendemos a dor.",
-      "description": "Restauração de Jó.",
+      "narration": "Ester oito, versículo dezesseis: E para os judeus houve luz, e alegria, e gozo, e honra. Coragem é agir mesmo diante do medo.",
+      "description": "Livramento dos judeus.",
       "cues": [
-        "Ao final da história,",
-        "Deus restaurou a vida de Jó.",
-        "Sua jornada nos ensina",
-        "que podemos buscar a Deus",
-        "mesmo quando não entendemos a dor."
+        "Ester oito, versículo dezesseis:",
+        "E para os judeus houve luz,",
+        "e alegria, e gozo, e honra.",
+        "Coragem é agir mesmo diante do medo."
       ],
       "visual": "ai_scene",
-      "asset": "lote-sansao-jo/jo/shot-07.jpg",
+      "asset": "lote-ester-pedro/ester/shot-07.jpg",
       "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
