@@ -1,0 +1,106 @@
+[
+  {
+    "slug": "disciplina",
+    "title": "Faça mesmo sem vontade",
+    "filename": "SISEON_Faca_mesmo_sem_vontade.mp4",
+    "reference": "",
+    "description": "Motivação original sobre disciplina e pequenas decisões. Sem versículos bíblicos.",
+    "scenes": [
+      {
+        "visual": "Protagonista sentado na beira da cama ao amanhecer, abatido, celular na mão",
+        "lines": [
+          "A sua vida não muda com uma promessa.",
+          "Muda quando você faz o que prometeu."
+        ]
+      },
+      {
+        "visual": "Protagonista diante de uma mesa de estudos cheia de tarefas, encara uma página em branco",
+        "lines": [
+          "Você sabe o que precisa fazer.",
+          "Mas espera o dia perfeito para começar."
+        ]
+      },
+      {
+        "visual": "Protagonista observa o relógio da cozinha à noite, sozinho, celular virado para baixo",
+        "lines": [
+          "E cada adiamento tem um preço.",
+          "Seu tempo não volta."
+        ]
+      },
+      {
+        "visual": "Protagonista coloca tênis de corrida e amarra os cadarços, decisão no rosto",
+        "lines": [
+          "Não espere sentir vontade.",
+          "Escolha uma tarefa. Faça por dez minutos."
+        ]
+      },
+      {
+        "visual": "Protagonista concentrado estudando em mesa simples, caderno aberto, sem distração",
+        "lines": [
+          "A disciplina nasce quando a escolha se repete.",
+          "Mesmo quando ninguém está olhando."
+        ]
+      },
+      {
+        "visual": "Protagonista caminhando com postura decidida pela rua ao amanhecer, luz quente no rosto",
+        "lines": [
+          "Você não precisa vencer tudo hoje.",
+          "Precisa cumprir o próximo passo.",
+          "Faça mesmo sem vontade. Comece agora."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "tempestade",
+    "title": "Jesus acalma a tempestade",
+    "filename": "SISEON_Jesus_acalma_a_tempestade.mp4",
+    "reference": "Marcos 4:35–41",
+    "description": "Relato narrativo de Marcos 4:35–41, baseado na Almeida 1911. Reconstituição artística; não é transcrição literal.",
+    "scenes": [
+      {
+        "visual": "Jesus e discípulos embarcam em barco pesqueiro de madeira ao entardecer, mar da Galileia",
+        "lines": [
+          "Ao cair da tarde, Jesus disse aos discípulos",
+          "que atravessassem para o outro lado."
+        ]
+      },
+      {
+        "visual": "Barco no meio de tempestade, ondas entrando na madeira, discípulos em perigo",
+        "lines": [
+          "Mas um grande temporal se levantou.",
+          "As ondas batiam no barco, que se enchia de água."
+        ]
+      },
+      {
+        "visual": "Jesus dormindo na popa sobre uma almofada simples enquanto homens assustados o acordam",
+        "lines": [
+          "Jesus dormia na popa, sobre uma almofada.",
+          "Os discípulos o acordaram, temendo perecer."
+        ]
+      },
+      {
+        "visual": "Jesus em pé na embarcação, mão erguida com serenidade, repreende vento e mar",
+        "lines": [
+          "Jesus se levantou, repreendeu o vento",
+          "e ordenou que o mar se aquietasse."
+        ]
+      },
+      {
+        "visual": "O vento para, água lisa, discípulos molhados observam espantados",
+        "lines": [
+          "O vento cessou, e houve grande bonança.",
+          "Então Jesus perguntou por que estavam tão temerosos."
+        ]
+      },
+      {
+        "visual": "Jesus sereno e discípulos espantados no barco, horizonte calmo e luz suave",
+        "lines": [
+          "Admirados, eles se perguntaram quem era aquele",
+          "a quem até o vento e o mar obedeciam.",
+          "Marcos, capítulo quatro, versículos trinta e cinco a quarenta e um."
+        ]
+      }
+    ]
+  }
+]
