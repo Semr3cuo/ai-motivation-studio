@@ -1,0 +1,61 @@
+name: SISEON biblical narration drafts 2026-12-22 (no upload)
+on:
+  push:
+    branches: ['drafts/siseon-biblical-2026-12-22']
+    paths: ['.github/workflows/siseon-biblical-narration-2026-12-22.yml']
+permissions:
+  contents: read
+jobs:
+  narration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install approved voice dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg espeak-ng libsndfile1
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install 'kokoro==0.9.4' 'misaki[pt]' soundfile numpy
+      - name: Generate approved Oratoria Impacto 7.0 narration only
+        run: |
+          python - <<'PY'
+          import sys, json
+          from pathlib import Path
+          import numpy as np
+          import soundfile as sf
+          sys.path.insert(0,'scripts')
+          from voice_impacto7 import speech_v7
+          root=Path('draft-narration')
+          root.mkdir(exist_ok=True)
+          stories=json.loads(Path('content/drafts/siseon-biblical-2026-12-22.json').read_text())
+          for story in stories:
+              entries=[(i, line) for i, scene in enumerate(story['scenes']) for line in scene['lines']]
+              sounds=speech_v7([line for _,line in entries], 'monday')
+              elapsed=0
+              timeline=[]
+              chunks=[]
+              for index, ((scene,line),(wav,duration,pause,profile)) in enumerate(zip(entries,sounds)):
+                  signal,sr=sf.read(wav,dtype='float32')
+                  assert sr==48000 and signal.ndim==1
+                  # One restrained pause after each phrase. Extend scene changes only slightly.
+                  if index+1 < len(entries) and entries[index+1][0] != scene: pause=max(.26,pause)
+                  n=int(round(sr*pause))
+                  start=elapsed/sr
+                  chunks.extend((signal,np.zeros(n,dtype=np.float32)))
+                  elapsed+=len(signal)+n
+                  timeline.append({'scene':scene,'text':line,'start':start,'end':elapsed/sr})
+              slug=story['slug']
+              sf.write(root/(slug+'.wav'),np.concatenate(chunks),48000,subtype='PCM_16')
+              (root/(slug+'.json')).write_text(json.dumps(timeline,ensure_ascii=False,indent=2))
+              print(slug,elapsed/sr,'seconds')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: siseon-biblical-narrations-2026-12-22
+          path: draft-narration/
+          retention-days: 7
+          if-no-files-found: error
