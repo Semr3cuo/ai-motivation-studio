@@ -1,0 +1,89 @@
+{
+  "title": "O preço da sua atenção",
+  "filename": "SISEON_O_preco_da_sua_atencao.mp4",
+  "reference": "Roteiro motivacional original em português brasileiro, sem referência bíblica.",
+  "shots": [
+    {
+      "narration": "Seu celular não rouba apenas alguns minutos. Ele pode fragmentar a sua atenção durante o dia inteiro.",
+      "cues": [
+        "Seu celular não rouba apenas alguns minutos.",
+        "Ele pode fragmentar a sua atenção",
+        "durante o dia inteiro."
+      ],
+      "description": "Seu celular não rouba apenas alguns minutos.",
+      "visual": "ai_scene",
+      "asset": "lote-10/atencao/shot-01.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Você começa o dia consumindo a vida de outras pessoas, antes de viver a sua.",
+      "cues": [
+        "Você começa o dia consumindo",
+        "a vida de outras pessoas,",
+        "antes de viver a sua."
+      ],
+      "description": "Você começa o dia consumindo",
+      "visual": "ai_scene",
+      "asset": "lote-10/atencao/shot-02.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Quando chega a hora de criar, sua mente está acostumada a trocar de estímulo a cada instante.",
+      "cues": [
+        "Quando chega a hora de criar,",
+        "sua mente está acostumada a trocar de estímulo",
+        "a cada instante."
+      ],
+      "description": "Quando chega a hora de criar,",
+      "visual": "ai_scene",
+      "asset": "lote-10/atencao/shot-03.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Guarde o celular por um período. Escolha uma atividade e permaneça nela.",
+      "cues": [
+        "Guarde o celular por um período.",
+        "Escolha uma atividade",
+        "e permaneça nela."
+      ],
+      "description": "Guarde o celular por um período.",
+      "visual": "ai_scene",
+      "asset": "lote-10/atencao/shot-04.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "No começo, o silêncio incomoda. Com a prática, você aprende a sustentar o foco.",
+      "cues": [
+        "No começo, o silêncio incomoda.",
+        "Com a prática, você aprende",
+        "a sustentar o foco."
+      ],
+      "description": "No começo, o silêncio incomoda.",
+      "visual": "ai_scene",
+      "asset": "lote-10/atencao/shot-05.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "A atenção é sua. Use-a onde existe significado, em vez de entregá-la a cada notificação.",
+      "cues": [
+        "A atenção é sua.",
+        "Use-a onde existe significado,",
+        "em vez de entregá-la a cada notificação."
+      ],
+      "description": "A atenção é sua.",
+      "visual": "ai_scene",
+      "asset": "lote-10/atencao/shot-06.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Domine sua mente. Transforme sua vida.",
+      "description": "Identidade oficial SISEON.",
+      "visual": "brand",
+      "asset": "brand/siseon-logo.jpg",
+      "cues": [
+        "Domine sua mente.",
+        "Transforme sua vida."
+      ]
+    }
+  ]
+}
