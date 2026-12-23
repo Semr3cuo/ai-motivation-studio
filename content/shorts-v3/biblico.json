@@ -1,92 +1,94 @@
 {
-  "title": "Ester: coragem para salvar seu povo",
-  "filename": "SISEON_Ester_A_coragem_que_salvou_seu_povo.mp4",
-  "reference": "Ester 3–8 | relato adaptado; Ester 8:16, Almeida 1911 (ortografia atualizada)",
+  "title": "O filho pródigo: o poder do perdão",
+  "filename": "SISEON_O_filho_prodigo_O_poder_do_perdao.mp4",
+  "reference": "Lucas 15:11–32 | parábola adaptada; Lucas 15:24, Almeida Revista e Corrigida (2009)",
   "shots": [
     {
-      "narration": "Ester tornou-se rainha da Pérsia, mas sua maior missão ainda estava por vir.",
-      "description": "Ester no palácio.",
+      "narration": "Jesus contou a história de um filho que pediu ao pai a parte da herança que lhe cabia.",
+      "description": "O filho pede sua herança.",
       "cues": [
-        "Ester tornou-se rainha da Pérsia,",
-        "mas sua maior missão",
-        "ainda estava por vir."
+        "Jesus contou a história de um filho",
+        "que pediu ao pai",
+        "a parte da herança que lhe cabia."
       ],
       "visual": "ai_scene",
-      "asset": "lote-ester-pedro/ester/shot-01.jpg",
+      "asset": "lote-elias-prodigo/prodigo/shot-01.jpg",
       "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "Hamã tramou a destruição dos judeus. Mardoqueu soube do decreto e pediu ajuda à rainha.",
-      "description": "Mardoqueu recebe a notícia.",
+      "narration": "Ele partiu para uma terra distante, deixando para trás a casa do pai.",
+      "description": "O filho parte de casa.",
       "cues": [
-        "Hamã tramou a destruição dos judeus.",
-        "Mardoqueu soube do decreto",
-        "e pediu ajuda à rainha."
+        "Ele partiu para uma terra distante,",
+        "deixando para trás a casa do pai."
       ],
       "visual": "ai_scene",
-      "asset": "lote-ester-pedro/ester/shot-02.jpg",
+      "asset": "lote-elias-prodigo/prodigo/shot-02.jpg",
       "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "Ester sabia que entrar na presença do rei sem ser chamada poderia custar sua própria vida.",
-      "description": "Ester recebe mensagem de Mardoqueu.",
+      "narration": "Ali desperdiçou tudo em uma vida sem limites. Quando chegou a fome, não lhe restava nada.",
+      "description": "Desperdiça os bens.",
       "cues": [
-        "Ester sabia que entrar",
-        "na presença do rei sem ser chamada",
-        "poderia custar sua própria vida."
+        "Ali desperdiçou tudo",
+        "em uma vida sem limites.",
+        "Quando chegou a fome,",
+        "não lhe restava nada."
       ],
       "visual": "ai_scene",
-      "asset": "lote-ester-pedro/ester/shot-03.jpg",
+      "asset": "lote-elias-prodigo/prodigo/shot-03.jpg",
       "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "Ela pediu que seu povo jejuasse e decidiu enfrentar o perigo, mesmo sem saber se sobreviveria.",
-      "description": "Ester se prepara com suas servas.",
+      "narration": "Faminto, começou a cuidar de porcos. Lembrou-se de que até os empregados de seu pai tinham pão.",
+      "description": "Sofre fome e necessidade.",
       "cues": [
-        "Ela pediu que seu povo jejuasse",
-        "e decidiu enfrentar o perigo,",
-        "mesmo sem saber se sobreviveria."
+        "Faminto, começou a cuidar de porcos.",
+        "Lembrou-se de que até os empregados",
+        "de seu pai tinham pão."
       ],
       "visual": "ai_scene",
-      "asset": "lote-ester-pedro/ester/shot-04.jpg",
+      "asset": "lote-elias-prodigo/prodigo/shot-04.jpg",
       "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "Ao entrar no palácio, Ester encontrou favor diante do rei, que lhe estendeu o cetro de ouro.",
-      "description": "Ester diante de Assuero.",
+      "narration": "Reconheceu seu erro e decidiu voltar para casa, disposto a ser tratado como servo.",
+      "description": "Retorna para casa.",
       "cues": [
-        "Ao entrar no palácio,",
-        "Ester encontrou favor diante do rei,",
-        "que lhe estendeu o cetro de ouro."
+        "Reconheceu seu erro",
+        "e decidiu voltar para casa,",
+        "disposto a ser tratado como servo."
       ],
       "visual": "ai_scene",
-      "asset": "lote-ester-pedro/ester/shot-05.jpg",
+      "asset": "lote-elias-prodigo/prodigo/shot-05.jpg",
       "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "Durante um banquete, revelou a ameaça contra seu povo. O rei ouviu seu pedido e permitiu que os judeus se defendessem.",
-      "description": "Ester revela a ameaça no banquete.",
+      "narration": "Seu pai o viu de longe, correu ao seu encontro e o recebeu com um abraço.",
+      "description": "O pai o acolhe.",
       "cues": [
-        "Durante um banquete,",
-        "revelou a ameaça contra seu povo.",
-        "O rei ouviu seu pedido",
-        "e permitiu que os judeus se defendessem."
+        "Seu pai o viu de longe,",
+        "correu ao seu encontro",
+        "e o recebeu com um abraço."
       ],
       "visual": "ai_scene",
-      "asset": "lote-ester-pedro/ester/shot-06.jpg",
+      "asset": "lote-elias-prodigo/prodigo/shot-06.jpg",
       "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "Ester oito, versículo dezesseis: E para os judeus houve luz, e alegria, e gozo, e honra. Coragem é agir mesmo diante do medo.",
-      "description": "Livramento dos judeus.",
+      "narration": "Lucas quinze, versículo vinte e quatro: Porque este meu filho estava morto e reviveu; tinha-se perdido e foi achado. E começaram a alegrar-se. Deus nos chama ao arrependimento e nos oferece misericórdia.",
+      "description": "Alegria e perdão.",
       "cues": [
-        "Ester oito, versículo dezesseis:",
-        "E para os judeus houve luz,",
-        "e alegria, e gozo, e honra.",
-        "Coragem é agir mesmo diante do medo."
+        "Lucas quinze, versículo vinte e quatro:",
+        "Porque este meu filho estava morto",
+        "e reviveu; tinha-se perdido",
+        "e foi achado.",
+        "E começaram a alegrar-se.",
+        "Deus nos chama ao arrependimento",
+        "e nos oferece misericórdia."
       ],
       "visual": "ai_scene",
-      "asset": "lote-ester-pedro/ester/shot-07.jpg",
+      "asset": "lote-elias-prodigo/prodigo/shot-07.jpg",
       "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
