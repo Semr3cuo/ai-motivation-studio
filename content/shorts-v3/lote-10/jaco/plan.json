@@ -1,0 +1,88 @@
+{
+  "title": "Jacó e a escada celestial",
+  "filename": "SISEON_Jaco_e_a_escada_celestial.mp4",
+  "reference": "Gênesis 28:10–22; 28:16 | relato adaptado, Almeida Revista e Corrigida",
+  "shots": [
+    {
+      "narration": "Jacó deixou Berseba e seguiu sozinho em direção a Harã.",
+      "cues": [
+        "Jacó deixou Berseba",
+        "e seguiu sozinho em direção a Harã."
+      ],
+      "description": "Jacó deixou Berseba",
+      "visual": "ai_scene",
+      "asset": "lote-10/jaco/shot-01.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Ao anoitecer, parou em um lugar deserto. Usou uma pedra como travesseiro e adormeceu.",
+      "cues": [
+        "Ao anoitecer, parou em um lugar deserto.",
+        "Usou uma pedra como travesseiro",
+        "e adormeceu."
+      ],
+      "description": "Ao anoitecer, parou em um lugar deserto.",
+      "visual": "ai_scene",
+      "asset": "lote-10/jaco/shot-02.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Em sonho, viu uma escada que alcançava os céus. Anjos subiam e desciam sobre ela.",
+      "cues": [
+        "Em sonho, viu uma escada",
+        "que alcançava os céus.",
+        "Anjos subiam e desciam sobre ela."
+      ],
+      "description": "Em sonho, viu uma escada",
+      "visual": "ai_scene",
+      "asset": "lote-10/jaco/shot-03.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "O Senhor prometeu estar com Jacó e guardá-lo em sua jornada.",
+      "cues": [
+        "O Senhor prometeu estar com Jacó",
+        "e guardá-lo em sua jornada."
+      ],
+      "description": "O Senhor prometeu estar com Jacó",
+      "visual": "ai_scene",
+      "asset": "lote-10/jaco/shot-04.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Ao despertar, ele ergueu a pedra e derramou azeite sobre ela. Chamou aquele lugar Betel.",
+      "cues": [
+        "Ao despertar, ele ergueu a pedra",
+        "e derramou azeite sobre ela.",
+        "Chamou aquele lugar Betel."
+      ],
+      "description": "Ao despertar, ele ergueu a pedra",
+      "visual": "ai_scene",
+      "asset": "lote-10/jaco/shot-05.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Gênesis vinte e oito, dezesseis: Acordado, pois, Jacó do seu sono, disse: Na verdade o Senhor está neste lugar, e eu não o sabia.",
+      "cues": [
+        "Gênesis vinte e oito, dezesseis:",
+        "Acordado, pois, Jacó do seu sono, disse:",
+        "Na verdade o Senhor está neste lugar,",
+        "e eu não o sabia."
+      ],
+      "description": "Gênesis vinte e oito, dezesseis:",
+      "visual": "ai_scene",
+      "asset": "lote-10/jaco/shot-06.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Domine sua mente. Transforme sua vida.",
+      "description": "Identidade oficial SISEON.",
+      "visual": "brand",
+      "asset": "brand/siseon-logo.jpg",
+      "cues": [
+        "Domine sua mente.",
+        "Transforme sua vida."
+      ]
+    }
+  ]
+}
