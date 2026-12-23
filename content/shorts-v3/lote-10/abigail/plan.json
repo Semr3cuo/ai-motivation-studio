@@ -1,0 +1,90 @@
+{
+  "title": "Abigail: a sabedoria que evitou um conflito",
+  "filename": "SISEON_Abigail_A_sabedoria_que_evitou_o_conflito.mp4",
+  "reference": "1 Samuel 25; 25:33 | relato adaptado, Almeida Revista e Atualizada",
+  "shots": [
+    {
+      "narration": "Nabal desprezou os mensageiros de Davi. Quando Abigail soube da notícia, entendeu a gravidade da situação.",
+      "cues": [
+        "Nabal desprezou os mensageiros de Davi.",
+        "Quando Abigail soube da notícia,",
+        "entendeu a gravidade da situação."
+      ],
+      "description": "Nabal desprezou os mensageiros de Davi.",
+      "visual": "ai_scene",
+      "asset": "lote-10/abigail/shot-01.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Ela preparou alimentos e provisões para levar a Davi, sem contar ao marido.",
+      "cues": [
+        "Ela preparou alimentos e provisões",
+        "para levar a Davi,",
+        "sem contar ao marido."
+      ],
+      "description": "Ela preparou alimentos e provisões",
+      "visual": "ai_scene",
+      "asset": "lote-10/abigail/shot-02.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Abigail partiu ao encontro dele, decidida a impedir uma tragédia.",
+      "cues": [
+        "Abigail partiu ao encontro dele,",
+        "decidida a impedir uma tragédia."
+      ],
+      "description": "Abigail partiu ao encontro dele,",
+      "visual": "ai_scene",
+      "asset": "lote-10/abigail/shot-03.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Ao encontrá-lo, prostrou-se e pediu que Davi não se vingasse com as próprias mãos.",
+      "cues": [
+        "Ao encontrá-lo, prostrou-se",
+        "e pediu que Davi não se vingasse",
+        "com as próprias mãos."
+      ],
+      "description": "Ao encontrá-lo, prostrou-se",
+      "visual": "ai_scene",
+      "asset": "lote-10/abigail/shot-04.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Primeiro Samuel vinte e cinco, trinta e três: Bendita seja a tua prudência, e bendita sejas tu mesma, que hoje me tolheste de derramar sangue e de que por minha própria mão me vingasse.",
+      "cues": [
+        "Primeiro Samuel vinte e cinco, trinta e três:",
+        "Bendita seja a tua prudência,",
+        "e bendita sejas tu mesma,",
+        "que hoje me tolheste de derramar sangue",
+        "e de que por minha própria mão me vingasse."
+      ],
+      "description": "Primeiro Samuel vinte e cinco, trinta e três:",
+      "visual": "ai_scene",
+      "asset": "lote-10/abigail/shot-05.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Davi aceitou os presentes e desistiu da vingança. A sabedoria de Abigail evitou um conflito.",
+      "cues": [
+        "Davi aceitou os presentes",
+        "e desistiu da vingança.",
+        "A sabedoria de Abigail evitou um conflito."
+      ],
+      "description": "Davi aceitou os presentes",
+      "visual": "ai_scene",
+      "asset": "lote-10/abigail/shot-06.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Domine sua mente. Transforme sua vida.",
+      "description": "Identidade oficial SISEON.",
+      "visual": "brand",
+      "asset": "brand/siseon-logo.jpg",
+      "cues": [
+        "Domine sua mente.",
+        "Transforme sua vida."
+      ]
+    }
+  ]
+}
