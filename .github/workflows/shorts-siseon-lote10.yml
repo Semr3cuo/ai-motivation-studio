@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        story: [paes, samaritano]
+        story: [josue, tempestade, mulher]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
