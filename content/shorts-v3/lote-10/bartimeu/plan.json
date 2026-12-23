@@ -1,0 +1,87 @@
+{
+  "title": "Bartimeu: a fé que não se calou",
+  "filename": "SISEON_Bartimeu_A_fe_que_nao_se_calou.mp4",
+  "reference": "Marcos 10:46–52; 10:52 | relato adaptado, Almeida Revista e Atualizada",
+  "shots": [
+    {
+      "narration": "Bartimeu era cego e pedia esmolas à beira do caminho nas proximidades de Jericó.",
+      "cues": [
+        "Bartimeu era cego",
+        "e pedia esmolas à beira do caminho",
+        "nas proximidades de Jericó."
+      ],
+      "description": "Bartimeu era cego",
+      "visual": "ai_scene",
+      "asset": "lote-10/bartimeu/shot-01.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Ao ouvir que Jesus passava, começou a clamar por misericórdia.",
+      "cues": [
+        "Ao ouvir que Jesus passava,",
+        "começou a clamar por misericórdia."
+      ],
+      "description": "Ao ouvir que Jesus passava,",
+      "visual": "ai_scene",
+      "asset": "lote-10/bartimeu/shot-02.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "A multidão tentava silenciá-lo, mas Bartimeu clamava ainda mais.",
+      "cues": [
+        "A multidão tentava silenciá-lo,",
+        "mas Bartimeu clamava ainda mais."
+      ],
+      "description": "A multidão tentava silenciá-lo,",
+      "visual": "ai_scene",
+      "asset": "lote-10/bartimeu/shot-03.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Jesus parou e pediu que o chamassem. Bartimeu lançou sua capa de lado e foi ao encontro dele.",
+      "cues": [
+        "Jesus parou e pediu que o chamassem.",
+        "Bartimeu lançou sua capa de lado",
+        "e foi ao encontro dele."
+      ],
+      "description": "Jesus parou e pediu que o chamassem.",
+      "visual": "ai_scene",
+      "asset": "lote-10/bartimeu/shot-04.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Jesus perguntou o que ele desejava. Bartimeu pediu que recuperasse a visão.",
+      "cues": [
+        "Jesus perguntou o que ele desejava.",
+        "Bartimeu pediu que recuperasse a visão."
+      ],
+      "description": "Jesus perguntou o que ele desejava.",
+      "visual": "ai_scene",
+      "asset": "lote-10/bartimeu/shot-05.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Marcos dez, cinquenta e dois: Então, Jesus lhe disse: Vai, a tua fé te salvou. E imediatamente tornou a ver e seguia a Jesus estrada fora.",
+      "cues": [
+        "Marcos dez, cinquenta e dois:",
+        "Então, Jesus lhe disse: Vai, a tua fé te salvou.",
+        "E imediatamente tornou a ver",
+        "e seguia a Jesus estrada fora."
+      ],
+      "description": "Marcos dez, cinquenta e dois:",
+      "visual": "ai_scene",
+      "asset": "lote-10/bartimeu/shot-06.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Domine sua mente. Transforme sua vida.",
+      "description": "Identidade oficial SISEON.",
+      "visual": "brand",
+      "asset": "brand/siseon-logo.jpg",
+      "cues": [
+        "Domine sua mente.",
+        "Transforme sua vida."
+      ]
+    }
+  ]
+}
