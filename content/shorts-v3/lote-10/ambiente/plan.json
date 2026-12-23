@@ -1,0 +1,86 @@
+{
+  "title": "Seu ambiente molda suas escolhas",
+  "filename": "SISEON_Seu_ambiente_molda_suas_escolhas.mp4",
+  "reference": "Roteiro motivacional original em português brasileiro, sem referência bíblica.",
+  "shots": [
+    {
+      "narration": "Olhe para as pessoas com quem você divide seus dias. As conversas também moldam suas escolhas.",
+      "cues": [
+        "Olhe para as pessoas",
+        "com quem você divide seus dias.",
+        "As conversas também moldam suas escolhas."
+      ],
+      "description": "Olhe para as pessoas",
+      "visual": "ai_scene",
+      "asset": "lote-10/ambiente/shot-01.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Se tudo ao seu redor convida à distração, concentrar-se fica mais difícil.",
+      "cues": [
+        "Se tudo ao seu redor convida à distração,",
+        "concentrar-se fica mais difícil."
+      ],
+      "description": "Se tudo ao seu redor convida à distração,",
+      "visual": "ai_scene",
+      "asset": "lote-10/ambiente/shot-02.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Não precisa abandonar ninguém por pensar diferente. Mas você pode escolher onde coloca sua energia.",
+      "cues": [
+        "Não precisa abandonar ninguém",
+        "por pensar diferente.",
+        "Mas você pode escolher onde coloca sua energia."
+      ],
+      "description": "Não precisa abandonar ninguém",
+      "visual": "ai_scene",
+      "asset": "lote-10/ambiente/shot-03.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Procure ambientes que favoreçam os hábitos que deseja construir.",
+      "cues": [
+        "Procure ambientes que favoreçam",
+        "os hábitos que deseja construir."
+      ],
+      "description": "Procure ambientes que favoreçam",
+      "visual": "ai_scene",
+      "asset": "lote-10/ambiente/shot-04.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Ande perto de quem respeita seus objetivos e aceita crescer junto com você.",
+      "cues": [
+        "Ande perto de quem respeita seus objetivos",
+        "e aceita crescer junto com você."
+      ],
+      "description": "Ande perto de quem respeita seus objetivos",
+      "visual": "ai_scene",
+      "asset": "lote-10/ambiente/shot-05.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "A mudança também começa quando você reorganiza seu ambiente. Facilite as escolhas que fazem bem ao seu futuro.",
+      "cues": [
+        "A mudança também começa",
+        "quando você reorganiza seu ambiente.",
+        "Facilite as escolhas que fazem bem ao seu futuro."
+      ],
+      "description": "A mudança também começa",
+      "visual": "ai_scene",
+      "asset": "lote-10/ambiente/shot-06.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Domine sua mente. Transforme sua vida.",
+      "description": "Identidade oficial SISEON.",
+      "visual": "brand",
+      "asset": "brand/siseon-logo.jpg",
+      "cues": [
+        "Domine sua mente.",
+        "Transforme sua vida."
+      ]
+    }
+  ]
+}
