@@ -1,0 +1,89 @@
+{
+  "title": "Ezequias: a oração em meio à enfermidade",
+  "filename": "SISEON_Ezequias_A_oracao_em_meio_a_enfermidade.mp4",
+  "reference": "2 Reis 20:1–11; 20:7 | relato adaptado, Almeida Revista e Corrigida",
+  "shots": [
+    {
+      "narration": "O rei Ezequias adoeceu gravemente. Sua vida parecia chegar ao fim.",
+      "cues": [
+        "O rei Ezequias adoeceu gravemente.",
+        "Sua vida parecia chegar ao fim."
+      ],
+      "description": "O rei Ezequias adoeceu gravemente.",
+      "visual": "ai_scene",
+      "asset": "lote-10/ezequias/shot-01.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "O profeta Isaías foi até ele e anunciou que deveria preparar sua casa. Ezequias ficou profundamente aflito.",
+      "cues": [
+        "O profeta Isaías foi até ele",
+        "e anunciou que deveria preparar sua casa.",
+        "Ezequias ficou profundamente aflito."
+      ],
+      "description": "O profeta Isaías foi até ele",
+      "visual": "ai_scene",
+      "asset": "lote-10/ezequias/shot-02.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "O rei voltou o rosto para a parede, orou ao Senhor e chorou intensamente.",
+      "cues": [
+        "O rei voltou o rosto para a parede,",
+        "orou ao Senhor",
+        "e chorou intensamente."
+      ],
+      "description": "O rei voltou o rosto para a parede,",
+      "visual": "ai_scene",
+      "asset": "lote-10/ezequias/shot-03.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Deus ouviu sua oração e mandou Isaías voltar com uma promessa de mais quinze anos de vida.",
+      "cues": [
+        "Deus ouviu sua oração",
+        "e mandou Isaías voltar",
+        "com uma promessa de mais quinze anos de vida."
+      ],
+      "description": "Deus ouviu sua oração",
+      "visual": "ai_scene",
+      "asset": "lote-10/ezequias/shot-04.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Segundo Reis vinte, sete: Disse mais Isaías: Tomai uma pasta de figos. E a tomaram e a puseram sobre a chaga; e ele sarou.",
+      "cues": [
+        "Segundo Reis vinte, sete:",
+        "Disse mais Isaías: Tomai uma pasta de figos.",
+        "E a tomaram e a puseram sobre a chaga;",
+        "e ele sarou."
+      ],
+      "description": "Segundo Reis vinte, sete:",
+      "visual": "ai_scene",
+      "asset": "lote-10/ezequias/shot-05.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Ezequias recebeu uma nova oportunidade. Sua história registra a oração de um homem que buscou a Deus na aflição.",
+      "cues": [
+        "Ezequias recebeu uma nova oportunidade.",
+        "Sua história registra a oração",
+        "de um homem que buscou a Deus na aflição."
+      ],
+      "description": "Ezequias recebeu uma nova oportunidade.",
+      "visual": "ai_scene",
+      "asset": "lote-10/ezequias/shot-06.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Domine sua mente. Transforme sua vida.",
+      "description": "Identidade oficial SISEON.",
+      "visual": "brand",
+      "asset": "brand/siseon-logo.jpg",
+      "cues": [
+        "Domine sua mente.",
+        "Transforme sua vida."
+      ]
+    }
+  ]
+}
