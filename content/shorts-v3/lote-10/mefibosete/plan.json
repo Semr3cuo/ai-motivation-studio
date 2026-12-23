@@ -1,0 +1,89 @@
+{
+  "title": "Mefibosete: a graça à mesa do rei",
+  "filename": "SISEON_Mefibosete_A_graca_a_mesa_do_rei.mp4",
+  "reference": "2 Samuel 9; 9:13 | relato adaptado, Almeida Revista e Corrigida",
+  "shots": [
+    {
+      "narration": "O rei Davi desejava honrar a memória de seu amigo Jônatas. Procurou alguém de sua família.",
+      "cues": [
+        "O rei Davi desejava honrar",
+        "a memória de seu amigo Jônatas.",
+        "Procurou alguém de sua família."
+      ],
+      "description": "O rei Davi desejava honrar",
+      "visual": "ai_scene",
+      "asset": "lote-10/mefibosete/shot-01.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Ziba contou que ainda vivia um filho de Jônatas, chamado Mefibosete.",
+      "cues": [
+        "Ziba contou que ainda vivia um filho",
+        "de Jônatas, chamado Mefibosete."
+      ],
+      "description": "Ziba contou que ainda vivia um filho",
+      "visual": "ai_scene",
+      "asset": "lote-10/mefibosete/shot-02.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Mefibosete tinha deficiência nos pés e vivia longe de Jerusalém. Davi mandou buscá-lo.",
+      "cues": [
+        "Mefibosete tinha deficiência nos pés",
+        "e vivia longe de Jerusalém.",
+        "Davi mandou buscá-lo."
+      ],
+      "description": "Mefibosete tinha deficiência nos pés",
+      "visual": "ai_scene",
+      "asset": "lote-10/mefibosete/shot-03.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Ao chegar diante do rei, Mefibosete se inclinou. Davi pediu que não tivesse medo.",
+      "cues": [
+        "Ao chegar diante do rei,",
+        "Mefibosete se inclinou.",
+        "Davi pediu que não tivesse medo."
+      ],
+      "description": "Ao chegar diante do rei,",
+      "visual": "ai_scene",
+      "asset": "lote-10/mefibosete/shot-04.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Davi devolveu a ele as terras de Saul e prometeu que comeria sempre à mesa do rei.",
+      "cues": [
+        "Davi devolveu a ele as terras de Saul",
+        "e prometeu que comeria",
+        "sempre à mesa do rei."
+      ],
+      "description": "Davi devolveu a ele as terras de Saul",
+      "visual": "ai_scene",
+      "asset": "lote-10/mefibosete/shot-05.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Segundo Samuel nove, treze: Morava, pois, Mefibosete em Jerusalém, porquanto de contínuo comia à mesa do rei; e era coxo de ambos os pés.",
+      "cues": [
+        "Segundo Samuel nove, treze:",
+        "Morava, pois, Mefibosete em Jerusalém,",
+        "porquanto de contínuo comia à mesa do rei;",
+        "e era coxo de ambos os pés."
+      ],
+      "description": "Segundo Samuel nove, treze:",
+      "visual": "ai_scene",
+      "asset": "lote-10/mefibosete/shot-06.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Domine sua mente. Transforme sua vida.",
+      "description": "Identidade oficial SISEON.",
+      "visual": "brand",
+      "asset": "brand/siseon-logo.jpg",
+      "cues": [
+        "Domine sua mente.",
+        "Transforme sua vida."
+      ]
+    }
+  ]
+}
