@@ -1,0 +1,90 @@
+{
+  "title": "Débora e Baraque: coragem para liderar",
+  "filename": "SISEON_Debora_e_Baraque.mp4",
+  "reference": "Juízes 4–5; 4:4 | relato adaptado, Almeida Revista e Corrigida",
+  "shots": [
+    {
+      "narration": "Israel sofria sob o domínio de Jabim. Débora julgava o povo debaixo de uma palmeira.",
+      "cues": [
+        "Israel sofria sob o domínio de Jabim.",
+        "Débora julgava o povo",
+        "debaixo de uma palmeira."
+      ],
+      "description": "Israel sofria sob o domínio de Jabim.",
+      "visual": "ai_scene",
+      "asset": "lote-10/debora/shot-01.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Juízes quatro, quatro: E Débora, mulher profetisa, mulher de Lapidote, julgava a Israel naquele tempo.",
+      "cues": [
+        "Juízes quatro, quatro:",
+        "E Débora, mulher profetisa,",
+        "mulher de Lapidote,",
+        "julgava a Israel naquele tempo."
+      ],
+      "description": "Juízes quatro, quatro:",
+      "visual": "ai_scene",
+      "asset": "lote-10/debora/shot-02.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Ela chamou Baraque e transmitiu a ordem do Senhor. Ele pediu que ela fosse com ele.",
+      "cues": [
+        "Ela chamou Baraque",
+        "e transmitiu a ordem do Senhor.",
+        "Ele pediu que ela fosse com ele."
+      ],
+      "description": "Ela chamou Baraque",
+      "visual": "ai_scene",
+      "asset": "lote-10/debora/shot-03.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Débora aceitou. Juntos, partiram para o monte Tabor, confiando na palavra de Deus.",
+      "cues": [
+        "Débora aceitou.",
+        "Juntos, partiram para o monte Tabor,",
+        "confiando na palavra de Deus."
+      ],
+      "description": "Débora aceitou.",
+      "visual": "ai_scene",
+      "asset": "lote-10/debora/shot-04.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "O exército de Sísera foi derrotado. Ele fugiu e acabou morto por Jael. Israel foi liberto daquela opressão.",
+      "cues": [
+        "O exército de Sísera foi derrotado.",
+        "Ele fugiu e acabou morto por Jael.",
+        "Israel foi liberto daquela opressão."
+      ],
+      "description": "O exército de Sísera foi derrotado.",
+      "visual": "ai_scene",
+      "asset": "lote-10/debora/shot-05.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Débora e Baraque cantaram ao Senhor. A coragem de obedecer havia mudado a história do povo.",
+      "cues": [
+        "Débora e Baraque cantaram ao Senhor.",
+        "A coragem de obedecer",
+        "havia mudado a história do povo."
+      ],
+      "description": "Débora e Baraque cantaram ao Senhor.",
+      "visual": "ai_scene",
+      "asset": "lote-10/debora/shot-06.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Domine sua mente. Transforme sua vida.",
+      "description": "Identidade oficial SISEON.",
+      "visual": "brand",
+      "asset": "brand/siseon-logo.jpg",
+      "cues": [
+        "Domine sua mente.",
+        "Transforme sua vida."
+      ]
+    }
+  ]
+}
