@@ -1,0 +1,86 @@
+{
+  "title": "Pare de viver por aprovação",
+  "filename": "SISEON_Pare_de_viver_por_aprovacao.mp4",
+  "reference": "Roteiro motivacional original em português brasileiro, sem referência bíblica.",
+  "shots": [
+    {
+      "narration": "Você está construindo uma vida ou apenas tentando impressionar quem não se importa?",
+      "cues": [
+        "Você está construindo uma vida",
+        "ou apenas tentando impressionar quem não se importa?"
+      ],
+      "description": "Você está construindo uma vida",
+      "visual": "ai_scene",
+      "asset": "lote-10/aprovacao/shot-01.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Cada curtida vira uma pequena aprovação. E quando ninguém reage, você duvida do próprio valor.",
+      "cues": [
+        "Cada curtida vira uma pequena aprovação.",
+        "E quando ninguém reage,",
+        "você duvida do próprio valor."
+      ],
+      "description": "Cada curtida vira uma pequena aprovação.",
+      "visual": "ai_scene",
+      "asset": "lote-10/aprovacao/shot-02.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Desligue a plateia. Você não precisa anunciar cada passo para que ele tenha importância.",
+      "cues": [
+        "Desligue a plateia.",
+        "Você não precisa anunciar cada passo",
+        "para que ele tenha importância."
+      ],
+      "description": "Desligue a plateia.",
+      "visual": "ai_scene",
+      "asset": "lote-10/aprovacao/shot-03.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Aprenda a trabalhar no silêncio. Celebre o esforço que ninguém viu.",
+      "cues": [
+        "Aprenda a trabalhar no silêncio.",
+        "Celebre o esforço que ninguém viu."
+      ],
+      "description": "Aprenda a trabalhar no silêncio.",
+      "visual": "ai_scene",
+      "asset": "lote-10/aprovacao/shot-04.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Faça o que precisa ser feito mesmo quando os aplausos não chegam.",
+      "cues": [
+        "Faça o que precisa ser feito",
+        "mesmo quando os aplausos não chegam."
+      ],
+      "description": "Faça o que precisa ser feito",
+      "visual": "ai_scene",
+      "asset": "lote-10/aprovacao/shot-05.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "A sua vida não é uma apresentação. É uma construção. E a opinião dos outros não deve segurar o martelo.",
+      "cues": [
+        "A sua vida não é uma apresentação.",
+        "É uma construção.",
+        "E a opinião dos outros não deve segurar o martelo."
+      ],
+      "description": "A sua vida não é uma apresentação.",
+      "visual": "ai_scene",
+      "asset": "lote-10/aprovacao/shot-06.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Domine sua mente. Transforme sua vida.",
+      "description": "Identidade oficial SISEON.",
+      "visual": "brand",
+      "asset": "brand/siseon-logo.jpg",
+      "cues": [
+        "Domine sua mente.",
+        "Transforme sua vida."
+      ]
+    }
+  ]
+}
