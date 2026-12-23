@@ -1,0 +1,88 @@
+{
+  "title": "Coragem antes da certeza",
+  "filename": "SISEON_Coragem_antes_da_certeza.mp4",
+  "reference": "Roteiro motivacional original em português brasileiro, sem referência bíblica.",
+  "shots": [
+    {
+      "narration": "Você quer ter certeza de que vai dar certo antes de começar. Mas essa garantia não existe.",
+      "cues": [
+        "Você quer ter certeza de que vai dar certo",
+        "antes de começar.",
+        "Mas essa garantia não existe."
+      ],
+      "description": "Você quer ter certeza de que vai dar certo",
+      "visual": "ai_scene",
+      "asset": "lote-10/incerteza/shot-01.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Esperar o medo desaparecer pode fazer você adiar experiências que nunca voltam.",
+      "cues": [
+        "Esperar o medo desaparecer",
+        "pode fazer você adiar",
+        "experiências que nunca voltam."
+      ],
+      "description": "Esperar o medo desaparecer",
+      "visual": "ai_scene",
+      "asset": "lote-10/incerteza/shot-02.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Prepare-se o melhor possível. Reconheça o risco. E escolha um primeiro passo seguro.",
+      "cues": [
+        "Prepare-se o melhor possível.",
+        "Reconheça o risco.",
+        "E escolha um primeiro passo seguro."
+      ],
+      "description": "Prepare-se o melhor possível.",
+      "visual": "ai_scene",
+      "asset": "lote-10/incerteza/shot-03.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "A coragem não é ausência de nervosismo. É agir mesmo quando ainda existe dúvida.",
+      "cues": [
+        "A coragem não é ausência de nervosismo.",
+        "É agir mesmo quando ainda existe dúvida."
+      ],
+      "description": "A coragem não é ausência de nervosismo.",
+      "visual": "ai_scene",
+      "asset": "lote-10/incerteza/shot-04.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "A primeira tentativa não precisa impressionar. Ela precisa ensinar o que você não aprenderia parado.",
+      "cues": [
+        "A primeira tentativa não precisa impressionar.",
+        "Ela precisa ensinar",
+        "o que você não aprenderia parado."
+      ],
+      "description": "A primeira tentativa não precisa impressionar.",
+      "visual": "ai_scene",
+      "asset": "lote-10/incerteza/shot-05.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Você não precisa conhecer todo o caminho. Precisa apenas caminhar com consciência e disposição para aprender.",
+      "cues": [
+        "Você não precisa conhecer todo o caminho.",
+        "Precisa apenas caminhar",
+        "com consciência e disposição para aprender."
+      ],
+      "description": "Você não precisa conhecer todo o caminho.",
+      "visual": "ai_scene",
+      "asset": "lote-10/incerteza/shot-06.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Domine sua mente. Transforme sua vida.",
+      "description": "Identidade oficial SISEON.",
+      "visual": "brand",
+      "asset": "brand/siseon-logo.jpg",
+      "cues": [
+        "Domine sua mente.",
+        "Transforme sua vida."
+      ]
+    }
+  ]
+}
