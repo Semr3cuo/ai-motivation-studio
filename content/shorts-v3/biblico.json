@@ -1,92 +1,93 @@
 {
-  "title": "Ester: coragem para salvar seu povo",
-  "filename": "SISEON_Ester_A_coragem_que_salvou_seu_povo.mp4",
-  "reference": "Ester 3–8 | relato adaptado; Ester 8:16, Almeida 1911 (ortografia atualizada)",
+  "title": "Elias: o Deus que respondeu com fogo",
+  "filename": "SISEON_Elias_e_o_monte_Carmelo.mp4",
+  "reference": "1 Reis 18:20–39 | relato adaptado; 1 Reis 18:39, Almeida Revista e Corrigida (2009)",
   "shots": [
     {
-      "narration": "Ester tornou-se rainha da Pérsia, mas sua maior missão ainda estava por vir.",
-      "description": "Ester no palácio.",
+      "narration": "Israel atravessava uma grande seca, e o povo estava dividido entre o Senhor e Baal.",
+      "description": "Elias durante a seca.",
       "cues": [
-        "Ester tornou-se rainha da Pérsia,",
-        "mas sua maior missão",
-        "ainda estava por vir."
+        "Israel atravessava uma grande seca,",
+        "e o povo estava dividido",
+        "entre o Senhor e Baal."
       ],
       "visual": "ai_scene",
-      "asset": "lote-ester-pedro/ester/shot-01.jpg",
+      "asset": "lote-elias-prodigo/elias/shot-01.jpg",
       "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "Hamã tramou a destruição dos judeus. Mardoqueu soube do decreto e pediu ajuda à rainha.",
-      "description": "Mardoqueu recebe a notícia.",
+      "narration": "No monte Carmelo, Elias desafiou os profetas de Baal. O Deus que respondesse com fogo seria reconhecido como o verdadeiro.",
+      "description": "Elias diante de Israel no Carmelo.",
       "cues": [
-        "Hamã tramou a destruição dos judeus.",
-        "Mardoqueu soube do decreto",
-        "e pediu ajuda à rainha."
+        "No monte Carmelo,",
+        "Elias desafiou os profetas de Baal.",
+        "O Deus que respondesse com fogo",
+        "seria reconhecido como o verdadeiro."
       ],
       "visual": "ai_scene",
-      "asset": "lote-ester-pedro/ester/shot-02.jpg",
+      "asset": "lote-elias-prodigo/elias/shot-02.jpg",
       "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "Ester sabia que entrar na presença do rei sem ser chamada poderia custar sua própria vida.",
-      "description": "Ester recebe mensagem de Mardoqueu.",
+      "narration": "Os profetas clamaram por horas, mas não receberam resposta.",
+      "description": "Profetas de Baal clamam.",
       "cues": [
-        "Ester sabia que entrar",
-        "na presença do rei sem ser chamada",
-        "poderia custar sua própria vida."
+        "Os profetas clamaram por horas,",
+        "mas não receberam resposta."
       ],
       "visual": "ai_scene",
-      "asset": "lote-ester-pedro/ester/shot-03.jpg",
+      "asset": "lote-elias-prodigo/elias/shot-03.jpg",
       "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "Ela pediu que seu povo jejuasse e decidiu enfrentar o perigo, mesmo sem saber se sobreviveria.",
-      "description": "Ester se prepara com suas servas.",
+      "narration": "Elias restaurou o altar do Senhor e mandou derramar água sobre a oferta e a lenha.",
+      "description": "Elias restaura o altar.",
       "cues": [
-        "Ela pediu que seu povo jejuasse",
-        "e decidiu enfrentar o perigo,",
-        "mesmo sem saber se sobreviveria."
+        "Elias restaurou o altar do Senhor",
+        "e mandou derramar água",
+        "sobre a oferta e a lenha."
       ],
       "visual": "ai_scene",
-      "asset": "lote-ester-pedro/ester/shot-04.jpg",
+      "asset": "lote-elias-prodigo/elias/shot-04.jpg",
       "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "Ao entrar no palácio, Ester encontrou favor diante do rei, que lhe estendeu o cetro de ouro.",
-      "description": "Ester diante de Assuero.",
+      "narration": "Então Elias orou, pedindo que Deus mostrasse ao povo que somente ele era o Senhor.",
+      "description": "Elias ora.",
       "cues": [
-        "Ao entrar no palácio,",
-        "Ester encontrou favor diante do rei,",
-        "que lhe estendeu o cetro de ouro."
+        "Então Elias orou,",
+        "pedindo que Deus mostrasse ao povo",
+        "que somente ele era o Senhor."
       ],
       "visual": "ai_scene",
-      "asset": "lote-ester-pedro/ester/shot-05.jpg",
+      "asset": "lote-elias-prodigo/elias/shot-05.jpg",
       "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "Durante um banquete, revelou a ameaça contra seu povo. O rei ouviu seu pedido e permitiu que os judeus se defendessem.",
-      "description": "Ester revela a ameaça no banquete.",
+      "narration": "O fogo do Senhor desceu e consumiu até as pedras e a água que estava no rego.",
+      "description": "O fogo desce sobre o altar.",
       "cues": [
-        "Durante um banquete,",
-        "revelou a ameaça contra seu povo.",
-        "O rei ouviu seu pedido",
-        "e permitiu que os judeus se defendessem."
+        "O fogo do Senhor desceu",
+        "e consumiu até as pedras",
+        "e a água que estava no rego."
       ],
       "visual": "ai_scene",
-      "asset": "lote-ester-pedro/ester/shot-06.jpg",
+      "asset": "lote-elias-prodigo/elias/shot-06.jpg",
       "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {
-      "narration": "Ester oito, versículo dezesseis: E para os judeus houve luz, e alegria, e gozo, e honra. Coragem é agir mesmo diante do medo.",
-      "description": "Livramento dos judeus.",
+      "narration": "Primeiro Reis dezoito, trinta e nove: O que vendo todo o povo, caiu sobre os seus rostos e disse: Só o Senhor é Deus! Só o Senhor é Deus! Confie no Senhor.",
+      "description": "Povo reconhece o Senhor.",
       "cues": [
-        "Ester oito, versículo dezesseis:",
-        "E para os judeus houve luz,",
-        "e alegria, e gozo, e honra.",
-        "Coragem é agir mesmo diante do medo."
+        "Primeiro Reis dezoito, trinta e nove:",
+        "O que vendo todo o povo,",
+        "caiu sobre os seus rostos e disse:",
+        "Só o Senhor é Deus!",
+        "Só o Senhor é Deus!",
+        "Confie no Senhor."
       ],
       "visual": "ai_scene",
-      "asset": "lote-ester-pedro/ester/shot-07.jpg",
+      "asset": "lote-elias-prodigo/elias/shot-07.jpg",
       "provenance": "Imagem cinematográfica original gerada por IA para esta cena."
     },
     {

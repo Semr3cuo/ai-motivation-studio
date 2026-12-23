@@ -1,0 +1,54 @@
+name: SISEON biblico elias - revisao
+on:
+  push:
+    branches: [shorts-biblico-siseon-elias-2026-12-23]
+    paths:
+      - '.github/workflows/shorts-siseon-elias.yml'
+      - 'content/shorts-v3/lote-elias-prodigo/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: shorts-lote-elias-prodigo-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [biblico]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install free voice and render tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-dejavu-core espeak-ng libsndfile1
+          python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'kokoro==0.9.4' 'misaki[pt]' 'soundfile' 'pillow' 'numpy<2'
+      - name: Download rights-reviewed hymns if available
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/fetch_approved_hymns.py
+      - name: Render narrative with curated AI storyboard and continuous speech
+        run: |
+          python -m py_compile scripts/generate_shorts_v2.py scripts/generate_shorts_v3.py
+          python scripts/generate_shorts_v3.py --kind ${{ matrix.kind }}
+      - name: Archive MP4 ready for manual review
+        uses: actions/upload-artifact@v4
+        with:
+          name: siseon-elias-${{ matrix.kind }}
+          path: |
+            output/shorts-v3/${{ matrix.kind }}/*.mp4
+            output/shorts-v3/${{ matrix.kind }}/legendas.srt
+            output/shorts-v3/${{ matrix.kind }}/legendas.ass
+            output/shorts-v3/${{ matrix.kind }}/validation.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Record review status
+        run: echo 'Render validado tecnicamente; revisao audiovisual pendente. Nenhum upload ao YouTube.' >> "$GITHUB_STEP_SUMMARY"
+
