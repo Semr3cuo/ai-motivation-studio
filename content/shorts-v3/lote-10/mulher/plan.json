@@ -1,0 +1,92 @@
+{
+  "title": "Jesus e a mulher samaritana",
+  "filename": "SISEON_Jesus_e_a_mulher_samaritana.mp4",
+  "reference": "João 4:1–42; João 4:13 | relato adaptado, Almeida Revista e Corrigida",
+  "shots": [
+    {
+      "narration": "Cansado da viagem, Jesus assentou-se perto do poço de Jacó, na terra de Samaria.",
+      "cues": [
+        "Cansado da viagem,",
+        "Jesus assentou-se perto do poço de Jacó,",
+        "na terra de Samaria."
+      ],
+      "description": "Cansado da viagem, Jesus assentou-se perto do poço de Jacó,",
+      "visual": "ai_scene",
+      "asset": "lote-10/mulher/shot-01.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Uma mulher samaritana veio buscar água. Jesus lhe pediu de beber.",
+      "cues": [
+        "Uma mulher samaritana veio",
+        "buscar água.",
+        "Jesus lhe pediu de beber."
+      ],
+      "description": "Uma mulher samaritana veio buscar água.",
+      "visual": "ai_scene",
+      "asset": "lote-10/mulher/shot-02.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Ela se surpreendeu, pois judeus e samaritanos não costumavam se relacionar.",
+      "cues": [
+        "Ela se surpreendeu,",
+        "pois judeus e samaritanos",
+        "não costumavam se relacionar."
+      ],
+      "description": "Ela se surpreendeu, pois judeus e samaritanos",
+      "visual": "ai_scene",
+      "asset": "lote-10/mulher/shot-03.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "João quatro, versículo treze: Jesus respondeu e disse-lhe: Qualquer que beber desta água tornará a ter sede. Jesus ofereceu a água viva.",
+      "cues": [
+        "João quatro, versículo treze:",
+        "Jesus respondeu e disse-lhe:",
+        "Qualquer que beber desta água",
+        "tornará a ter sede.",
+        "Jesus ofereceu a água viva."
+      ],
+      "description": "João quatro, versículo treze: Jesus respondeu e disse-lhe:",
+      "visual": "ai_scene",
+      "asset": "lote-10/mulher/shot-04.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "A mulher deixou seu cântaro e correu à cidade para contar o que havia acontecido.",
+      "cues": [
+        "A mulher deixou seu cântaro",
+        "e correu à cidade",
+        "para contar o que havia acontecido."
+      ],
+      "description": "A mulher deixou seu cântaro e correu à cidade",
+      "visual": "ai_scene",
+      "asset": "lote-10/mulher/shot-05.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Muitos foram ao encontro de Jesus e creram nele. Cristo oferece uma vida renovada a quem se volta para ele.",
+      "cues": [
+        "Muitos foram ao encontro de Jesus",
+        "e creram nele.",
+        "Cristo oferece uma vida renovada",
+        "a quem se volta para ele."
+      ],
+      "description": "Muitos foram ao encontro de Jesus e creram nele.",
+      "visual": "ai_scene",
+      "asset": "lote-10/mulher/shot-06.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Domine sua mente. Transforme sua vida.",
+      "description": "Identidade oficial SISEON.",
+      "visual": "brand",
+      "asset": "brand/siseon-logo.jpg",
+      "cues": [
+        "Domine sua mente.",
+        "Transforme sua vida."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "title": "Os três jovens na fornalha",
+  "filename": "SISEON_Os_tres_jovens_na_fornalha.mp4",
+  "reference": "Daniel 3; Daniel 3:18 | relato adaptado, Almeida Revista e Corrigida",
+  "shots": [
+    {
+      "narration": "O rei Nabucodonosor ergueu uma estátua de ouro e ordenou que todos a adorassem.",
+      "cues": [
+        "O rei Nabucodonosor",
+        "ergueu uma estátua de ouro",
+        "e ordenou que todos a adorassem."
+      ],
+      "description": "O rei Nabucodonosor ergueu uma estátua de ouro",
+      "visual": "ai_scene",
+      "asset": "lote-10/fornalha/shot-01.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Sadraque, Mesaque e Abede-Nego recusaram-se a adorar a imagem.",
+      "cues": [
+        "Sadraque, Mesaque e Abede-Nego",
+        "recusaram-se a adorar a imagem."
+      ],
+      "description": "Sadraque, Mesaque e Abede-Nego recusaram-se a adorar a imagem.",
+      "visual": "ai_scene",
+      "asset": "lote-10/fornalha/shot-02.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Daniel três, versículo dezoito: E, se não, fica sabendo, ó rei, que não serviremos a teus deuses nem adoraremos a estátua de ouro que levantaste.",
+      "cues": [
+        "Daniel três, versículo dezoito:",
+        "E, se não, fica sabendo, ó rei,",
+        "que não serviremos a teus deuses",
+        "nem adoraremos a estátua de ouro",
+        "que levantaste."
+      ],
+      "description": "Daniel três, versículo dezoito: E, se não, fica sabendo, ó rei,",
+      "visual": "ai_scene",
+      "asset": "lote-10/fornalha/shot-03.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Os três foram lançados à fornalha. Mas o fogo não lhes causou dano.",
+      "cues": [
+        "Os três foram lançados à fornalha.",
+        "Mas o fogo não lhes causou dano."
+      ],
+      "description": "Os três foram lançados à fornalha. Mas o fogo não lhes causou dano.",
+      "visual": "ai_scene",
+      "asset": "lote-10/fornalha/shot-04.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "O rei ficou espantado. Viu quatro homens andando no fogo, e os chamou para fora.",
+      "cues": [
+        "O rei ficou espantado.",
+        "Viu quatro homens andando no fogo,",
+        "e os chamou para fora."
+      ],
+      "description": "O rei ficou espantado. Viu quatro homens andando no fogo,",
+      "visual": "ai_scene",
+      "asset": "lote-10/fornalha/shot-05.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Eles saíram sem se queimar. Sua história nos lembra que a fidelidade a Deus não depende das circunstâncias.",
+      "cues": [
+        "Eles saíram sem se queimar.",
+        "Sua história nos lembra",
+        "que a fidelidade a Deus",
+        "não depende das circunstâncias."
+      ],
+      "description": "Eles saíram sem se queimar. Sua história nos lembra",
+      "visual": "ai_scene",
+      "asset": "lote-10/fornalha/shot-06.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Domine sua mente. Transforme sua vida.",
+      "description": "Identidade oficial SISEON.",
+      "visual": "brand",
+      "asset": "brand/siseon-logo.jpg",
+      "cues": [
+        "Domine sua mente.",
+        "Transforme sua vida."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "title": "A multiplicação dos pães",
+  "filename": "SISEON_A_multiplicacao_dos_paes.mp4",
+  "reference": "João 6:1–14; João 6:12 | relato adaptado, Almeida Revista e Corrigida",
+  "shots": [
+    {
+      "narration": "Uma grande multidão seguia Jesus às margens do mar da Galileia.",
+      "cues": [
+        "Uma grande multidão seguia Jesus",
+        "às margens do mar da Galileia."
+      ],
+      "description": "Uma grande multidão seguia Jesus às margens do mar da Galileia.",
+      "visual": "ai_scene",
+      "asset": "lote-10/paes/shot-01.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Jesus perguntou a Filipe onde comprariam pão para alimentar tanta gente.",
+      "cues": [
+        "Jesus perguntou a Filipe",
+        "onde comprariam pão",
+        "para alimentar tanta gente."
+      ],
+      "description": "Jesus perguntou a Filipe onde comprariam pão",
+      "visual": "ai_scene",
+      "asset": "lote-10/paes/shot-02.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "André encontrou um rapaz com cinco pães de cevada e dois peixes.",
+      "cues": [
+        "André encontrou um rapaz",
+        "com cinco pães de cevada",
+        "e dois peixes."
+      ],
+      "description": "André encontrou um rapaz com cinco pães de cevada",
+      "visual": "ai_scene",
+      "asset": "lote-10/paes/shot-03.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Jesus tomou os pães, deu graças e os repartiu. Todos comeram quanto quiseram.",
+      "cues": [
+        "Jesus tomou os pães,",
+        "deu graças e os repartiu.",
+        "Todos comeram quanto quiseram."
+      ],
+      "description": "Jesus tomou os pães, deu graças e os repartiu.",
+      "visual": "ai_scene",
+      "asset": "lote-10/paes/shot-04.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "João seis, versículo doze: E, quando estavam saciados, disse aos seus discípulos: Recolhei os pedaços que sobejaram, para que nada se perca.",
+      "cues": [
+        "João seis, versículo doze:",
+        "E, quando estavam saciados,",
+        "disse aos seus discípulos:",
+        "Recolhei os pedaços que sobejaram,",
+        "para que nada se perca."
+      ],
+      "description": "João seis, versículo doze: E, quando estavam saciados,",
+      "visual": "ai_scene",
+      "asset": "lote-10/paes/shot-05.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Os discípulos recolheram doze cestos de sobras. O milagre revelou a provisão de Cristo.",
+      "cues": [
+        "Os discípulos recolheram",
+        "doze cestos de sobras.",
+        "O milagre revelou a provisão de Cristo."
+      ],
+      "description": "Os discípulos recolheram doze cestos de sobras.",
+      "visual": "ai_scene",
+      "asset": "lote-10/paes/shot-06.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Domine sua mente. Transforme sua vida.",
+      "description": "Identidade oficial SISEON.",
+      "visual": "brand",
+      "asset": "brand/siseon-logo.jpg",
+      "cues": [
+        "Domine sua mente.",
+        "Transforme sua vida."
+      ]
+    }
+  ]
+}

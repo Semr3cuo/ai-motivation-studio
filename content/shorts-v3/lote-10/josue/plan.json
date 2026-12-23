@@ -1,0 +1,93 @@
+{
+  "title": "Josué e as muralhas de Jericó",
+  "filename": "SISEON_Josue_e_as_muralhas_de_Jerico.mp4",
+  "reference": "Josué 6; Josué 6:16 | relato adaptado, Almeida Revista e Corrigida",
+  "shots": [
+    {
+      "narration": "Jericó estava cercada por grandes muralhas. Mas Deus deu uma ordem a Josué.",
+      "cues": [
+        "Jericó estava cercada",
+        "por grandes muralhas.",
+        "Mas Deus deu uma ordem a Josué."
+      ],
+      "description": "Jericó estava cercada por grandes muralhas.",
+      "visual": "ai_scene",
+      "asset": "lote-10/josue/shot-01.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Os sacerdotes carregaram a arca da aliança, tocando suas trombetas.",
+      "cues": [
+        "Os sacerdotes carregaram",
+        "a arca da aliança,",
+        "tocando suas trombetas."
+      ],
+      "description": "Os sacerdotes carregaram a arca da aliança,",
+      "visual": "ai_scene",
+      "asset": "lote-10/josue/shot-02.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Durante seis dias, o povo rodeou a cidade uma vez por dia.",
+      "cues": [
+        "Durante seis dias,",
+        "o povo rodeou a cidade",
+        "uma vez por dia."
+      ],
+      "description": "Durante seis dias, o povo rodeou a cidade",
+      "visual": "ai_scene",
+      "asset": "lote-10/josue/shot-03.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "No sétimo dia, rodearam a cidade sete vezes. Josué seis, versículo dezesseis: E sucedeu que, tocando os sacerdotes as buzinas na sétima vez, disse Josué ao povo: Gritai, porque o Senhor vos tem dado a cidade.",
+      "cues": [
+        "No sétimo dia, rodearam a cidade",
+        "sete vezes.",
+        "Josué seis, versículo dezesseis:",
+        "E sucedeu que, tocando os sacerdotes",
+        "as buzinas na sétima vez,",
+        "disse Josué ao povo: Gritai,",
+        "porque o Senhor vos tem dado a cidade."
+      ],
+      "description": "No sétimo dia, rodearam a cidade sete vezes.",
+      "visual": "ai_scene",
+      "asset": "lote-10/josue/shot-04.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "O povo gritou, e as muralhas de Jericó caíram. A cidade foi tomada.",
+      "cues": [
+        "O povo gritou,",
+        "e as muralhas de Jericó caíram.",
+        "A cidade foi tomada."
+      ],
+      "description": "O povo gritou, e as muralhas de Jericó caíram.",
+      "visual": "ai_scene",
+      "asset": "lote-10/josue/shot-05.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "A história de Josué nos lembra que fé também é obedecer quando não entendemos o caminho.",
+      "cues": [
+        "A história de Josué nos lembra",
+        "que fé também é obedecer",
+        "quando não entendemos o caminho."
+      ],
+      "description": "A história de Josué nos lembra que fé também é obedecer",
+      "visual": "ai_scene",
+      "asset": "lote-10/josue/shot-06.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Domine sua mente. Transforme sua vida.",
+      "description": "Identidade oficial SISEON.",
+      "visual": "brand",
+      "asset": "brand/siseon-logo.jpg",
+      "cues": [
+        "Domine sua mente.",
+        "Transforme sua vida."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "title": "Jesus acalma a tempestade",
+  "filename": "SISEON_Jesus_acalma_a_tempestade.mp4",
+  "reference": "Marcos 4:35–41; Marcos 4:39 | relato adaptado, Almeida Revista e Corrigida",
+  "shots": [
+    {
+      "narration": "Jesus e seus discípulos entraram em um barco para atravessar o mar da Galileia.",
+      "cues": [
+        "Jesus e seus discípulos",
+        "entraram em um barco",
+        "para atravessar o mar da Galileia."
+      ],
+      "description": "Jesus e seus discípulos entraram em um barco",
+      "visual": "ai_scene",
+      "asset": "lote-10/tempestade/shot-01.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Uma grande tempestade se levantou. As ondas ameaçavam encher o barco de água.",
+      "cues": [
+        "Uma grande tempestade se levantou.",
+        "As ondas ameaçavam",
+        "encher o barco de água."
+      ],
+      "description": "Uma grande tempestade se levantou. As ondas ameaçavam",
+      "visual": "ai_scene",
+      "asset": "lote-10/tempestade/shot-02.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Enquanto os discípulos temiam, Jesus dormia na popa. Eles o acordaram, desesperados.",
+      "cues": [
+        "Enquanto os discípulos temiam,",
+        "Jesus dormia na popa.",
+        "Eles o acordaram, desesperados."
+      ],
+      "description": "Enquanto os discípulos temiam, Jesus dormia na popa.",
+      "visual": "ai_scene",
+      "asset": "lote-10/tempestade/shot-03.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Marcos quatro, versículo trinta e nove: E ele, despertando, repreendeu o vento e disse ao mar: Cala-te, aquieta-te. E o vento se aquietou, e houve grande bonança.",
+      "cues": [
+        "Marcos quatro, versículo trinta e nove:",
+        "E ele, despertando, repreendeu o vento",
+        "e disse ao mar: Cala-te, aquieta-te.",
+        "E o vento se aquietou,",
+        "e houve grande bonança."
+      ],
+      "description": "Marcos quatro, versículo trinta e nove: E ele, despertando, repreendeu o vento",
+      "visual": "ai_scene",
+      "asset": "lote-10/tempestade/shot-04.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "O vento cessou. O mar ficou calmo. Os discípulos ficaram maravilhados.",
+      "cues": [
+        "O vento cessou.",
+        "O mar ficou calmo.",
+        "Os discípulos ficaram maravilhados."
+      ],
+      "description": "O vento cessou. O mar ficou calmo.",
+      "visual": "ai_scene",
+      "asset": "lote-10/tempestade/shot-05.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Jesus perguntou por que temiam. Mesmo diante das tempestades da vida, podemos depositar nossa confiança no Senhor.",
+      "cues": [
+        "Jesus perguntou por que temiam.",
+        "Mesmo diante das tempestades da vida,",
+        "podemos depositar nossa confiança",
+        "no Senhor."
+      ],
+      "description": "Jesus perguntou por que temiam. Mesmo diante das tempestades da vida,",
+      "visual": "ai_scene",
+      "asset": "lote-10/tempestade/shot-06.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Domine sua mente. Transforme sua vida.",
+      "description": "Identidade oficial SISEON.",
+      "visual": "brand",
+      "asset": "brand/siseon-logo.jpg",
+      "cues": [
+        "Domine sua mente.",
+        "Transforme sua vida."
+      ]
+    }
+  ]
+}

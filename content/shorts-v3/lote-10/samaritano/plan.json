@@ -1,0 +1,90 @@
+{
+  "title": "O bom samaritano",
+  "filename": "SISEON_O_bom_samaritano.mp4",
+  "reference": "Lucas 10:25–37; Lucas 10:37 | relato adaptado, Almeida Revista e Corrigida",
+  "shots": [
+    {
+      "narration": "Jesus contou a história de um homem que viajava de Jerusalém a Jericó. Ele foi atacado no caminho.",
+      "cues": [
+        "Jesus contou a história de um homem",
+        "que viajava de Jerusalém a Jericó.",
+        "Ele foi atacado no caminho."
+      ],
+      "description": "Jesus contou a história de um homem que viajava de Jerusalém a Jericó.",
+      "visual": "ai_scene",
+      "asset": "lote-10/samaritano/shot-01.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Ferido e abandonado, esperava ajuda. Um sacerdote passou sem socorrê-lo.",
+      "cues": [
+        "Ferido e abandonado,",
+        "esperava ajuda.",
+        "Um sacerdote passou sem socorrê-lo."
+      ],
+      "description": "Ferido e abandonado, esperava ajuda.",
+      "visual": "ai_scene",
+      "asset": "lote-10/samaritano/shot-02.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Também passou um levita, mas nenhum dos dois parou.",
+      "cues": [
+        "Também passou um levita,",
+        "mas nenhum dos dois parou."
+      ],
+      "description": "Também passou um levita, mas nenhum dos dois parou.",
+      "visual": "ai_scene",
+      "asset": "lote-10/samaritano/shot-03.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Um samaritano viu aquele homem e teve compaixão. Cuidou de suas feridas.",
+      "cues": [
+        "Um samaritano viu aquele homem",
+        "e teve compaixão.",
+        "Cuidou de suas feridas."
+      ],
+      "description": "Um samaritano viu aquele homem e teve compaixão.",
+      "visual": "ai_scene",
+      "asset": "lote-10/samaritano/shot-04.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Ele o levou a uma hospedaria, onde pagou para que cuidassem dele.",
+      "cues": [
+        "Ele o levou a uma hospedaria,",
+        "onde pagou para que cuidassem dele."
+      ],
+      "description": "Ele o levou a uma hospedaria, onde pagou para que cuidassem dele.",
+      "visual": "ai_scene",
+      "asset": "lote-10/samaritano/shot-05.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Lucas dez, versículo trinta e sete: E ele disse: O que usou de misericórdia para com ele. Disse, pois, Jesus: Vai e faze da mesma maneira. Amar o próximo exige ação.",
+      "cues": [
+        "Lucas dez, versículo trinta e sete:",
+        "E ele disse:",
+        "O que usou de misericórdia para com ele.",
+        "Disse, pois, Jesus:",
+        "Vai e faze da mesma maneira.",
+        "Amar o próximo exige ação."
+      ],
+      "description": "Lucas dez, versículo trinta e sete: E ele disse:",
+      "visual": "ai_scene",
+      "asset": "lote-10/samaritano/shot-06.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Domine sua mente. Transforme sua vida.",
+      "description": "Identidade oficial SISEON.",
+      "visual": "brand",
+      "asset": "brand/siseon-logo.jpg",
+      "cues": [
+        "Domine sua mente.",
+        "Transforme sua vida."
+      ]
+    }
+  ]
+}

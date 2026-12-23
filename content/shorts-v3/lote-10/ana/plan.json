@@ -1,0 +1,91 @@
+{
+  "title": "Ana e a oração por Samuel",
+  "filename": "SISEON_Ana_e_a_oracao_por_Samuel.mp4",
+  "reference": "1 Samuel 1; 1 Samuel 1:27 | relato adaptado, Almeida Revista e Corrigida",
+  "shots": [
+    {
+      "narration": "Ana desejava ter um filho, mas sofria por não conseguir. Sua dor era profunda.",
+      "cues": [
+        "Ana desejava ter um filho,",
+        "mas sofria por não conseguir.",
+        "Sua dor era profunda."
+      ],
+      "description": "Ana desejava ter um filho, mas sofria por não conseguir.",
+      "visual": "ai_scene",
+      "asset": "lote-10/ana/shot-01.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Ela foi ao santuário em Siló e derramou sua alma diante de Deus. Prometeu dedicar-lhe seu filho.",
+      "cues": [
+        "Ela foi ao santuário em Siló",
+        "e derramou sua alma diante de Deus.",
+        "Prometeu dedicar-lhe seu filho."
+      ],
+      "description": "Ela foi ao santuário em Siló e derramou sua alma diante de Deus.",
+      "visual": "ai_scene",
+      "asset": "lote-10/ana/shot-02.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "O sacerdote Eli a viu orando. Ao compreender sua aflição, desejou que Deus atendesse seu pedido.",
+      "cues": [
+        "O sacerdote Eli a viu orando.",
+        "Ao compreender sua aflição,",
+        "desejou que Deus atendesse seu pedido."
+      ],
+      "description": "O sacerdote Eli a viu orando. Ao compreender sua aflição,",
+      "visual": "ai_scene",
+      "asset": "lote-10/ana/shot-03.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Deus ouviu Ana. Ela deu à luz um menino e o chamou Samuel.",
+      "cues": [
+        "Deus ouviu Ana.",
+        "Ela deu à luz um menino",
+        "e o chamou Samuel."
+      ],
+      "description": "Deus ouviu Ana. Ela deu à luz um menino",
+      "visual": "ai_scene",
+      "asset": "lote-10/ana/shot-04.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Primeiro Samuel um, vinte e sete: Por este menino orava eu; e o Senhor me concedeu a minha petição que eu lhe tinha pedido.",
+      "cues": [
+        "Primeiro Samuel um, vinte e sete:",
+        "Por este menino orava eu;",
+        "e o Senhor me concedeu",
+        "a minha petição que eu lhe tinha pedido."
+      ],
+      "description": "Primeiro Samuel um, vinte e sete: Por este menino orava eu;",
+      "visual": "ai_scene",
+      "asset": "lote-10/ana/shot-05.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Ana cumpriu sua promessa e dedicou Samuel ao Senhor. Sua história nos ensina a orar com sinceridade e perseverança.",
+      "cues": [
+        "Ana cumpriu sua promessa",
+        "e dedicou Samuel ao Senhor.",
+        "Sua história nos ensina",
+        "a orar com sinceridade e perseverança."
+      ],
+      "description": "Ana cumpriu sua promessa e dedicou Samuel ao Senhor.",
+      "visual": "ai_scene",
+      "asset": "lote-10/ana/shot-06.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Domine sua mente. Transforme sua vida.",
+      "description": "Identidade oficial SISEON.",
+      "visual": "brand",
+      "asset": "brand/siseon-logo.jpg",
+      "cues": [
+        "Domine sua mente.",
+        "Transforme sua vida."
+      ]
+    }
+  ]
+}

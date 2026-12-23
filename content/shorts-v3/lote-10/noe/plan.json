@@ -1,0 +1,91 @@
+{
+  "title": "Noé e a arca",
+  "filename": "SISEON_Noe_e_a_arca.mp4",
+  "reference": "Gênesis 6–9; Gênesis 6:22 | relato adaptado, Almeida Revista e Corrigida",
+  "shots": [
+    {
+      "narration": "Em uma geração marcada pela maldade, Noé achou graça diante do Senhor. Deus o chamou para construir uma arca.",
+      "cues": [
+        "Em uma geração marcada pela maldade,",
+        "Noé achou graça diante do Senhor.",
+        "Deus o chamou para construir uma arca."
+      ],
+      "description": "Em uma geração marcada pela maldade, Noé achou graça diante do Senhor.",
+      "visual": "ai_scene",
+      "asset": "lote-10/noe/shot-01.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Noé obedeceu e trabalhou na construção da grande embarcação, conforme a ordem de Deus.",
+      "cues": [
+        "Noé obedeceu e trabalhou",
+        "na construção da grande embarcação,",
+        "conforme a ordem de Deus."
+      ],
+      "description": "Noé obedeceu e trabalhou na construção da grande embarcação,",
+      "visual": "ai_scene",
+      "asset": "lote-10/noe/shot-02.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Quando chegou o tempo, Noé, sua família e os animais entraram na arca.",
+      "cues": [
+        "Quando chegou o tempo,",
+        "Noé, sua família e os animais",
+        "entraram na arca."
+      ],
+      "description": "Quando chegou o tempo, Noé, sua família e os animais",
+      "visual": "ai_scene",
+      "asset": "lote-10/noe/shot-03.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "As águas cobriram a terra, mas dentro da arca, Deus preservou aquelas vidas.",
+      "cues": [
+        "As águas cobriram a terra,",
+        "mas dentro da arca,",
+        "Deus preservou aquelas vidas."
+      ],
+      "description": "As águas cobriram a terra, mas dentro da arca,",
+      "visual": "ai_scene",
+      "asset": "lote-10/noe/shot-04.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Depois do dilúvio, a arca repousou sobre os montes. Noé enviou uma pomba.",
+      "cues": [
+        "Depois do dilúvio,",
+        "a arca repousou sobre os montes.",
+        "Noé enviou uma pomba."
+      ],
+      "description": "Depois do dilúvio, a arca repousou sobre os montes.",
+      "visual": "ai_scene",
+      "asset": "lote-10/noe/shot-05.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Gênesis seis, versículo vinte e dois: Assim fez Noé; conforme tudo o que Deus lhe mandou, assim o fez. O arco-íris marcou a aliança de Deus.",
+      "cues": [
+        "Gênesis seis, versículo vinte e dois:",
+        "Assim fez Noé;",
+        "conforme tudo o que Deus lhe mandou,",
+        "assim o fez.",
+        "O arco-íris marcou a aliança de Deus."
+      ],
+      "description": "Gênesis seis, versículo vinte e dois: Assim fez Noé;",
+      "visual": "ai_scene",
+      "asset": "lote-10/noe/shot-06.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Domine sua mente. Transforme sua vida.",
+      "description": "Identidade oficial SISEON.",
+      "visual": "brand",
+      "asset": "brand/siseon-logo.jpg",
+      "cues": [
+        "Domine sua mente.",
+        "Transforme sua vida."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "title": "Abraão e Isaque",
+  "filename": "SISEON_Abraao_e_Isaque.mp4",
+  "reference": "Gênesis 22; Gênesis 22:14 | relato adaptado, Almeida Revista e Corrigida",
+  "shots": [
+    {
+      "narration": "Deus colocou à prova a fé de Abraão, pedindo-lhe Isaque, seu filho amado.",
+      "cues": [
+        "Deus colocou à prova",
+        "a fé de Abraão,",
+        "pedindo-lhe Isaque, seu filho amado."
+      ],
+      "description": "Deus colocou à prova a fé de Abraão,",
+      "visual": "ai_scene",
+      "asset": "lote-10/abraao/shot-01.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Abraão levantou-se cedo e seguiu com Isaque até a terra de Moriá.",
+      "cues": [
+        "Abraão levantou-se cedo",
+        "e seguiu com Isaque",
+        "até a terra de Moriá."
+      ],
+      "description": "Abraão levantou-se cedo e seguiu com Isaque",
+      "visual": "ai_scene",
+      "asset": "lote-10/abraao/shot-02.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Isaque perguntou pelo cordeiro. Abraão respondeu que Deus proveria o sacrifício.",
+      "cues": [
+        "Isaque perguntou pelo cordeiro.",
+        "Abraão respondeu que Deus proveria",
+        "o sacrifício."
+      ],
+      "description": "Isaque perguntou pelo cordeiro. Abraão respondeu que Deus proveria",
+      "visual": "ai_scene",
+      "asset": "lote-10/abraao/shot-03.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Ao chegar ao monte, Abraão edificou um altar. Deus impediu que ele ferisse seu filho.",
+      "cues": [
+        "Ao chegar ao monte,",
+        "Abraão edificou um altar.",
+        "Deus impediu que ele ferisse seu filho."
+      ],
+      "description": "Ao chegar ao monte, Abraão edificou um altar.",
+      "visual": "ai_scene",
+      "asset": "lote-10/abraao/shot-04.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Abraão viu um carneiro preso pelos chifres entre os arbustos e o ofereceu em lugar de Isaque.",
+      "cues": [
+        "Abraão viu um carneiro",
+        "preso pelos chifres entre os arbustos",
+        "e o ofereceu em lugar de Isaque."
+      ],
+      "description": "Abraão viu um carneiro preso pelos chifres entre os arbustos",
+      "visual": "ai_scene",
+      "asset": "lote-10/abraao/shot-05.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Gênesis vinte e dois, catorze: E chamou Abraão o nome daquele lugar o Senhor proverá; donde se diz até ao dia de hoje: No monte do Senhor se proverá. Deus proveu o necessário.",
+      "cues": [
+        "Gênesis vinte e dois, catorze:",
+        "E chamou Abraão o nome daquele lugar",
+        "o Senhor proverá;",
+        "donde se diz até ao dia de hoje:",
+        "No monte do Senhor se proverá.",
+        "Deus proveu o necessário."
+      ],
+      "description": "Gênesis vinte e dois, catorze: E chamou Abraão o nome daquele lugar",
+      "visual": "ai_scene",
+      "asset": "lote-10/abraao/shot-06.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Domine sua mente. Transforme sua vida.",
+      "description": "Identidade oficial SISEON.",
+      "visual": "brand",
+      "asset": "brand/siseon-logo.jpg",
+      "cues": [
+        "Domine sua mente.",
+        "Transforme sua vida."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "title": "A conversão de Saulo",
+  "filename": "SISEON_A_conversao_de_Saulo.mp4",
+  "reference": "Atos 9:1–22; Atos 9:4 | relato adaptado, Almeida Revista e Corrigida",
+  "shots": [
+    {
+      "narration": "Saulo perseguia os seguidores de Jesus. Ele recebeu autorização para ir até Damasco.",
+      "cues": [
+        "Saulo perseguia os seguidores de Jesus.",
+        "Ele recebeu autorização",
+        "para ir até Damasco."
+      ],
+      "description": "Saulo perseguia os seguidores de Jesus. Ele recebeu autorização",
+      "visual": "ai_scene",
+      "asset": "lote-10/saulo/shot-01.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "No caminho, de repente, uma luz do céu brilhou ao seu redor.",
+      "cues": [
+        "No caminho, de repente,",
+        "uma luz do céu brilhou ao seu redor."
+      ],
+      "description": "No caminho, de repente, uma luz do céu brilhou ao seu redor.",
+      "visual": "ai_scene",
+      "asset": "lote-10/saulo/shot-02.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Atos nove, versículo quatro: E, caindo em terra, ouviu uma voz que lhe dizia: Saulo, Saulo, por que me persegues?",
+      "cues": [
+        "Atos nove, versículo quatro:",
+        "E, caindo em terra, ouviu uma voz",
+        "que lhe dizia:",
+        "Saulo, Saulo, por que me persegues?"
+      ],
+      "description": "Atos nove, versículo quatro: E, caindo em terra, ouviu uma voz",
+      "visual": "ai_scene",
+      "asset": "lote-10/saulo/shot-03.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Saulo levantou-se sem enxergar. Seus companheiros o conduziram até Damasco.",
+      "cues": [
+        "Saulo levantou-se sem enxergar.",
+        "Seus companheiros o conduziram",
+        "até Damasco."
+      ],
+      "description": "Saulo levantou-se sem enxergar. Seus companheiros o conduziram",
+      "visual": "ai_scene",
+      "asset": "lote-10/saulo/shot-04.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Deus enviou Ananias, que orou por Saulo. Ele recuperou a visão e foi batizado.",
+      "cues": [
+        "Deus enviou Ananias,",
+        "que orou por Saulo.",
+        "Ele recuperou a visão e foi batizado."
+      ],
+      "description": "Deus enviou Ananias, que orou por Saulo.",
+      "visual": "ai_scene",
+      "asset": "lote-10/saulo/shot-05.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "O perseguidor tornou-se um anunciador de Jesus Cristo. A transformação de Saulo nos lembra o poder da graça.",
+      "cues": [
+        "O perseguidor tornou-se",
+        "um anunciador de Jesus Cristo.",
+        "A transformação de Saulo",
+        "nos lembra o poder da graça."
+      ],
+      "description": "O perseguidor tornou-se um anunciador de Jesus Cristo.",
+      "visual": "ai_scene",
+      "asset": "lote-10/saulo/shot-06.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Domine sua mente. Transforme sua vida.",
+      "description": "Identidade oficial SISEON.",
+      "visual": "brand",
+      "asset": "brand/siseon-logo.jpg",
+      "cues": [
+        "Domine sua mente.",
+        "Transforme sua vida."
+      ]
+    }
+  ]
+}
