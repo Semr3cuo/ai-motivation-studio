@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        story: [cornelio, paralitico]
+        story: [limites]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -38,18 +38,18 @@ jobs:
         run: |
           dir="content/shorts-v3/lote-10/${{ matrix.story }}"
           python scripts/split_lote10.py "$dir"
-          cp content/shorts-v3/lote-10/${{ matrix.story }}/plan.json content/shorts-v3/biblico.json
+          cp content/shorts-v3/lote-10/${{ matrix.story }}/plan.json content/shorts-v3/motivacional.json
           python -m py_compile scripts/generate_shorts_v2.py scripts/generate_shorts_v3_lote10.py
-          python scripts/generate_shorts_v3_lote10.py --kind biblico
+          python scripts/generate_shorts_v3_lote10.py --kind motivacional
       - name: Archive MP4 ready for manual review
         uses: actions/upload-artifact@v4
         with:
           name: siseon-lote10-${{ matrix.story }}
           path: |
-            output/shorts-v3/biblico/*.mp4
-            output/shorts-v3/biblico/legendas.srt
-            output/shorts-v3/biblico/legendas.ass
-            output/shorts-v3/biblico/validation.json
+            output/shorts-v3/motivacional/*.mp4
+            output/shorts-v3/motivacional/legendas.srt
+            output/shorts-v3/motivacional/legendas.ass
+            output/shorts-v3/motivacional/validation.json
           if-no-files-found: error
           retention-days: 14
       - name: Record review status

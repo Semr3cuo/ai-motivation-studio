@@ -1,0 +1,87 @@
+{
+  "title": "Aprenda a dizer não",
+  "filename": "SISEON_Aprenda_a_dizer_nao.mp4",
+  "reference": "Roteiro motivacional original em português brasileiro, sem referência bíblica.",
+  "shots": [
+    {
+      "narration": "Toda vez que você aceita algo que não cabe na sua vida, outra coisa importante perde espaço.",
+      "cues": [
+        "Toda vez que você aceita algo",
+        "que não cabe na sua vida,",
+        "outra coisa importante perde espaço."
+      ],
+      "description": "Toda vez que você aceita algo",
+      "visual": "ai_scene",
+      "asset": "lote-10/limites/shot-01.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Você tenta agradar todos. E termina sem energia para cuidar do que realmente ama.",
+      "cues": [
+        "Você tenta agradar todos.",
+        "E termina sem energia",
+        "para cuidar do que realmente ama."
+      ],
+      "description": "Você tenta agradar todos.",
+      "visual": "ai_scene",
+      "asset": "lote-10/limites/shot-02.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Ser disponível não significa estar disponível o tempo todo. Respeite os próprios limites.",
+      "cues": [
+        "Ser disponível não significa",
+        "estar disponível o tempo todo.",
+        "Respeite os próprios limites."
+      ],
+      "description": "Ser disponível não significa",
+      "visual": "ai_scene",
+      "asset": "lote-10/limites/shot-03.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Diga não com educação, sem precisar inventar uma desculpa.",
+      "cues": [
+        "Diga não com educação,",
+        "sem precisar inventar uma desculpa."
+      ],
+      "description": "Diga não com educação,",
+      "visual": "ai_scene",
+      "asset": "lote-10/limites/shot-04.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Proteja tempo para suas responsabilidades, seus projetos e seu descanso.",
+      "cues": [
+        "Proteja tempo para suas responsabilidades,",
+        "seus projetos e seu descanso."
+      ],
+      "description": "Proteja tempo para suas responsabilidades,",
+      "visual": "ai_scene",
+      "asset": "lote-10/limites/shot-05.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Um limite bem colocado não é egoísmo. É respeito por você e pelas pessoas com quem realmente se comprometeu.",
+      "cues": [
+        "Um limite bem colocado não é egoísmo.",
+        "É respeito por você",
+        "e pelas pessoas com quem realmente se comprometeu."
+      ],
+      "description": "Um limite bem colocado não é egoísmo.",
+      "visual": "ai_scene",
+      "asset": "lote-10/limites/shot-06.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Domine sua mente. Transforme sua vida.",
+      "description": "Identidade oficial SISEON.",
+      "visual": "brand",
+      "asset": "brand/siseon-logo.jpg",
+      "cues": [
+        "Domine sua mente.",
+        "Transforme sua vida."
+      ]
+    }
+  ]
+}
