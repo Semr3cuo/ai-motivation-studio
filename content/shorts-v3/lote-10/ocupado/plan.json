@@ -1,0 +1,87 @@
+{
+  "title": "O vício de estar ocupado",
+  "filename": "SISEON_O_vicio_de_estar_ocupado.mp4",
+  "reference": "Roteiro motivacional original em português brasileiro, sem referência bíblica.",
+  "shots": [
+    {
+      "narration": "Você termina o dia cansado, mas a tarefa que realmente importa continua intocada.",
+      "cues": [
+        "Você termina o dia cansado,",
+        "mas a tarefa que realmente importa",
+        "continua intocada."
+      ],
+      "description": "Você termina o dia cansado,",
+      "visual": "ai_scene",
+      "asset": "lote-10/ocupado/shot-01.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Reuniões, mensagens e pequenas urgências fazem você parecer produtivo.",
+      "cues": [
+        "Reuniões, mensagens e pequenas urgências",
+        "fazem você parecer produtivo."
+      ],
+      "description": "Reuniões, mensagens e pequenas urgências",
+      "visual": "ai_scene",
+      "asset": "lote-10/ocupado/shot-02.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "O problema é confundir movimento com progresso. Nem todo esforço leva você adiante.",
+      "cues": [
+        "O problema é confundir movimento",
+        "com progresso.",
+        "Nem todo esforço leva você adiante."
+      ],
+      "description": "O problema é confundir movimento",
+      "visual": "ai_scene",
+      "asset": "lote-10/ocupado/shot-03.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Escolha uma prioridade. Elimine o que não ajuda e reserve tempo para o que muda o resultado.",
+      "cues": [
+        "Escolha uma prioridade.",
+        "Elimine o que não ajuda",
+        "e reserve tempo para o que muda o resultado."
+      ],
+      "description": "Escolha uma prioridade.",
+      "visual": "ai_scene",
+      "asset": "lote-10/ocupado/shot-04.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Trabalhe com atenção nessa única tarefa até produzir algo concreto.",
+      "cues": [
+        "Trabalhe com atenção nessa única tarefa",
+        "até produzir algo concreto."
+      ],
+      "description": "Trabalhe com atenção nessa única tarefa",
+      "visual": "ai_scene",
+      "asset": "lote-10/ocupado/shot-05.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Não meça seu dia pela quantidade de coisas que conseguiu fazer. Meça pelo avanço naquilo que importa.",
+      "cues": [
+        "Não meça seu dia pela quantidade de coisas",
+        "que conseguiu fazer.",
+        "Meça pelo avanço naquilo que importa."
+      ],
+      "description": "Não meça seu dia pela quantidade de coisas",
+      "visual": "ai_scene",
+      "asset": "lote-10/ocupado/shot-06.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Domine sua mente. Transforme sua vida.",
+      "description": "Identidade oficial SISEON.",
+      "visual": "brand",
+      "asset": "brand/siseon-logo.jpg",
+      "cues": [
+        "Domine sua mente.",
+        "Transforme sua vida."
+      ]
+    }
+  ]
+}

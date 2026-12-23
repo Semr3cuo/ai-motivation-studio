@@ -1,0 +1,89 @@
+{
+  "title": "Seu fracasso não é sua identidade",
+  "filename": "SISEON_Seu_fracasso_nao_e_sua_identidade.mp4",
+  "reference": "Roteiro motivacional original em português brasileiro, sem referência bíblica.",
+  "shots": [
+    {
+      "narration": "Uma derrota pode doer. Mas ela não tem autoridade para definir quem você é.",
+      "cues": [
+        "Uma derrota pode doer.",
+        "Mas ela não tem autoridade",
+        "para definir quem você é."
+      ],
+      "description": "Uma derrota pode doer.",
+      "visual": "ai_scene",
+      "asset": "lote-10/fracasso/shot-01.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Você olha para o resultado e transforma um erro em uma sentença sobre si mesmo.",
+      "cues": [
+        "Você olha para o resultado",
+        "e transforma um erro",
+        "em uma sentença sobre si mesmo."
+      ],
+      "description": "Você olha para o resultado",
+      "visual": "ai_scene",
+      "asset": "lote-10/fracasso/shot-02.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Pare de perguntar se você é capaz. Pergunte o que precisa aprender com aquilo que deu errado.",
+      "cues": [
+        "Pare de perguntar se você é capaz.",
+        "Pergunte o que precisa aprender",
+        "com aquilo que deu errado."
+      ],
+      "description": "Pare de perguntar se você é capaz.",
+      "visual": "ai_scene",
+      "asset": "lote-10/fracasso/shot-03.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Analise o que aconteceu. Mude o método. Peça orientação quando precisar.",
+      "cues": [
+        "Analise o que aconteceu.",
+        "Mude o método.",
+        "Peça orientação quando precisar."
+      ],
+      "description": "Analise o que aconteceu.",
+      "visual": "ai_scene",
+      "asset": "lote-10/fracasso/shot-04.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Volte a treinar com inteligência. Não para provar algo ao mundo, mas para evoluir de verdade.",
+      "cues": [
+        "Volte a treinar com inteligência.",
+        "Não para provar algo ao mundo,",
+        "mas para evoluir de verdade."
+      ],
+      "description": "Volte a treinar com inteligência.",
+      "visual": "ai_scene",
+      "asset": "lote-10/fracasso/shot-05.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Um resultado ruim é informação. Use essa informação para construir um próximo passo melhor.",
+      "cues": [
+        "Um resultado ruim é informação.",
+        "Use essa informação para construir",
+        "um próximo passo melhor."
+      ],
+      "description": "Um resultado ruim é informação.",
+      "visual": "ai_scene",
+      "asset": "lote-10/fracasso/shot-06.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Domine sua mente. Transforme sua vida.",
+      "description": "Identidade oficial SISEON.",
+      "visual": "brand",
+      "asset": "brand/siseon-logo.jpg",
+      "cues": [
+        "Domine sua mente.",
+        "Transforme sua vida."
+      ]
+    }
+  ]
+}
