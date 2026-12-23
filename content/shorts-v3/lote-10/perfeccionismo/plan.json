@@ -1,0 +1,89 @@
+{
+  "title": "A armadilha da perfeição",
+  "filename": "SISEON_A_armadilha_da_perfeicao.mp4",
+  "reference": "Roteiro motivacional original em português brasileiro, sem referência bíblica.",
+  "shots": [
+    {
+      "narration": "Quantos projetos você abandonou porque o primeiro resultado não estava perfeito?",
+      "cues": [
+        "Quantos projetos você abandonou",
+        "porque o primeiro resultado",
+        "não estava perfeito?"
+      ],
+      "description": "Quantos projetos você abandonou",
+      "visual": "ai_scene",
+      "asset": "lote-10/perfeccionismo/shot-01.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Você corrige, apaga e refaz. E chama isso de qualidade, quando na verdade está adiando a entrega.",
+      "cues": [
+        "Você corrige, apaga e refaz.",
+        "E chama isso de qualidade,",
+        "quando na verdade está adiando a entrega."
+      ],
+      "description": "Você corrige, apaga e refaz.",
+      "visual": "ai_scene",
+      "asset": "lote-10/perfeccionismo/shot-02.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "A exigência de perfeição pode impedir que você receba o aprendizado do mundo real.",
+      "cues": [
+        "A exigência de perfeição",
+        "pode impedir que você receba",
+        "o aprendizado do mundo real."
+      ],
+      "description": "A exigência de perfeição",
+      "visual": "ai_scene",
+      "asset": "lote-10/perfeccionismo/shot-03.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Construa uma versão simples. Coloque sua ideia diante de alguém que possa avaliá-la com honestidade.",
+      "cues": [
+        "Construa uma versão simples.",
+        "Coloque sua ideia diante de alguém",
+        "que possa avaliá-la com honestidade."
+      ],
+      "description": "Construa uma versão simples.",
+      "visual": "ai_scene",
+      "asset": "lote-10/perfeccionismo/shot-04.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Ouça as críticas úteis. Ajuste os detalhes importantes. E publique uma versão melhor.",
+      "cues": [
+        "Ouça as críticas úteis.",
+        "Ajuste os detalhes importantes.",
+        "E publique uma versão melhor."
+      ],
+      "description": "Ouça as críticas úteis.",
+      "visual": "ai_scene",
+      "asset": "lote-10/perfeccionismo/shot-05.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Qualidade se desenvolve com prática. O seu trabalho precisa sair do rascunho para poder evoluir.",
+      "cues": [
+        "Qualidade se desenvolve com prática.",
+        "O seu trabalho precisa sair do rascunho",
+        "para poder evoluir."
+      ],
+      "description": "Qualidade se desenvolve com prática.",
+      "visual": "ai_scene",
+      "asset": "lote-10/perfeccionismo/shot-06.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Domine sua mente. Transforme sua vida.",
+      "description": "Identidade oficial SISEON.",
+      "visual": "brand",
+      "asset": "brand/siseon-logo.jpg",
+      "cues": [
+        "Domine sua mente.",
+        "Transforme sua vida."
+      ]
+    }
+  ]
+}

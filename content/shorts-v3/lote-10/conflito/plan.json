@@ -1,0 +1,88 @@
+{
+  "title": "Não entregue o controle à raiva",
+  "filename": "SISEON_Nao_entregue_o_controle_a_raiva.mp4",
+  "reference": "Roteiro motivacional original em português brasileiro, sem referência bíblica.",
+  "shots": [
+    {
+      "narration": "Alguém diz algo que incomoda. E em poucos segundos você pode responder de uma maneira que vai lamentar.",
+      "cues": [
+        "Alguém diz algo que incomoda.",
+        "E em poucos segundos você pode responder",
+        "de uma maneira que vai lamentar."
+      ],
+      "description": "Alguém diz algo que incomoda.",
+      "visual": "ai_scene",
+      "asset": "lote-10/conflito/shot-01.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "A raiva sinaliza que algo importa. Mas não precisa tomar decisões por você.",
+      "cues": [
+        "A raiva sinaliza que algo importa.",
+        "Mas não precisa tomar decisões por você."
+      ],
+      "description": "A raiva sinaliza que algo importa.",
+      "visual": "ai_scene",
+      "asset": "lote-10/conflito/shot-02.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Antes de responder, faça uma pausa. Reconheça o que sentiu sem transformar isso em ataque.",
+      "cues": [
+        "Antes de responder, faça uma pausa.",
+        "Reconheça o que sentiu",
+        "sem transformar isso em ataque."
+      ],
+      "description": "Antes de responder, faça uma pausa.",
+      "visual": "ai_scene",
+      "asset": "lote-10/conflito/shot-03.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Escolha as palavras que expressam o problema com clareza, sem ferir por impulso.",
+      "cues": [
+        "Escolha as palavras que expressam",
+        "o problema com clareza,",
+        "sem ferir por impulso."
+      ],
+      "description": "Escolha as palavras que expressam",
+      "visual": "ai_scene",
+      "asset": "lote-10/conflito/shot-04.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Escute a outra pessoa. Defenda seus limites com firmeza e procure uma solução possível.",
+      "cues": [
+        "Escute a outra pessoa.",
+        "Defenda seus limites com firmeza",
+        "e procure uma solução possível."
+      ],
+      "description": "Escute a outra pessoa.",
+      "visual": "ai_scene",
+      "asset": "lote-10/conflito/shot-05.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Domínio próprio não é aceitar desrespeito. É impedir que a provocação escolha a sua atitude.",
+      "cues": [
+        "Domínio próprio não é aceitar desrespeito.",
+        "É impedir que a provocação",
+        "escolha a sua atitude."
+      ],
+      "description": "Domínio próprio não é aceitar desrespeito.",
+      "visual": "ai_scene",
+      "asset": "lote-10/conflito/shot-06.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Domine sua mente. Transforme sua vida.",
+      "description": "Identidade oficial SISEON.",
+      "visual": "brand",
+      "asset": "brand/siseon-logo.jpg",
+      "cues": [
+        "Domine sua mente.",
+        "Transforme sua vida."
+      ]
+    }
+  ]
+}

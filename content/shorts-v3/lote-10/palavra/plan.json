@@ -1,0 +1,89 @@
+{
+  "title": "Reconstrua a sua palavra",
+  "filename": "SISEON_Reconstrua_a_sua_palavra.mp4",
+  "reference": "Roteiro motivacional original em português brasileiro, sem referência bíblica.",
+  "shots": [
+    {
+      "narration": "A confiança não se perde apenas em grandes traições. Ela também se desgasta em pequenas promessas.",
+      "cues": [
+        "A confiança não se perde apenas",
+        "em grandes traições.",
+        "Ela também se desgasta em pequenas promessas."
+      ],
+      "description": "A confiança não se perde apenas",
+      "visual": "ai_scene",
+      "asset": "lote-10/palavra/shot-01.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Você promete resolver algo, adianta para depois e espera que todos esqueçam.",
+      "cues": [
+        "Você promete resolver algo,",
+        "adianta para depois",
+        "e espera que todos esqueçam."
+      ],
+      "description": "Você promete resolver algo,",
+      "visual": "ai_scene",
+      "asset": "lote-10/palavra/shot-02.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Cada compromisso quebrado ensina às pessoas que a sua palavra precisa de confirmação.",
+      "cues": [
+        "Cada compromisso quebrado",
+        "ensina às pessoas que a sua palavra",
+        "precisa de confirmação."
+      ],
+      "description": "Cada compromisso quebrado",
+      "visual": "ai_scene",
+      "asset": "lote-10/palavra/shot-03.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Pare de prometer o que não pode cumprir. Escolha compromissos realistas e anote o que assumiu.",
+      "cues": [
+        "Pare de prometer o que não pode cumprir.",
+        "Escolha compromissos realistas",
+        "e anote o que assumiu."
+      ],
+      "description": "Pare de prometer o que não pode cumprir.",
+      "visual": "ai_scene",
+      "asset": "lote-10/palavra/shot-04.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Se não conseguir cumprir, avise. Se puder cumprir, faça. E repare o que deixou para trás.",
+      "cues": [
+        "Se não conseguir cumprir, avise.",
+        "Se puder cumprir, faça.",
+        "E repare o que deixou para trás."
+      ],
+      "description": "Se não conseguir cumprir, avise.",
+      "visual": "ai_scene",
+      "asset": "lote-10/palavra/shot-05.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "A confiança volta através de atitudes. Sua palavra ganha força quando os seus atos deixam de contradizê-la.",
+      "cues": [
+        "A confiança volta através de atitudes.",
+        "Sua palavra ganha força",
+        "quando os seus atos deixam de contradizê-la."
+      ],
+      "description": "A confiança volta através de atitudes.",
+      "visual": "ai_scene",
+      "asset": "lote-10/palavra/shot-06.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Domine sua mente. Transforme sua vida.",
+      "description": "Identidade oficial SISEON.",
+      "visual": "brand",
+      "asset": "brand/siseon-logo.jpg",
+      "cues": [
+        "Domine sua mente.",
+        "Transforme sua vida."
+      ]
+    }
+  ]
+}
