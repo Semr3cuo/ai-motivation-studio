@@ -1,0 +1,88 @@
+{
+  "title": "O paralítico e seus quatro amigos",
+  "filename": "SISEON_O_paralitico_e_seus_quatro_amigos.mp4",
+  "reference": "Marcos 2:1–12; 2:11 | relato adaptado, Almeida Revista e Corrigida",
+  "shots": [
+    {
+      "narration": "Quatro homens carregavam um amigo paralítico. Queriam levá-lo até Jesus.",
+      "cues": [
+        "Quatro homens carregavam um amigo paralítico.",
+        "Queriam levá-lo até Jesus."
+      ],
+      "description": "Quatro homens carregavam um amigo paralítico.",
+      "visual": "ai_scene",
+      "asset": "lote-10/paralitico/shot-01.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "A casa estava tão cheia que não conseguiram passar pela porta.",
+      "cues": [
+        "A casa estava tão cheia",
+        "que não conseguiram passar pela porta."
+      ],
+      "description": "A casa estava tão cheia",
+      "visual": "ai_scene",
+      "asset": "lote-10/paralitico/shot-02.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Diante daquele obstáculo, os amigos decidiram subir ao telhado. Eles não desistiram.",
+      "cues": [
+        "Diante daquele obstáculo,",
+        "os amigos decidiram subir ao telhado.",
+        "Eles não desistiram."
+      ],
+      "description": "Diante daquele obstáculo,",
+      "visual": "ai_scene",
+      "asset": "lote-10/paralitico/shot-03.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Abriram uma passagem no teto e baixaram o homem em seu leito, diante de Jesus.",
+      "cues": [
+        "Abriram uma passagem no teto",
+        "e baixaram o homem em seu leito,",
+        "diante de Jesus."
+      ],
+      "description": "Abriram uma passagem no teto",
+      "visual": "ai_scene",
+      "asset": "lote-10/paralitico/shot-04.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Ao ver a fé deles, Jesus o perdoou. Marcos dois, onze: a ti te digo: Levanta-te, e toma o teu leito, e vai para tua casa.",
+      "cues": [
+        "Ao ver a fé deles, Jesus o perdoou.",
+        "Marcos dois, onze:",
+        "a ti te digo: Levanta-te,",
+        "e toma o teu leito, e vai para tua casa."
+      ],
+      "description": "Ao ver a fé deles, Jesus o perdoou.",
+      "visual": "ai_scene",
+      "asset": "lote-10/paralitico/shot-05.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "O homem se levantou, pegou seu leito e saiu diante de todos. A multidão glorificou a Deus.",
+      "cues": [
+        "O homem se levantou, pegou seu leito",
+        "e saiu diante de todos.",
+        "A multidão glorificou a Deus."
+      ],
+      "description": "O homem se levantou, pegou seu leito",
+      "visual": "ai_scene",
+      "asset": "lote-10/paralitico/shot-06.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Domine sua mente. Transforme sua vida.",
+      "description": "Identidade oficial SISEON.",
+      "visual": "brand",
+      "asset": "brand/siseon-logo.jpg",
+      "cues": [
+        "Domine sua mente.",
+        "Transforme sua vida."
+      ]
+    }
+  ]
+}

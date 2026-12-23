@@ -1,0 +1,89 @@
+{
+  "title": "Cornélio e Pedro: Deus não faz acepção",
+  "filename": "SISEON_Cornelio_e_Pedro_Deus_nao_faz_acepcao.mp4",
+  "reference": "Atos 10; 10:34 | relato adaptado, Almeida Revista e Corrigida",
+  "shots": [
+    {
+      "narration": "Cornélio era um centurião que temia a Deus. Certo dia, um anjo apareceu enquanto ele orava.",
+      "cues": [
+        "Cornélio era um centurião que temia a Deus.",
+        "Certo dia, um anjo apareceu",
+        "enquanto ele orava."
+      ],
+      "description": "Cornélio era um centurião que temia a Deus.",
+      "visual": "ai_scene",
+      "asset": "lote-10/cornelio/shot-01.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "O anjo orientou que mandasse buscar Pedro. Cornélio enviou seus mensageiros a Jope.",
+      "cues": [
+        "O anjo orientou que mandasse buscar Pedro.",
+        "Cornélio enviou seus mensageiros a Jope."
+      ],
+      "description": "O anjo orientou que mandasse buscar Pedro.",
+      "visual": "ai_scene",
+      "asset": "lote-10/cornelio/shot-02.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Enquanto isso, Pedro recebeu uma visão que o preparou para encontrar aquele homem de outro povo.",
+      "cues": [
+        "Enquanto isso, Pedro recebeu uma visão",
+        "que o preparou para encontrar",
+        "aquele homem de outro povo."
+      ],
+      "description": "Enquanto isso, Pedro recebeu uma visão",
+      "visual": "ai_scene",
+      "asset": "lote-10/cornelio/shot-03.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Pedro chegou à casa de Cornélio. Encontrou familiares e amigos reunidos para ouvir a palavra.",
+      "cues": [
+        "Pedro chegou à casa de Cornélio.",
+        "Encontrou familiares e amigos reunidos",
+        "para ouvir a palavra."
+      ],
+      "description": "Pedro chegou à casa de Cornélio.",
+      "visual": "ai_scene",
+      "asset": "lote-10/cornelio/shot-04.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Atos dez, trinta e quatro: E, abrindo Pedro a boca, disse: Reconheço, por verdade, que Deus não faz acepção de pessoas;",
+      "cues": [
+        "Atos dez, trinta e quatro:",
+        "E, abrindo Pedro a boca, disse:",
+        "Reconheço, por verdade,",
+        "que Deus não faz acepção de pessoas;"
+      ],
+      "description": "Atos dez, trinta e quatro:",
+      "visual": "ai_scene",
+      "asset": "lote-10/cornelio/shot-05.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Enquanto Pedro anunciava Jesus, o Espírito Santo desceu sobre os ouvintes. Eles foram batizados.",
+      "cues": [
+        "Enquanto Pedro anunciava Jesus,",
+        "o Espírito Santo desceu sobre os ouvintes.",
+        "Eles foram batizados."
+      ],
+      "description": "Enquanto Pedro anunciava Jesus,",
+      "visual": "ai_scene",
+      "asset": "lote-10/cornelio/shot-06.jpg",
+      "provenance": "Cena inédita gerada por IA e recortada de tríptico para o formato vertical."
+    },
+    {
+      "narration": "Domine sua mente. Transforme sua vida.",
+      "description": "Identidade oficial SISEON.",
+      "visual": "brand",
+      "asset": "brand/siseon-logo.jpg",
+      "cues": [
+        "Domine sua mente.",
+        "Transforme sua vida."
+      ]
+    }
+  ]
+}
