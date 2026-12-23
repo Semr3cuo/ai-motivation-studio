@@ -1,0 +1,57 @@
+name: SISEON lote 20 - revisao
+on:
+  push:
+    branches: [shorts-siseon-biblico20-2026-12-23]
+    paths:
+      - '.github/workflows/shorts-siseon-biblico20.yml'
+      - 'content/shorts-v3/lote-20/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: shorts-lote-20-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        story: [agar, rebeca]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install free voice and render tools
+        run: |
+          timeout 90 sudo apt-get update -qq || true
+          sudo apt-get install -y ffmpeg fonts-dejavu-core espeak-ng libsndfile1
+          python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'kokoro==0.9.4' 'misaki[pt]' 'soundfile' 'pillow' 'numpy<2'
+      - name: Download rights-reviewed hymns if available
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/fetch_approved_hymns.py
+      - name: Render narrative with curated AI storyboard and continuous speech
+        run: |
+          dir="content/shorts-v3/lote-20/${{ matrix.story }}"
+          python scripts/split_lote10.py "$dir"
+          cp content/shorts-v3/lote-20/${{ matrix.story }}/plan.json content/shorts-v3/biblico.json
+          python -m py_compile scripts/generate_shorts_v2.py scripts/generate_shorts_v3_lote10.py
+          python scripts/generate_shorts_v3_lote10.py --kind biblico
+      - name: Archive MP4 ready for manual review
+        uses: actions/upload-artifact@v4
+        with:
+          name: siseon-biblico20-${{ matrix.story }}
+          path: |
+            output/shorts-v3/biblico/*.mp4
+            output/shorts-v3/biblico/legendas.srt
+            output/shorts-v3/biblico/legendas.ass
+            output/shorts-v3/biblico/validation.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Record review status
+        run: echo 'Render validado tecnicamente; revisao audiovisual pendente. Nenhum upload ao YouTube.' >> "$GITHUB_STEP_SUMMARY"
+
