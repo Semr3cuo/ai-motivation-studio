@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        story: [agar, rebeca]
+        story: [balaao, calebe]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
