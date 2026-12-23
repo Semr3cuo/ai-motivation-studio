@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: shorts-lote-10-${{ github.ref }}
+  group: shorts-lote-10-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   render:
@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        story: [noe]
+        story: [saulo]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
