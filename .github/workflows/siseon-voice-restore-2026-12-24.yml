@@ -1,0 +1,56 @@
+name: Restaurar voz oficial SISEON
+on:
+  push:
+    branches: ['drafts/siseon-voice-restore-2026-12-24']
+    paths: ['.github/workflows/siseon-voice-restore-2026-12-24.yml']
+permissions:
+  contents: read
+jobs:
+  narration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install approved voice dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg espeak-ng libsndfile1
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install 'kokoro==0.9.4' 'misaki[pt]' soundfile numpy
+      - name: Generate narration with approved Oratoria Impacto 7.0
+        run: |
+          python3 - <<'PY'
+          import json,sys
+          from pathlib import Path
+          import numpy as np,soundfile as sf
+          sys.path.insert(0,'scripts')
+          from voice_impacto7 import speech_v7
+          stories=json.loads(r'''[{"slug":"simeao","title":"SIMEÃO E ANA","name":"SISEON_Simeao_e_Ana_A_promessa_cumprida.mp4","ref":"LUCAS 2:22–38","verse":"LUCAS 2:30 · ALMEIDA 1911","verseIdx":6,"lines":["Em Jerusalém, Simeão aguardava a consolação de Israel.","Deus lhe revelara que ele veria o Cristo antes de morrer.","Maria e José levaram o menino Jesus ao templo.","Guiado pelo Espírito Santo, Simeão chegou naquele momento.","Ao reconhecer o menino, tomou Jesus nos braços.","Então louvou a Deus e declarou com profunda gratidão:","Pois já os meus olhos viram a tua salvação.","José e Maria se admiraram com aquelas palavras.","A profetisa Ana também chegou e deu graças a Deus.","Falou do menino a todos que aguardavam a redenção.","A promessa que Simeão esperava havia se cumprido.","O relato está em Lucas, capítulo dois."]},{"slug":"paulo","title":"PAULO E SILAS NA PRISÃO","name":"SISEON_Paulo_e_Silas_A_fe_na_prisao.mp4","ref":"ATOS 16:22–34","verse":"ATOS 16:31 · ALMEIDA 1911","verseIdx":9,"lines":["Em Filipos, Paulo e Silas foram presos e açoitados.","O carcereiro recebeu ordens para guardá-los com segurança.","Na prisão mais profunda, seus pés foram presos ao tronco.","Mas, mesmo feridos, eles não abandonaram a fé.","Perto da meia-noite, oravam e cantavam louvores a Deus.","Os outros prisioneiros escutavam a sua oração.","De repente, um terremoto abalou a prisão.","As portas se abriram e as correntes se soltaram.","O carcereiro perguntou o que deveria fazer para ser salvo.","E eles disseram: Crê no Senhor Jesus Cristo, e serás salvo, tu e a tua casa.","Naquela noite, ele e sua família foram batizados.","E receberam os dois em sua casa com alegria."]}]''')
+          out=Path('output/siseon-voice-restore');out.mkdir(parents=True,exist_ok=True)
+          for story in stories:
+              slug=story['slug']
+              sounds=speech_v7(story['lines'],'short')
+              chunks=[]; position=0;timings=[]
+              for line,(path,dur,pause,profile) in zip(story['lines'],sounds):
+                  samples,sr=sf.read(path,dtype='float32')
+                  assert sr==48000
+                  if samples.ndim>1:samples=samples.mean(axis=1)
+                  start=position/48000
+                  chunks.append(samples);position+=len(samples)
+                  end=position/48000
+                  silent=np.zeros(round(48000*pause),dtype='float32')
+                  chunks.append(silent);position+=len(silent)
+                  timings.append({'text':line,'start':start,'end':end,'next_start':position/48000,'voice':profile['voice']})
+              sf.write(out/(slug+'.wav'),np.concatenate(chunks),48000,subtype='PCM_16')
+              (out/(slug+'.json')).write_text(json.dumps(timings,ensure_ascii=False),encoding='utf-8')
+              print(slug,position/48000,len(timings))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: siseon-restored-oratoria-7
+          path: output/siseon-voice-restore/
+          if-no-files-found: error
+          retention-days: 7
