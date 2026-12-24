@@ -1,0 +1,56 @@
+name: Narracao Salmos SISEON 7.0
+on:
+  push:
+    branches: ['drafts/siseon-salmos-2026-12-24']
+    paths: ['.github/workflows/siseon-salmos-2026-12-24.yml']
+permissions:
+  contents: read
+jobs:
+  narration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install approved voice dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg espeak-ng libsndfile1
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install 'kokoro==0.9.4' 'misaki[pt]' soundfile numpy
+      - name: Generate narration using approved Oratoria Impacto 7.0
+        run: |
+          python3 - <<'PY'
+          import json,sys
+          from pathlib import Path
+          import numpy as np,soundfile as sf
+          sys.path.insert(0,'scripts')
+          from voice_impacto7 import speech_v7
+          stories=json.loads(r'''[{"slug":"salmo1","title":"SALMO 1 — O CAMINHO DO JUSTO","name":"SISEON_Salmo_1_O_caminho_do_justo.mp4","ref":"SALMO 1 · ALMEIDA 1911","verse":"SALMO 1 · ALMEIDA 1911","verseIdx":2,"lines":["Bem-aventurado o varão que não anda no conselho dos ímpios,","nem está no caminho dos pecadores, nem se assenta no assento dos escarnecedores.","Antes tem o seu prazer na lei do Senhor,","e na sua lei medita de dia e de noite.","O Salmo ensina a buscar a palavra de Deus.","A seguir, compara o justo a uma árvore frutífera.","Pois será como a árvore plantada junto a ribeiros de águas, que dá o seu fruto no seu tempo;","as suas folhas não cairão, e tudo quanto fizer prosperará.","Não são assim os ímpios; mas são como a moinha que o vento espalha.","Pelo que os ímpios não subsistirão no juízo, nem os pecadores na congregação dos justos.","Porque o Senhor conhece o caminho dos justos;","porém o caminho dos ímpios perecerá."]},{"slug":"salmo40","title":"SALMO 40 — ESPERE NO SENHOR","name":"SISEON_Salmo_40_Espere_no_Senhor.mp4","ref":"SALMO 40:1–3 · ALMEIDA","verse":"SALMO 40:1–3 · ALMEIDA","verseIdx":2,"lines":["A espera pode ser difícil.","O Salmo quarenta nos lembra da importância de confiar em Deus.","Esperei com paciência pelo Senhor,","e ele se inclinou para mim e ouviu o meu clamor.","Também me tirou duma cova de destruição,","dum charco de lodo;","pôs os meus pés sobre uma rocha,","firmou os meus passos.","Pôs na minha boca um cântico novo,","um hino ao nosso Deus;","muitos verão isso e temerão,","e confiarão no Senhor."]}]''')
+          out=Path('output/siseon-salmos');out.mkdir(parents=True,exist_ok=True)
+          for story in stories:
+              slug=story['slug']
+              sounds=speech_v7(story['lines'],'short')
+              chunks=[];position=0;timings=[]
+              for line,(path,dur,pause,profile) in zip(story['lines'],sounds):
+                  samples,sr=sf.read(path,dtype='float32')
+                  assert sr==48000
+                  if samples.ndim>1:samples=samples.mean(axis=1)
+                  start=position/48000
+                  chunks.append(samples);position+=len(samples)
+                  end=position/48000
+                  silent=np.zeros(round(48000*pause),dtype='float32')
+                  chunks.append(silent);position+=len(silent)
+                  timings.append({'text':line,'start':start,'end':end,'next_start':position/48000,'voice':profile['voice']})
+              sf.write(out/(slug+'.wav'),np.concatenate(chunks),48000,subtype='PCM_16')
+              (out/(slug+'.json')).write_text(json.dumps(timings,ensure_ascii=False),encoding='utf-8')
+              print(slug,position/48000,len(timings))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: siseon-salmos-oratoria-7
+          path: output/siseon-salmos/
+          if-no-files-found: error
+          retention-days: 7
